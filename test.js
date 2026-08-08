@@ -399,9 +399,10 @@ function initCmdk(){
   const CMDS=[
     {ic:'🏠',l:'Hero',d:'Back to top',h:'#hero',s:'NAVIGATE'},{ic:'👤',l:'About Me',d:'Background & education',h:'#about',s:'NAVIGATE'},
     {ic:'⚡',l:'Skills',d:'AI/ML, backend, DevOps',h:'#skills',s:'NAVIGATE'},{ic:'💼',l:'Experience',d:'2 internships',h:'#experience',s:'NAVIGATE'},
-    {ic:'🚀',l:'Projects',d:'4 live deployments',h:'#projects',s:'NAVIGATE'},{ic:'🏅',l:'Certifications',d:'CAD, CSA, NPTEL',h:'#certs',s:'NAVIGATE'},
+    {ic:'🚀',l:'Projects',d:'5 live deployments',h:'#projects',s:'NAVIGATE'},{ic:'🏅',l:'Certifications',d:'CAD, CSA, NPTEL',h:'#certs',s:'NAVIGATE'},
     {ic:'✉',l:'Contact',d:'Get in touch',h:'#contact',s:'NAVIGATE'},
     {ic:'⚡',l:'Enterprise AI ServiceNow',d:'Live on Vercel',h:'https://enterprise-ai-servicenow-platform.vercel.app',ext:true,s:'LIVE PROJECTS'},
+    {ic:'💰',l:'P2P & Payroll Platform',d:'Spring Boot + React · Vercel',h:'https://p2p-payroll-platform.vercel.app',ext:true,s:'LIVE PROJECTS'},
     {ic:'🤖',l:'AI Support Platform',d:'34/34 tests · Render',h:'https://ai-support-platform-2xnp.onrender.com',ext:true,s:'LIVE PROJECTS'},
     {ic:'📊',l:'Sales Analytics',d:'$10M data · Render',h:'https://sales-analytics-pipeline.onrender.com',ext:true,s:'LIVE PROJECTS'},
     {ic:'⚡',l:'GitHub',d:'github.com/kamalpraneeth',h:'https://github.com/kamalpraneeth',ext:true,s:'LINKS'},
@@ -465,12 +466,12 @@ function initChatbot(){
   const KB=[
     {k:['who','about','yourself','introduce','name','tell'],a:`Hi! I'm KAI — Kamal's AI Portfolio Assistant.\n\nBatchu Kamal Praneeth is an AI/ML engineer from Eluru, India. B.Tech CSE (AI/ML) · CGPA 8.1/10 · Graduated April 2026.\n\nWhat would you like to know?`},
     {k:['skill','tech','stack','language','tool'],a:`Kamal's tech stack:\n\n🐍 Python · Java · C++ · JavaScript\n🤖 AI/ML: Scikit-learn, Pandas, NumPy, VADER NLP, LLMs\n⚙️ Backend: FastAPI, Flask, Node.js, REST APIs\n🗄️ Data: SQL, SQLite, MySQL, Power BI\n🏢 ServiceNow: PDI REST, Studio, Scripting\n🐳 Infra: Docker, GitHub Actions CI/CD, Linux`},
-    {k:['project','build','deploy','app','platform','pipeline'],a:`4 production-deployed projects:\n\n1️⃣ Enterprise AI ServiceNow Platform — AIOps + ServiceNow PDI live sync\n2️⃣ AI Support Platform — FastAPI + Groq LLaMA-3.1 · 34/34 CI tests\n3️⃣ Sales Analytics Pipeline — $10M ETL + Power BI\n4️⃣ CA House Price Predictor — Random Forest · R² 0.7734`},
+    {k:['project','build','deploy','app','platform','pipeline'],a:`5 production-deployed projects:\n\n1️⃣ Enterprise AI ServiceNow Platform — AIOps + ServiceNow PDI live sync\n2️⃣ P2P & Payroll Platform — Spring Boot 3.x microservices + React 19 / Tailwind v4\n3️⃣ AI Support Platform — FastAPI + Groq LLaMA-3.1 · 34/34 CI tests\n4️⃣ Sales Analytics Pipeline — $10M ETL + Power BI\n5️⃣ CA House Price Predictor — Random Forest · R² 0.7734`},
     {k:['education','degree','college','gpa','cgpa','btech'],a:`🎓 B.Tech CSE (AI & ML)\nJNTUK — Ramachandra College of Engineering, Eluru, AP\nCGPA: 8.1/10 · Graduated April 2026\n\nIntermediate: 88.3% · SSC: 597/600`},
     {k:['experience','internship','work','job','intern'],a:`2 verified internships:\n\n1️⃣ AI/ML Intern @ EXCELR (APSCHE) · Jun–Aug 2024\nNumPy pipelines, ML benchmarking, unit testing\n\n2️⃣ Web Dev Intern @ CSEDGE · May–Jun 2024\nNode.js REST APIs, JWT auth, Git`},
     {k:['contact','reach','email','phone','hire','available'],a:`📧 kamalpraneethbatchu@gmail.com\n📱 +91 6301179267\n🔗 linkedin.com/in/kamal-praneeth-batchu-352b68258\n⚡ github.com/kamalpraneeth\n📍 Eluru, Andhra Pradesh, India\n\n✅ Actively available for opportunities!`},
     {k:['cert','certification','servicenow','nptel'],a:`3 verified certifications:\n\n✅ ServiceNow CAD — Certified Application Developer\n✅ ServiceNow CSA — Certified System Administrator\n✅ NPTEL — Introduction to Machine Learning`},
-    {k:['why','hire','reason','unique','different'],a:`Why hire Kamal?\n\n✅ 4 live, verifiable deployments\n✅ ServiceNow CAD + CSA certified\n✅ 42+ passing tests — he writes tests\n✅ Hybrid ML+LLM architecture\n✅ ZERO fabricated metrics\n✅ Available immediately`},
+    {k:['why','hire','reason','unique','different'],a:`Why hire Kamal?\n\n✅ 5 live, verifiable deployments\n✅ ServiceNow CAD + CSA certified\n✅ 90+ passing tests — he writes tests\n✅ Hybrid ML+LLM architecture\n✅ ZERO fabricated metrics\n✅ Available immediately`},
     {k:['ai','machine learning','ml','llm','genai'],a:`AI/ML specialization:\n\n🔬 Classical ML: Random Forest, LR, TF-IDF\n📝 NLP: VADER sentiment, text classification\n🤖 Gen AI: Groq API (llama-3.1-8b-instant)\n🚀 Production: FastAPI + Docker + GitHub Actions`},
     {k:['servicenow','snow','enterprise','aiops'],a:`ServiceNow expertise:\n\n🏢 CAD + CSA Certified ✓\n⚡ AIOps gateway with live PDI REST API sync\n🎯 3-tier confidence routing engine\n👥 Manager Review Console (HITL governance)\n📋 Immutable AI Audit Trail`},
   ];
@@ -509,8 +510,6 @@ function initDemoModal(){
   iframe.addEventListener('load',()=>{iframe.classList.add('loaded');loader.classList.add('hide');});
   document.querySelectorAll('.pbtn[data-url]').forEach(btn=>btn.addEventListener('click',()=>open(btn.dataset.url,btn.dataset.title||'Live Demo')));
   close.addEventListener('click',closeModal);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
-}
-
 /* ARCH MODAL */
 function initArchModal(){
   const modal=document.getElementById('amod'),close=document.getElementById('aclose'),code=document.getElementById('acode'),title=document.getElementById('atitle');
@@ -540,6 +539,33 @@ async function routeTicketToServiceNow(ticketData) {
   } else {
     return { status: 'MANUAL_REQUIRED' };
   }
+}`},
+    payroll:{t:'P2P-Payroll · Decoupled Microservices & Idempotent Processing',c:`// invoice-finance-service: Spring Boot 3.x PO Validation
+
+@Service
+public class InvoiceService {
+    private final RestTemplate restTemplate;
+    private final InvoiceRepository invoiceRepository;
+
+    public InvoiceResponse createInvoice(InvoiceRequest request) {
+        // Verify PO exists and is APPROVED in procurement-service
+        try {
+            PurchaseOrder po = restTemplate.getForObject(
+                "http://procurement-service/api/pos/" + request.getPurchaseOrderId(),
+                PurchaseOrder.class
+            );
+            if (po == null || !po.getStatus().equals("APPROVED")) {
+                throw new BusinessRuleException("Invoice must reference an APPROVED Purchase Order.");
+            }
+        } catch (HttpClientErrorException.NotFound e) {
+            throw new BusinessRuleException("PO ID " + request.getPurchaseOrderId() + " does not exist.");
+        } catch (ResourceAccessException e) {
+            throw new ExternalServiceException("Procurement service is offline. Cascading failure avoided.");
+        }
+
+        Invoice invoice = new Invoice(request.getPurchaseOrderId(), request.getAmount(), request.getDueDate());
+        return InvoiceResponse.fromEntity(invoiceRepository.save(invoice));
+    }
 }`},
     ai:{t:'AI Support Platform · Hybrid ML + LLM FastAPI Pipeline',c:`# FastAPI + scikit-learn + Groq LLaMA-3.1
 # 34/34 tests passing · <100ms inference latency
