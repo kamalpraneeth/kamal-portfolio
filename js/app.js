@@ -937,9 +937,9 @@
       window.addEventListener(ev, startPlayback, { once: true, passive: true });
     });
     if (document.readyState === 'complete') {
-      setTimeout(startPlayback, 250);
+      setTimeout(startPlayback, 1800);
     } else {
-      window.addEventListener('load', function () { setTimeout(startPlayback, 250); }, { once: true });
+      window.addEventListener('load', function () { setTimeout(startPlayback, 1800); }, { once: true });
     }
   }
 
@@ -1080,7 +1080,7 @@
       setTimeout(function () {
         tasks[i]();
         runNext(i + 1);
-      }, 0);
+      }, i === 0 ? 16 : 60);
     }
 
     requestAnimationFrame(function () {

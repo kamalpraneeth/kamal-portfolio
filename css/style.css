@@ -94,7 +94,10 @@ button, input, textarea { font: inherit; color: inherit; }
 .skip-link:focus { top: 16px; }
 
 .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(16px, 3.6vw, 38px); }
-.section { position: relative; padding: clamp(64px, 8.5vw, 112px) 0; }
+.section {
+  position: relative; padding: clamp(64px, 8.5vw, 112px) 0;
+  content-visibility: auto; contain-intrinsic-size: 1px 860px;
+}
 
 .sdiv {
   height: 1px; max-width: var(--maxw); margin: 0 auto;
