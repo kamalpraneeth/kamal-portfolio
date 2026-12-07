@@ -304,6 +304,8 @@
       summary:
         'End-to-end FastAPI support automation platform combining TF-IDF + Logistic Regression classification, VADER sentiment, DistilBERT + LoRA adapter support, category-boosted TF-IDF RAG retrieval, Groq LLaMA-3.1 generation (with safe deterministic fallback), optional YOLOv8 + EasyOCR screenshot inspection, and Responsible AI prompt-injection/PII/HITL escalation.',
       githubUrl: 'https://github.com/kamalpraneeth/ai-support-platform',
+      liveDemoUrl: 'https://ai-support-platform-2xnp.onrender.com',
+      liveDemoNote: 'Live interactive ticket triage UI on Render Free.',
       tags: ['Python', 'FastAPI', 'Scikit-learn', 'DistilBERT + LoRA', 'TF-IDF RAG', 'Groq LLaMA-3.1', 'YOLOv8 + EasyOCR', 'Docker', 'Pytest'],
       metrics: [
         { value: '192 Passed', label: 'Recorded Pytest Suite', context: '192 passed, 2 skipped in pytest_output.txt' },
@@ -350,12 +352,21 @@
       summary:
         'Enterprise ITSM gateway integrating a ServiceNow Scoped Application (x_snc_ai_ops, AIOpsIncidentEngine, IntakeAPI, AIOpsAutoEscalation, u_ai_audit_trail) with a FastAPI AI Gateway featuring TF-IDF duplicate detection, KB recommendations, Groq llama-3.3-70b-versatile root-cause insights, and 3-tier Human-in-the-Loop confidence routing.',
       githubUrl: 'https://github.com/kamalpraneeth/enterprise-ai-servicenow-platform',
+      liveDemoUrl: 'https://enterprise-ai-servicenow-platform.vercel.app',
+      liveDemoNote: 'Live AIOps Ticket Intake & Manager Review Console on Vercel.',
       tags: ['ServiceNow (CAD/CSA)', 'Scoped App (x_snc_ai_ops)', 'FastAPI', 'Groq llama-3.3-70b', 'TF-IDF', 'JavaScript', 'Pytest'],
       metrics: [
         { value: '3-Tier', label: 'Confidence Routing', context: '>=90% Auto-Create · 70–89% Review · <70% Manual' },
         { value: '9 / 9', label: 'Pytest Gateway Tests', context: 'Verified unit & FastAPI endpoint tests' },
       ],
-      screenshots: [],
+      screenshots: [
+        {
+          src: 'assets/projects/servicenow/01-aiops-portal.webp',
+          title: 'ServiceNow AIOps Ticket Intake & Routing Console',
+          caption: 'Live Vercel gateway integrating confidence routing, quick test scenarios, and ServiceNow PDI sync.',
+          tag: 'Live UI',
+        },
+      ],
       schematic: [
         { k: 'Intake Gateway', v: 'FastAPI /api/v1/tickets/intake' },
         { k: 'Pre-Checks', v: 'KB Recommender + TF-IDF Duplicate Check' },
@@ -389,12 +400,21 @@
       summary:
         'Decoupled enterprise Procure-to-Pay and Payroll platform featuring three independent Spring Boot 3.x / Java 17 microservices (procurement-service, invoice-finance-service, payroll-service), REST validation with 422/503 fault isolation, JPA unique-index payroll idempotency, Docker Compose, and a route-split React 19 + Tailwind v4 Ledger Console.',
       githubUrl: 'https://github.com/kamalpraneeth/p2p-payroll-platform',
+      liveDemoUrl: 'https://p2p-payroll-platform.vercel.app',
+      liveDemoNote: 'Live Ledger Console frontend on Vercel backed by 3 Spring Boot microservices.',
       tags: ['Java 17', 'Spring Boot 3.x', 'React 19', 'TypeScript', 'Tailwind v4', 'TanStack Query', 'Docker Compose', 'JUnit 5'],
       metrics: [
         { value: '48 Tests', label: 'Microservice Test Suite', context: '16 unit/integration tests per Spring Boot service' },
         { value: '3 Services', label: 'Bounded Contexts', context: 'Procurement (:8081), Invoice (:8082), Payroll (:8083)' },
       ],
-      screenshots: [],
+      screenshots: [
+        {
+          src: 'assets/projects/p2p-payroll/01-ledger-console.webp',
+          title: 'Ledger Console — Financial Overview',
+          caption: 'Live React 19 + Tailwind v4 control room aggregating procurement, invoicing, and payroll workflows.',
+          tag: 'Live UI',
+        },
+      ],
       schematic: [
         { k: 'Ledger Console', v: 'React 19 + TypeScript + Tailwind v4' },
         { k: 'procurement-service', v: 'PO auto-approve <= $10k; > $10k pending' },

@@ -47,9 +47,9 @@
                   p.tags.map(function (t) { return '<span class="chip">' + escHtml(t) + '</span>'; }).join('') +
                 '</div>' +
                 '<div class="pacts">' +
-                  '<button type="button" class="btn btn-primary btn-sm" data-open-case="' + p.id + '" data-magnetic>Explore Case Study</button>' +
-                  (p.liveDemoUrl ? '<a class="btn btn-sm" href="' + escHtml(p.liveDemoUrl) + '" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>' : '') +
-                  '<a class="btn btn-ghost btn-sm" href="' + escHtml(p.githubUrl) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
+                  '<a class="btn btn-primary btn-sm" href="' + escHtml(p.liveDemoUrl) + '" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>' +
+                  '<a class="btn btn-sm" href="' + escHtml(p.githubUrl) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
+                  '<button type="button" class="btn btn-ghost btn-sm" data-open-case="' + p.id + '">View Project</button>' +
                 '</div>' +
                 (p.liveDemoNote ? '<div class="demo-note">' + escHtml(p.liveDemoNote) + '</div>' : '') +
               '</div>' +
@@ -80,13 +80,10 @@
     root.innerHTML = PROJECTS.filter(function (p) { return p.tier === 'secondary'; })
       .map(function (p) {
         var shot = p.screenshots[0];
-        var media = shot
-          ? '<div class="sec-media" role="button" tabindex="0" data-lb-src="' + escHtml(shot.src) + '" data-lb-title="' + escHtml(shot.title) + '" data-lb-cap="' + escHtml(shot.caption) + '" aria-label="Open ' + escHtml(p.shortName) + ' screenshot"><img src="' + escHtml(shot.src) + '" alt="' + escHtml(shot.title) + '" loading="lazy" decoding="async" /></div>'
-          : '<div class="sec-media"><div class="schematic-box">' +
-              (p.schematic || []).map(function (n) {
-                return '<div class="schematic-row"><strong>' + escHtml(n.k) + '</strong><span>' + escHtml(n.v) + '</span></div>';
-              }).join('') +
-            '</div></div>';
+        var media =
+          '<div class="sec-media" role="button" tabindex="0" data-lb-src="' + escHtml(shot.src) + '" data-lb-title="' + escHtml(shot.title) + '" data-lb-cap="' + escHtml(shot.caption) + '" aria-label="Open ' + escHtml(p.shortName) + ' screenshot">' +
+            '<img src="' + escHtml(shot.src) + '" alt="' + escHtml(shot.title) + '" loading="lazy" decoding="async" />' +
+          '</div>';
 
         return (
           '<article class="glass-panel secondary-card rv" id="project-' + p.id + '">' +
@@ -103,8 +100,9 @@
               p.tags.slice(0, 6).map(function (t) { return '<span class="chip">' + escHtml(t) + '</span>'; }).join('') +
             '</div>' +
             '<div class="pacts" style="margin-top:auto;">' +
-              '<button type="button" class="btn btn-sm" data-open-case="' + p.id + '">Case Study</button>' +
-              '<a class="btn btn-ghost btn-sm" href="' + escHtml(p.githubUrl) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
+              '<a class="btn btn-primary btn-sm" href="' + escHtml(p.liveDemoUrl) + '" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>' +
+              '<a class="btn btn-sm" href="' + escHtml(p.githubUrl) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-open-case="' + p.id + '">View Project</button>' +
             '</div>' +
           '</article>'
         );
@@ -185,7 +183,7 @@
           '<g class="arch-node-btn ' + (n.id === sel.id ? 'is-active' : '') + '" data-arch-node="' + n.id + '">' +
             '<rect class="arch-node-box" x="' + n.x + '" y="' + n.y + '" width="' + w + '" height="' + h + '" rx="12" />' +
             '<text x="' + (n.x + 12) + '" y="' + (n.y + 26) + '" fill="#eef2f8" font-size="12.5" font-weight="700" font-family="Space Grotesk, sans-serif">' + escHtml(n.label) + '</text>' +
-            '<text x="' + (n.x + 12) + '" y="' + (n.y + 44) + '" fill="#7dd3fc" font-size="10" font-family="IBM Plex Mono, monospace">' + escHtml(n.sub) + '</text>' +
+            '<text x="' + (n.x + 12) + '" y="' + (n.y + 44) + '" fill="#a3acb9" font-size="10" font-family="IBM Plex Mono, monospace">' + escHtml(n.sub) + '</text>' +
           '</g>'
         );
       }).join('');
@@ -371,9 +369,9 @@
         '<p style="margin:0 0 14px;font-size:0.88rem;color:var(--text-secondary);">' + escHtml(p.caseStudy.evalScope) + '</p>' +
         '<pre class="code-block"><code>' + escHtml(p.caseStudy.code) + '</code></pre>' +
         '<div class="pacts" style="margin-top:18px;">' +
-          '<a class="btn btn-primary btn-sm" href="' + escHtml(p.githubUrl) + '" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>' +
-          (p.liveDemoUrl && p.tier === 'flagship' ? '<a class="btn btn-sm" href="' + escHtml(p.liveDemoUrl) + '" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>' : '') +
-          (p.apiDocsUrl ? '<a class="btn btn-sm" href="' + escHtml(p.apiDocsUrl) + '" target="_blank" rel="noopener noreferrer">API Docs ↗</a>' : '') +
+          '<a class="btn btn-primary btn-sm" href="' + escHtml(p.liveDemoUrl) + '" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>' +
+          '<a class="btn btn-sm" href="' + escHtml(p.githubUrl) + '" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>' +
+          (p.apiDocsUrl ? '<a class="btn btn-ghost btn-sm" href="' + escHtml(p.apiDocsUrl) + '" target="_blank" rel="noopener noreferrer">API Docs ↗</a>' : '') +
         '</div>';
 
       cs.hidden = false;
@@ -409,8 +407,8 @@
         PROJECTS.map(function (p) {
           return '<div class="mbox" style="margin-bottom:8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;">' +
             '<div><strong>' + escHtml(p.name) + '</strong><div class="mctx">' + escHtml(p.subtitle) + '</div></div>' +
-            '<div style="display:flex;gap:6px;"><a class="chip chip-accent" href="' + escHtml(p.githubUrl) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
-            (p.liveDemoUrl && p.tier === 'flagship' ? '<a class="chip" href="' + escHtml(p.liveDemoUrl) + '" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>' : '') +
+            '<div style="display:flex;gap:6px;"><a class="chip chip-accent" href="' + escHtml(p.liveDemoUrl) + '" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>' +
+            '<a class="chip" href="' + escHtml(p.githubUrl) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
             '</div></div>';
         }).join('');
 
@@ -513,6 +511,9 @@
 
       { g: 'Live Demos', l: 'PredictIQ Live Demo', d: 'predictiq-cloud-analytics.onrender.com', run: function () { window.open('https://predictiq-cloud-analytics.onrender.com', '_blank', 'noopener,noreferrer'); } },
       { g: 'Live Demos', l: 'EKIA Live Demo', d: 'enterprise-knowledge-intelligence-a.vercel.app', run: function () { window.open('https://enterprise-knowledge-intelligence-a.vercel.app', '_blank', 'noopener,noreferrer'); } },
+      { g: 'Live Demos', l: 'AI Support Platform Live Demo', d: 'ai-support-platform-2xnp.onrender.com', run: function () { window.open('https://ai-support-platform-2xnp.onrender.com', '_blank', 'noopener,noreferrer'); } },
+      { g: 'Live Demos', l: 'ServiceNow AIOps Live Demo', d: 'enterprise-ai-servicenow-platform.vercel.app', run: function () { window.open('https://enterprise-ai-servicenow-platform.vercel.app', '_blank', 'noopener,noreferrer'); } },
+      { g: 'Live Demos', l: 'P2P & Payroll Live Demo', d: 'p2p-payroll-platform.vercel.app', run: function () { window.open('https://p2p-payroll-platform.vercel.app', '_blank', 'noopener,noreferrer'); } },
       { g: 'Live Demos', l: 'EKIA Backend API Docs', d: 'ekia-backend.onrender.com/docs', run: function () { window.open('https://ekia-backend.onrender.com/docs', '_blank', 'noopener,noreferrer'); } },
     ].concat(
       PROJECTS.map(function (p) {
@@ -620,10 +621,13 @@
 
     if (q.indexOf('live') !== -1 || q.indexOf('demo') !== -1) {
       return {
-        text: 'Both flagship systems have live demos: PredictIQ on Render Free + Neon PG16, and EKIA on Vercel Hobby + Render Free + Neon PG16 (note: Render Free services sleep after 15m idle and take ~30–50s to wake).',
+        text: 'All five projects have verified live demos opening in a new tab: PredictIQ, EKIA, AI Customer Support Platform, Enterprise AI ServiceNow Operations Portal, and P2P & Payroll Platform.',
         links: [
-          { label: 'PredictIQ Demo ↗', href: 'https://predictiq-cloud-analytics.onrender.com', ext: true },
-          { label: 'EKIA Demo ↗', href: 'https://enterprise-knowledge-intelligence-a.vercel.app', ext: true },
+          { label: 'PredictIQ ↗', href: 'https://predictiq-cloud-analytics.onrender.com', ext: true },
+          { label: 'EKIA ↗', href: 'https://enterprise-knowledge-intelligence-a.vercel.app', ext: true },
+          { label: 'AI Support ↗', href: 'https://ai-support-platform-2xnp.onrender.com', ext: true },
+          { label: 'ServiceNow ↗', href: 'https://enterprise-ai-servicenow-platform.vercel.app', ext: true },
+          { label: 'P2P & Payroll ↗', href: 'https://p2p-payroll-platform.vercel.app', ext: true },
         ],
       };
     }
@@ -800,6 +804,9 @@
         });
       }, { threshold: 0.07, rootMargin: '0px 0px -6% 0px' });
       document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+      window.__observeReveals = function () {
+        document.querySelectorAll('.rv:not(.v)').forEach(function (el) { io.observe(el); });
+      };
 
       var hero = document.getElementById('hero');
       if (hero && window.matchMedia('(pointer: fine)').matches) {
@@ -823,6 +830,8 @@
       }
     } else {
       document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('v'); });
+      var heroVid = document.getElementById('hero-photo');
+      if (heroVid && heroVid.pause) heroVid.pause();
     }
   }
 
@@ -862,17 +871,40 @@
     }
   }
 
+  function startHeroVideo() {
+    var vid = document.getElementById('hero-photo');
+    if (!vid || RM) return;
+    var src = vid.getAttribute('data-src');
+    if (src && !vid.getAttribute('src')) {
+      vid.setAttribute('src', src);
+      vid.autoplay = true;
+      var playAttempt = vid.play();
+      if (playAttempt && playAttempt.catch) playAttempt.catch(function () {});
+    }
+  }
+
   function boot() {
     renderFlagships();
-    renderSecondaryProjects();
-    renderExperienceAndCerts();
-    initArchitectureExplorer();
-    initTechUniverse();
-    var modals = initModals();
-    var kaiApi = initKai();
-    initCmdk(modals, kaiApi);
     initChromeAndMotion();
-    initContact();
+
+    setTimeout(function () {
+      renderSecondaryProjects();
+      renderExperienceAndCerts();
+      initArchitectureExplorer();
+      initTechUniverse();
+      var modals = initModals();
+      var kaiApi = initKai();
+      initCmdk(modals, kaiApi);
+      initContact();
+      if (window.__observeReveals) window.__observeReveals();
+    }, 0);
+
+    ['pointerdown', 'mousemove', 'scroll', 'keydown', 'touchstart'].forEach(function (evt) {
+      window.addEventListener(evt, startHeroVideo, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () {
+      setTimeout(startHeroVideo, 1800);
+    }, { once: true });
   }
 
   if (document.readyState === 'loading') {
