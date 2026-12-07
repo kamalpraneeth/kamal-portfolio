@@ -1,476 +1,437 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Batchu Kamal Praneeth — AI/ML Engineer &amp; ServiceNow Developer</title>
-<meta name="description" content="Portfolio of Batchu Kamal Praneeth — Software Engineer specializing in Backend AI Systems, RESTful APIs, and ServiceNow Enterprise Solutions. ServiceNow CAD &amp; CSA Certified.">
-<meta property="og:title" content="Batchu Kamal Praneeth | AI/ML Engineer">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#050510">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
-<!-- CDN Libraries (UMD - works with file://) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batchu Kamal Praneeth — AI/ML Engineer | Generative AI &amp; Agentic AI</title>
+  <meta
+    name="description"
+    content="Portfolio of Batchu Kamal Praneeth — AI/ML Engineer specializing in Generative AI, Agentic AI (LangGraph &amp; Hybrid RAG), Predictive ML (SHAP &amp; MLflow), FastAPI, and ServiceNow (CAD &amp; CSA)."
+  />
+  <link rel="canonical" href="https://kamal-portfolio-one-beta.vercel.app/" />
+  <meta name="theme-color" content="#04060c" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:title" content="Batchu Kamal Praneeth — AI/ML Engineer | Generative AI &amp; Agentic AI" />
+  <meta
+    property="og:description"
+    content="Flagship AI systems (PredictIQ &amp; EKIA), interactive architecture explorer, verified benchmarks, and engineering portfolio."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kamal-portfolio-one-beta.vercel.app/" />
+  <meta property="og:image" content="https://kamal-portfolio-one-beta.vercel.app/assets/projects/ekia/02-chat-citations.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Batchu Kamal Praneeth",
+      "jobTitle": "AI/ML Engineer | Generative AI & Agentic AI | Software Developer",
+      "url": "https://kamal-portfolio-one-beta.vercel.app/",
+      "email": "mailto:kamalpraneethbatchu@gmail.com",
+      "sameAs": [
+        "https://github.com/kamalpraneeth",
+        "https://linkedin.com/in/kamal-praneeth-batchu-352b68258"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Ramachandra College of Engineering, JNTUK"
+      }
+    }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="spb" aria-hidden="true"><div id="spf"></div></div>
+  <button type="button" id="stb" aria-label="Scroll to top">↑</button>
 
-<!-- BOOT -->
-<div id="boot" aria-label="Loading" role="status">
-  <div id="blogo">BKP</div>
-  <div id="bterm">
-    <div class="bl bdm"># Batchu Kamal Praneeth · Portfolio v2026.04 · Boot Sequence</div>
-    <div class="bl bok">✓ Runtime environment: Production · Secure</div>
-    <div class="bl bin">→ Loading ServiceNow CAD + CSA certifications...</div>
-    <div class="bl bok">✓ 3 certifications verified</div>
-    <div class="bl bin">→ Mounting AI/ML inference modules (FastAPI + LLaMA-3.1)...</div>
-    <div class="bl bok">✓ Hybrid ML + GenAI pipeline READY</div>
-    <div class="bl bin">→ Verifying live deployments...</div>
-    <div class="bl bok">✓ enterprise-ai-servicenow-platform.vercel.app · ONLINE</div>
-    <div class="bl bok">✓ p2p-payroll-platform.vercel.app · 48/48 tests · ONLINE</div>
-    <div class="bl bok">✓ ai-support-platform.onrender.com · 34/34 tests · ONLINE</div>
-    <div class="bl bwn">⚠ sales-analytics-pipeline.onrender.com · ONLINE (cold start)</div>
-    <div class="bl bok">✓ 90+ test assertions passing · All systems nominal</div>
-    <div class="bl bin">→ Initializing 3D neural network renderer...</div>
-    <div class="bl bok">✓ Welcome. Enjoy Kamal's Portfolio.</div>
-  </div>
-  <div id="bbar">
-    <div id="bbl"><span id="bst">Booting...</span><span id="bpct">0%</span></div>
-    <div id="bbt"><div id="bbf"></div></div>
-  </div>
-</div>
+  <!-- NAVIGATION -->
+  <header>
+    <nav id="nav" aria-label="Main navigation">
+      <div class="container ni">
+        <a class="brand" href="#hero">
+          <span class="brand-mark" aria-hidden="true">BKP</span>
+          <span>Kamal Praneeth</span>
+        </a>
 
-<!-- BG -->
-<div class="aurora"><div class="ab ab1"></div><div class="ab ab2"></div><div class="ab ab3"></div></div>
-<div class="grain"></div>
-<div id="spb" aria-hidden="true"><div id="spf"></div></div>
-<div id="cd" aria-hidden="true"></div>
-<div id="cr" aria-hidden="true"></div>
-<button id="stb" aria-label="Scroll to top">↑</button>
-
-<!-- NAV -->
-<nav id="nav" role="navigation" aria-label="Main navigation">
-  <div class="ni">
-    <div class="nlogo"><div class="ndot"></div>BKP · PORTFOLIO</div>
-    <ul class="nlinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#certs">Certs</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nr">
-      <div id="nclock" aria-live="polite">00:00:00</div>
-      <button class="nbtn" id="cmdktrigger" aria-label="Open command palette">⌘ /</button>
-      <button class="ib" id="thbtn" aria-label="Toggle theme">☀</button>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero" aria-labelledby="hname">
-  <canvas id="hcanvas" aria-hidden="true"></canvas>
-  <div class="hwrap">
-    <div class="hleft">
-      <div class="heyebrow"><span class="eydot"></span>Available for Opportunities · Open to Work</div>
-      <h1 class="hname" id="hname">Batchu Kamal<br><span class="hng">Praneeth</span></h1>
-      <p class="htitle"><strong>Software Engineer</strong> specializing in <strong>Backend AI Systems</strong>, RESTful APIs &amp; ServiceNow Enterprise Solutions. ServiceNow <strong>CAD &amp; CSA Certified</strong> Developer.</p>
-      <div class="hbadges">
-        <span class="hb">🐍 Python</span><span class="hb">⚙️ FastAPI</span><span class="hb">🤖 LLaMA-3.1</span>
-        <span class="hb">🏢 ServiceNow</span><span class="hb">🐳 Docker</span><span class="hb">⚡ AI/ML</span>
-      </div>
-      <div class="hcta">
-        <a href="#projects" class="btnp pbtn"><span>View Projects</span><span>↓</span></a>
-        <a href="#contact" class="btns">Get In Touch →</a>
-      </div>
-    </div>
-    <div class="hr">
-      <div class="hcard">
-        <div class="hchead">
-          <div class="hcav">BK</div>
-          <div><div class="hcn">Batchu Kamal Praneeth</div><div class="hcr">AI/ML Engineer · ServiceNow Dev</div></div>
-        </div>
-        <div class="hcst"><div class="stdot"></div>Open to Opportunities</div>
-        <div class="hcdi"></div>
-        <div class="hcrow"><span class="hcl">LOCATION</span><span class="hcv">Eluru, AP, India</span></div>
-        <div class="hcrow"><span class="hcl">DEGREE</span><span class="hcv">B.Tech CSE (AI/ML) · 8.1</span></div>
-        <div class="hcrow"><span class="hcl">GRADUATED</span><span class="hcv">April 2026</span></div>
-        <div class="hcrow"><span class="hcl">TESTS</span><span class="hcv" style="color:var(--green)">90+ Passing ✓</span></div>
-        <div class="hctags">
-          <span class="hctag">ServiceNow CAD</span><span class="hctag">ServiceNow CSA</span><span class="hctag">NPTEL ML</span>
-        </div>
-      </div>
-      <div class="sgrid" id="statrow">
-        <div class="sc2"><div class="snum"><span class="ticker" data-t="5" data-s="">0</span></div><div class="slbl">LIVE DEPLOYMENTS</div></div>
-        <div class="sc2"><div class="snum"><span class="ticker" data-t="90" data-s="+">0</span></div><div class="slbl">TESTS PASSING</div></div>
-        <div class="sc2"><div class="snum"><span class="ticker" data-t="3" data-s="">0</span></div><div class="slbl">CERTIFICATIONS</div></div>
-        <div class="sc2"><div class="snum"><span class="ticker" data-t="8" data-s=".1">0</span></div><div class="slbl">CGPA / 10</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="scrollhint" aria-hidden="true"><div class="shl">SCROLL</div><div class="shline"></div></div>
-</section>
-
-<div class="sdiv"></div>
-
-<!-- ABOUT -->
-<section class="sec" id="about" aria-labelledby="abtitle">
-  <div class="stag">✦ ABOUT ME</div>
-  <h2 class="stitle rv" id="abtitle">Engineer. Builder. Solver.</h2>
-  <div class="agrid">
-    <div class="atext rv">
-      <p>I'm <strong>Batchu Kamal Praneeth</strong>, an AI/ML engineer from Eluru, India. I graduated with a B.Tech in Computer Science (AI &amp; ML) in April 2026 with a <em>CGPA of 8.1/10</em> from JNTUK — Ramachandra College of Engineering.</p>
-      <p>My work lives at the intersection of <strong>backend engineering and artificial intelligence</strong> — building production microservices, RESTful APIs, and enterprise automation systems. I specialize in taking AI/ML from Jupyter notebooks into <strong>real production environments</strong> with Docker, CI/CD pipelines, and comprehensive test coverage.</p>
-      <p>I'm also a <strong>ServiceNow Certified Application Developer (CAD) and System Administrator (CSA)</strong> with hands-on experience building enterprise AIOps platforms with live PDI REST API integration and human-in-the-loop governance.</p>
-      <p>Every project I ship is <em>live, deployable, and verified</em> — no vague demos, no inflated metrics. Just code that works.</p>
-      <div class="alinks">
-        <a href="https://github.com/kamalpraneeth" target="_blank" rel="noopener" class="alink">⚡ GitHub</a>
-        <a href="https://linkedin.com/in/kamal-praneeth-batchu-352b68258" target="_blank" rel="noopener" class="alink">🔗 LinkedIn</a>
-        <a href="mailto:kamalpraneethbatchu@gmail.com" class="alink">✉ Email</a>
-      </div>
-    </div>
-    <div class="ar rv d2">
-      <div class="rgrid">
-        <div class="rc"><svg class="rsvg" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="24" stroke="rgba(124,58,237,.2)" stroke-width="5"/><circle cx="30" cy="30" r="24" stroke="url(#g1)" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="25" transform="rotate(-90 30 30)"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs></svg><div><div class="rv2">8.1</div><div class="rl2">CGPA/10</div></div></div>
-        <div class="rc"><svg class="rsvg" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="24" stroke="rgba(34,211,238,.2)" stroke-width="5"/><circle cx="30" cy="30" r="24" stroke="url(#g2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="8" transform="rotate(-90 30 30)"/><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs></svg><div><div class="rv2">5</div><div class="rl2">LIVE APPS</div></div></div>
-        <div class="rc"><svg class="rsvg" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="24" stroke="rgba(16,185,129,.2)" stroke-width="5"/><circle cx="30" cy="30" r="24" stroke="url(#g3)" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="18" transform="rotate(-90 30 30)"/><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs></svg><div><div class="rv2">90+</div><div class="rl2">TESTS ✓</div></div></div>
-        <div class="rc"><svg class="rsvg" viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="24" stroke="rgba(236,72,153,.2)" stroke-width="5"/><circle cx="30" cy="30" r="24" stroke="url(#g4)" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="50" transform="rotate(-90 30 30)"/><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ec4899"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs></svg><div><div class="rv2">3</div><div class="rl2">CERTS</div></div></div>
-      </div>
-      <div class="ecard">
-        <div class="ehead"><div class="edeg">B.Tech CSE (AI &amp; ML)</div><div class="ecgpa">CGPA 8.1/10</div></div>
-        <div class="euni">JNTUK — Ramachandra College of Engineering, Eluru, AP</div>
-        <div class="eper">2022 — April 2026 · Completed</div>
-      </div>
-      <div class="ghcard" id="ghcard">
-        <div class="ghs"><div class="ghnum" id="ghrepos">—</div><div class="ghlbl">REPOS</div></div>
-        <div class="ghs"><div class="ghnum" id="ghfol">—</div><div class="ghlbl">FOLLOWERS</div></div>
-        <div class="ghs"><div class="ghnum" id="ghstars">—</div><div class="ghlbl">STARS</div></div>
-        <a href="https://github.com/kamalpraneeth" target="_blank" rel="noopener" class="alink" style="margin:0">⚡ GitHub ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="sdiv"></div>
-
-<!-- SKILLS -->
-<section class="sec" id="skills" aria-labelledby="sktitle">
-  <div class="stag">⚡ TECHNICAL SKILLS</div>
-  <h2 class="stitle rv" id="sktitle">The Tech Arsenal</h2>
-  <p class="ssub rv">Production-proven skills across AI/ML, backend engineering, DevOps, and ServiceNow enterprise platforms.</p>
-  <div class="skgrid">
-    <div class="skcat rv">
-      <div class="skicon">🤖</div><div class="sktitle">AI / ML &amp; GenAI</div>
-      <div class="sbi"><div class="sbl"><span>Python</span><span class="sbp">92%</span></div><div class="sbt"><div class="sbf fv" data-p="92"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>Scikit-learn</span><span class="sbp">85%</span></div><div class="sbt"><div class="sbf fc" data-p="85"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>LLMs (Groq LLaMA-3.1)</span><span class="sbp">78%</span></div><div class="sbt"><div class="sbf fp" data-p="78"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>NLP / VADER Sentiment</span><span class="sbp">80%</span></div><div class="sbt"><div class="sbf fg" data-p="80"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>Pandas / NumPy</span><span class="sbp">88%</span></div><div class="sbt"><div class="sbf fa" data-p="88"></div></div></div>
-    </div>
-    <div class="skcat rv d1">
-      <div class="skicon">⚙️</div><div class="sktitle">Backend &amp; APIs</div>
-      <div class="sbi"><div class="sbl"><span>FastAPI</span><span class="sbp">88%</span></div><div class="sbt"><div class="sbf fv" data-p="88"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>Flask</span><span class="sbp">82%</span></div><div class="sbt"><div class="sbf fc" data-p="82"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>Node.js / Express</span><span class="sbp">75%</span></div><div class="sbt"><div class="sbf fg" data-p="75"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>RESTful API Design</span><span class="sbp">90%</span></div><div class="sbt"><div class="sbf fp" data-p="90"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>SQL / SQLite / MySQL</span><span class="sbp">83%</span></div><div class="sbt"><div class="sbf fa" data-p="83"></div></div></div>
-    </div>
-    <div class="skcat rv d2">
-      <div class="skicon">🐳</div><div class="sktitle">DevOps &amp; Infrastructure</div>
-      <div class="sbi"><div class="sbl"><span>Docker</span><span class="sbp">80%</span></div><div class="sbt"><div class="sbf fc" data-p="80"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>GitHub Actions (CI/CD)</span><span class="sbp">78%</span></div><div class="sbt"><div class="sbf fv" data-p="78"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>Linux</span><span class="sbp">75%</span></div><div class="sbt"><div class="sbf fg" data-p="75"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>Unit Testing</span><span class="sbp">86%</span></div><div class="sbt"><div class="sbf fp" data-p="86"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>Power BI</span><span class="sbp">72%</span></div><div class="sbt"><div class="sbf fa" data-p="72"></div></div></div>
-    </div>
-    <div class="skcat rv">
-      <div class="skicon">🏢</div><div class="sktitle">ServiceNow &amp; Enterprise</div>
-      <div class="sbi"><div class="sbl"><span>PDI REST API Integration</span><span class="sbp">85%</span></div><div class="sbt"><div class="sbf fv" data-p="85"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>Incident Management</span><span class="sbp">82%</span></div><div class="sbt"><div class="sbf fc" data-p="82"></div></div></div>
-      <div class="sbi"><div class="sbl"><span>Studio / Scripting</span><span class="sbp">78%</span></div><div class="sbt"><div class="sbf fg" data-p="78"></div></div></div>
-      <div class="tcloud" style="margin-top:1.2rem">
-        <span class="cbadge">CAD Certified ✓</span><span class="cbadge">CSA Certified ✓</span>
-        <span class="cbadge">AIOps Gateway</span><span class="cbadge">HITL Governance</span>
-      </div>
-    </div>
-    <div class="skcat rv d1">
-      <div class="skicon">📐</div><div class="sktitle">Core CS &amp; Concepts</div>
-      <div class="tcloud">
-        <span class="stag2">Data Structures</span><span class="stag2">Algorithms</span><span class="stag2">System Design</span>
-        <span class="stag2">OOP</span><span class="stag2">Microservices</span><span class="stag2">Agile / Scrum</span>
-        <span class="stag2">Git</span><span class="stag2">Java</span><span class="stag2">C++</span>
-        <span class="stag2">JavaScript</span><span class="stag2">HTML / CSS</span><span class="stag2">TF-IDF</span>
-        <span class="stag2">Random Forest</span><span class="stag2">Logistic Regression</span>
-      </div>
-    </div>
-    <div class="whycard rv d2">
-      <div class="skicon">✦</div>
-      <div class="sktitle" style="background:linear-gradient(135deg,var(--v2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Why Hire Kamal?</div>
-      <div class="wi"><strong>5 live deployments</strong> — not just GitHub repos</div>
-      <div class="wi"><strong>90+ passing tests</strong> — he writes comprehensive tests</div>
-      <div class="wi"><strong>ServiceNow CAD + CSA</strong> certified with real enterprise platform</div>
-      <div class="wi"><strong>Hybrid ML + LLM</strong> architecture — genuinely novel</div>
-      <div class="wi"><strong>Zero fabricated metrics</strong> — every number is real</div>
-      <div class="wi"><strong>Available immediately</strong> — graduated April 2026</div>
-    </div>
-  </div>
-</section>
-
-<div class="sdiv"></div>
-
-<!-- EXPERIENCE -->
-<section class="sec" id="experience" aria-labelledby="extitle">
-  <div class="stag">💼 EXPERIENCE</div>
-  <h2 class="stitle rv" id="extitle">Work History</h2>
-  <p class="ssub rv">2 verified internship positions with hands-on engineering deliverables.</p>
-  <div class="etl">
-    <div class="ei rv">
-      <div class="edw"><div class="edot"></div></div>
-      <div class="ecard2">
-        <div class="ehead2"><div class="erole">AI/ML Virtual Intern</div><div class="eperiod">Jun 2024 – Aug 2024</div></div>
-        <div class="eco">EXCELR (APSCHE) · Virtual, India</div>
-        <ul class="epts">
-          <li><strong>NumPy Pipelines &amp; ML Benchmarking:</strong> Engineered vectorized NumPy data preprocessing pipelines and conducted cross-validation hyperparameter tuning across ML models in an Agile/Scrum environment.</li>
-          <li><strong>Automation &amp; Testing:</strong> Authored Linux environment configuration scripts, implemented unit testing routines, and documented reproducible ML model evaluation pipelines.</li>
+        <ul class="nlinks">
+          <li><a href="#flagships">Flagships</a></li>
+          <li><a href="#secondary-projects">Projects</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#skills">Tech Universe</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#certs">Certs</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-        <div class="etags"><span class="etag">Python</span><span class="etag">NumPy</span><span class="etag">Scikit-learn</span><span class="etag">Unit Testing</span><span class="etag">Linux</span><span class="etag">Agile</span></div>
-      </div>
-    </div>
-    <div class="ei rv d2">
-      <div class="edw"><div class="edot" style="background:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.2),0 0 16px rgba(34,211,238,.5)"></div></div>
-      <div class="ecard2">
-        <div class="ehead2"><div class="erole">Web Development Intern</div><div class="eperiod">May 2024 – Jun 2024</div></div>
-        <div class="eco">CSEDGE · Virtual, India</div>
-        <ul class="epts">
-          <li><strong>Node.js API Microservices &amp; Security:</strong> Implemented RESTful API endpoints and Express.js microservices with JWT authentication logic, participating in Git feature branching and pull request reviews.</li>
-        </ul>
-        <div class="etags"><span class="etag">Node.js</span><span class="etag">Express.js</span><span class="etag">JWT</span><span class="etag">REST APIs</span><span class="etag">Git</span></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<div class="sdiv"></div>
-
-<!-- PROJECTS -->
-<section class="sec" id="projects" aria-labelledby="ptitle">
-  <div class="stag">🚀 PROJECTS</div>
-  <h2 class="stitle rv" id="ptitle">Production-Verified Work</h2>
-  <p class="ssub rv">5 live, deployed projects. Every metric is real. Every demo works.</p>
-  <div class="bento">
-    <div class="pcard pfeat rv" id="proj1">
-      <div class="pglow pgv"></div><div class="pglow pgc"></div>
-      <div class="pcin">
-        <div class="pmrow"><div class="pnum">01 / FEATURED</div><div class="pmet">⚡ Live on Vercel</div></div>
-        <div class="picon">🏢</div>
-        <h3 class="pname">Enterprise AI ServiceNow Operations Portal</h3>
-        <p class="pdesc">AIOps ticket gateway with real-time ServiceNow PDI (dev390619) REST API sync. 3-tier confidence routing: ≥90% Auto-Create INC, 70–89% Review Queue, &lt;70% Manual. Manager Review Console for Human-in-the-Loop governance + immutable AI Audit Trail.</p>
-        <div class="pstack"><span class="ptag">JavaScript</span><span class="ptag">HTML5/CSS3</span><span class="ptag">ServiceNow PDI REST API</span><span class="ptag">AI Pipeline</span></div>
-        <div class="pacts">
-          <button class="pb2 pb2pr pbtn" data-url="https://enterprise-ai-servicenow-platform.vercel.app" data-title="Enterprise AI ServiceNow Platform">⚡ Live Demo</button>
-          <a href="https://github.com/kamalpraneeth/enterprise-ai-servicenow-platform" target="_blank" rel="noopener" class="pb2 pb2gh">GitHub ↗</a>
-          <button class="pb2 pb2gh abtn" data-arch="sn">{ } Code</button>
+        <div class="nav-actions">
+          <button type="button" class="btn btn-ghost btn-sm nav-desktop-only" id="quickview-trigger">Quick View</button>
+          <button type="button" class="btn btn-sm nav-desktop-only" id="cmdk-trigger">
+            <span>Search</span>
+            <kbd class="nav-kbd">Ctrl K</kbd>
+            <span class="sr-only">Open command palette</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="thbtn" aria-label="Toggle color theme">☀</button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            ☰
+          </button>
         </div>
       </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#flagships">Flagships (PredictIQ &amp; EKIA)</a>
+      <a href="#secondary-projects">Additional Systems</a>
+      <a href="#architecture">Architecture Explorer</a>
+      <a href="#skills">Technology Universe</a>
+      <a href="#experience">Experience &amp; Education</a>
+      <a href="#certs">Certifications</a>
+      <a href="#contact">Contact</a>
+      <button type="button" class="btn btn-primary" id="mobile-quickview-trigger">Recruiter Quick View / Print Summary</button>
+      <button type="button" class="btn" id="mobile-cmdk-trigger">Command Palette (Ctrl K)</button>
     </div>
-    <div class="pcard pmed rv d1" id="proj2">
-      <div class="pcin">
-        <div class="pnum">02</div><div class="picon">💰</div>
-        <h3 class="pname">P2P &amp; Payroll Platform</h3>
-        <p class="pdesc">Spring Boot 3.x microservices with React 19 + Tailwind v4 "Ledger Console" frontend. Integrates procurement, invoicing, and payroll with database-level idempotency and route-based code splitting.</p>
-        <div class="pmet" style="margin-top:.5rem">48 Tests · Docker Compose</div>
-        <div class="pstack"><span class="ptag">Spring Boot</span><span class="ptag">React 19</span><span class="ptag">Tailwind v4</span><span class="ptag">Docker Compose</span></div>
-        <div class="pacts">
-          <button class="pb2 pb2pr pbtn" data-url="https://p2p-payroll-platform.vercel.app" data-title="P2P &amp; Payroll Platform">Live Demo</button>
-          <a href="https://github.com/kamalpraneeth/p2p-payroll-platform" target="_blank" rel="noopener" class="pb2 pb2gh">GitHub ↗</a>
-          <button class="pb2 pb2gh abtn" data-arch="payroll">{ } Code</button>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section id="hero" aria-labelledby="hero-name">
+      <div class="hero-stage" id="hero-neural-stage">
+        <div class="hero-fallback-grid" aria-hidden="true"></div>
+      </div>
+      <div id="hero-spotlight" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="heyebrow" data-hero-enter>
+            <span class="eydot" aria-hidden="true"></span>
+            <span>B.Tech CSE (AI &amp; ML) 2026 &middot; Available for Full-Time Roles</span>
+          </div>
+
+          <h1 class="hname" id="hero-name">Batchu Kamal Praneeth</h1>
+
+          <p class="htagline" data-hero-enter>
+            AI/ML Engineer | Generative AI &amp; Agentic AI | Software Developer
+          </p>
+
+          <p class="hintro" data-hero-enter>
+            AI &amp; Machine Learning graduate building intelligent software systems, advanced AI applications, scalable backend solutions and data-driven platforms.
+          </p>
+
+          <div class="hcta" data-hero-enter>
+            <a class="btn btn-primary" href="#flagships" data-magnetic>Explore Projects</a>
+            <button type="button" class="btn" id="hero-quickview-btn" data-magnetic>Recruiter Quick View / Resume</button>
+            <a class="btn btn-ghost" href="#contact">Contact →</a>
+          </div>
+
+          <div class="hlinks" data-hero-enter>
+            <a class="chip chip-accent" href="https://github.com/kamalpraneeth" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="chip chip-accent" href="https://linkedin.com/in/kamal-praneeth-batchu-352b68258" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="chip" href="mailto:kamalpraneethbatchu@gmail.com">kamalpraneethbatchu@gmail.com</a>
+          </div>
+
+          <div class="hevidence" data-hero-enter>
+            <div class="ev-item">
+              <div class="ev-val">2 Flagships</div>
+              <div class="ev-lbl">PredictIQ &amp; EKIA Live Platforms</div>
+            </div>
+            <div class="ev-item">
+              <div class="ev-val">100% (15/15)</div>
+              <div class="ev-lbl">EKIA Unseen RAG Benchmark</div>
+            </div>
+            <div class="ev-item">
+              <div class="ev-val">0.8391 AUC</div>
+              <div class="ev-lbl">PredictIQ XGBoost Telco Churn</div>
+            </div>
+            <div class="ev-item">
+              <div class="ev-val">CAD &middot; CSA &middot; NPTEL</div>
+              <div class="ev-lbl">Verified Credentials</div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="pcard pmed rv d2" id="proj3">
-      <div class="pcin">
-        <div class="pnum">03</div><div class="picon">🤖</div>
-        <h3 class="pname">AI Support Platform</h3>
-        <p class="pdesc">FastAPI + Groq LLaMA-3.1-8B + scikit-learn. Hybrid ML + GenAI ticket classifier with VADER sentiment. 34/34 CI tests. Docker + GitHub Actions.</p>
-        <div class="pmet" style="margin-top:.5rem">34/34 Tests · &lt;100ms Latency</div>
-        <div class="pstack"><span class="ptag">FastAPI</span><span class="ptag">LLaMA-3.1</span><span class="ptag">Docker</span><span class="ptag">GitHub Actions</span></div>
-        <div class="pacts">
-          <button class="pb2 pb2pr pbtn" data-url="https://ai-support-platform-2xnp.onrender.com" data-title="AI Support Platform">Live Demo</button>
-          <a href="https://github.com/kamalpraneeth/ai-support-platform" target="_blank" rel="noopener" class="pb2 pb2gh">GitHub</a>
-          <button class="pb2 pb2gh abtn" data-arch="ai">{ } Code</button>
+    </section>
+
+    <div class="sdiv"></div>
+
+    <!-- FLAGSHIPS -->
+    <section class="section" id="flagships" aria-labelledby="flagships-title">
+      <div class="container">
+        <div class="eyebrow">Flagship Platforms</div>
+        <h2 class="stitle rv" id="flagships-title">PredictIQ &amp; EKIA — Production-Grade AI Systems</h2>
+        <p class="ssub rv">
+          Two comprehensive engineering platforms presented with genuine application screenshots, verified benchmark scopes, interactive case studies, and live deployments.
+        </p>
+        <div class="flagships-stack" id="flagships-list"></div>
+      </div>
+    </section>
+
+    <div class="sdiv"></div>
+
+    <!-- SECONDARY PROJECTS -->
+    <section class="section" id="secondary-projects" aria-labelledby="secondary-title">
+      <div class="container">
+        <div class="eyebrow">Engineering Portfolio</div>
+        <h2 class="stitle rv" id="secondary-title">Applied AI, ServiceNow AIOps &amp; Microservices</h2>
+        <p class="ssub rv">
+          Three additional verified systems spanning multimodal support triage, governed ITSM automation, and decoupled Java microservices.
+        </p>
+        <div class="secondary-grid" id="secondary-list"></div>
+      </div>
+    </section>
+
+    <div class="sdiv"></div>
+
+    <!-- ARCHITECTURE EXPLORER -->
+    <section class="section" id="architecture" aria-labelledby="arch-title">
+      <div class="container">
+        <div class="eyebrow">Interactive Architecture Explorer</div>
+        <h2 class="stitle rv" id="arch-title">Trace How the Flagship Pipelines Execute</h2>
+        <p class="ssub rv">
+          Inspect component boundaries, database connections, AI inference providers, and deployment layers across EKIA and PredictIQ.
+        </p>
+        <div class="glass-panel arch-shell rv" id="arch-explorer-root"></div>
+      </div>
+    </section>
+
+    <div class="sdiv"></div>
+
+    <!-- TECH UNIVERSE -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="eyebrow">Technology Intelligence Universe</div>
+        <h2 class="stitle rv" id="skills-title">Verified Stack Mapped to Real Projects</h2>
+        <p class="ssub rv">
+          Explore capabilities by domain and inspect which shipped platforms rely on each technology—with zero arbitrary skill percentage bars.
+        </p>
+        <div id="tech-universe-root" class="rv"></div>
+      </div>
+    </section>
+
+    <div class="sdiv"></div>
+
+    <!-- ABOUT & EXPERIENCE -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="container">
+        <div class="eyebrow">Background &amp; Experience</div>
+        <h2 class="stitle rv" id="exp-title">Education &amp; Verified Internships</h2>
+
+        <div class="about-grid">
+          <div class="glass-panel ecard rv">
+            <h3 style="margin:0 0 10px;font-family:var(--font-display);font-size:1.16rem;">About Batchu Kamal Praneeth</h3>
+            <p style="margin:0 0 12px;color:var(--text-secondary);">
+              I'm an AI/ML Engineer from Eluru, Andhra Pradesh, specializing in bridging machine learning and Generative AI with dependable backend engineering, automated testing, and cloud deployment.
+            </p>
+            <p style="margin:0;color:var(--text-secondary);">
+              Alongside Python, FastAPI, LangGraph, and pgvector systems, I am a ServiceNow Certified Application Developer (CAD) and Certified System Administrator (CSA) with hands-on Java/Spring Boot microservices experience.
+            </p>
+          </div>
+
+          <div class="glass-panel ecard rv">
+            <span class="chip chip-accent" style="margin-bottom:10px;">Completed April 2026</span>
+            <h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:1.12rem;">B.Tech CSE (AI &amp; ML)</h3>
+            <div style="color:var(--ice);font-size:0.92rem;">JNTUK — Ramachandra College of Engineering, Eluru, AP</div>
+            <div style="margin:8px 0 10px;font-family:var(--font-mono);color:var(--cyan);font-size:0.86rem;">2022 – April 2026 &middot; CGPA: 8.1 / 10</div>
+            <div class="tag-row" style="margin-bottom:0;">
+              <span class="chip">DSA</span><span class="chip">Machine Learning</span><span class="chip">DBMS</span><span class="chip">Software Engineering</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline" id="experience-list"></div>
+      </div>
+    </section>
+
+    <div class="sdiv"></div>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section" id="certs" aria-labelledby="certs-title">
+      <div class="container">
+        <div class="eyebrow">Credentials</div>
+        <h2 class="stitle rv" id="certs-title">Certifications &amp; Internship Certificates</h2>
+        <p class="ssub rv">Hover to inspect details or click any credential to open the full verified certificate.</p>
+
+        <h3 class="cgrid-title" style="margin-top:0;">Professional &amp; Academic Certifications</h3>
+        <div class="cgrid" id="pro-certs-list"></div>
+
+        <h3 class="cgrid-title">Internship Completion Certificates</h3>
+        <div class="cgrid" id="intern-certs-list"></div>
+      </div>
+    </section>
+
+    <div class="sdiv"></div>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="eyebrow">Contact</div>
+        <h2 class="stitle rv" id="contact-title">Let's Build Intelligent Systems Together</h2>
+        <p class="ssub rv">Open to full-time AI/ML, Generative AI, and Software Engineering roles. Direct contact channels below.</p>
+
+        <div class="ctgrid">
+          <div class="clinks rv">
+            <div class="clnk">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">EMAIL</div>
+                <a href="mailto:kamalpraneethbatchu@gmail.com" style="font-weight:600;">kamalpraneethbatchu@gmail.com</a>
+              </div>
+              <button type="button" class="btn btn-sm" id="copy-email-btn"><span id="copy-email-status">Copy</span></button>
+            </div>
+
+            <a class="clnk" href="tel:+916301179267">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">PHONE</div>
+                <div style="font-weight:600;">+91 6301179267</div>
+              </div>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <a class="clnk" href="https://linkedin.com/in/kamal-praneeth-batchu-352b68258" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">LINKEDIN</div>
+                <div style="font-weight:600;">kamal-praneeth-batchu-352b68258</div>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a class="clnk" href="https://github.com/kamalpraneeth" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">GITHUB</div>
+                <div style="font-weight:600;">github.com/kamalpraneeth</div>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <form class="glass-panel cform rv" id="cform" novalidate>
+            <div>
+              <label class="fl" for="cname">Your Name</label>
+              <input class="fc2" type="text" id="cname" placeholder="Hiring Manager / Engineer" required autocomplete="name" />
+            </div>
+            <div>
+              <label class="fl" for="cemail">Reply Email</label>
+              <input class="fc2" type="email" id="cemail" placeholder="you@company.com" required autocomplete="email" />
+            </div>
+            <div>
+              <label class="fl" for="csubj">Subject</label>
+              <input class="fc2" type="text" id="csubj" placeholder="Opportunity / Collaboration" />
+            </div>
+            <div>
+              <label class="fl" for="cmsg">Message</label>
+              <textarea class="fc2" id="cmsg" placeholder="Tell me about the role or project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" id="fsubmit">Compose in Email Client →</button>
+            <div class="fsucc" id="fsucc" role="status" aria-live="polite"></div>
+          </form>
         </div>
       </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container fin">
+      <div>&copy; 2026 Batchu Kamal Praneeth &middot; Eluru, Andhra Pradesh, India</div>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <a href="https://github.com/kamalpraneeth" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/kamal-praneeth-batchu-352b68258" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span>Press <kbd class="nav-kbd">Ctrl K</kbd> to search</span>
+      </div>
     </div>
-    <div class="pcard pmed rv d1" id="proj4">
-      <div class="pcin">
-        <div class="pnum">04</div><div class="picon">📊</div>
-        <h3 class="pname">Sales Analytics Pipeline</h3>
-        <p class="pdesc">Pandas/SQLite ETL pipeline. Interactive Power BI dashboards, margin analysis, and sales metrics tracking.</p>
-        <div class="pmet" style="margin-top:.5rem">$10M+ ETL · 12.37% Insights</div>
-        <div class="pstack"><span class="ptag">Python</span><span class="ptag">Pandas</span><span class="ptag">SQLite</span><span class="ptag">Power BI</span></div>
-        <div class="pacts" style="margin-top:.5rem">
-          <button class="pb2 pb2pr pbtn" data-url="https://sales-analytics-pipeline.onrender.com" data-title="Sales Analytics">Live Demo</button>
-          <a href="https://github.com/kamalpraneeth/sales-analytics-pipeline" target="_blank" rel="noopener" class="pb2 pb2gh">GitHub ↗</a>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="modal-panel" style="max-width:1040px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="lightbox-title" style="margin:0 0 4px;font-family:var(--font-display);"></h3>
+          <p id="lightbox-caption" style="margin:0;color:var(--text-secondary);font-size:0.88rem;"></p>
         </div>
+        <button type="button" class="modal-close" id="lightbox-close-btn" aria-label="Close image preview">✕</button>
       </div>
+      <img class="lightbox-img" id="lightbox-img" alt="" />
     </div>
-    <div class="pcard pmed rv d2" id="proj5">
-      <div class="pcin">
-        <div class="pnum">05</div><div class="picon">🏠</div>
-        <h3 class="pname">CA House Price Predictor</h3>
-        <p class="pdesc">Random Forest regression API with R² 0.7734 and RMSE 0.5449. Fully containerized with FastAPI frontend.</p>
-        <div class="pmet" style="margin-top:.5rem">R² 0.7734 · Dockerized</div>
-        <div class="pstack"><span class="ptag">FastAPI</span><span class="ptag">Random Forest</span><span class="ptag">Docker</span></div>
-        <div class="pacts" style="margin-top:.5rem">
-          <a href="https://github.com/kamalpraneeth/california-house-price-predictor" target="_blank" rel="noopener" class="pb2 pb2gh">GitHub ↗</a>
-          <button class="pb2 pb2gh abtn" data-arch="house">{ } Code</button>
-        </div>
+  </div>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-backdrop" id="case-study-modal" role="dialog" aria-modal="true" aria-label="Project case study" hidden>
+    <div class="modal-panel" id="case-study-content"></div>
+  </div>
+
+  <!-- RECRUITER QUICK VIEW MODAL -->
+  <div class="modal-backdrop" id="quickview-modal" role="dialog" aria-modal="true" aria-label="Recruiter Quick View" hidden>
+    <div class="modal-panel" id="quickview-content"></div>
+  </div>
+
+  <!-- COMMAND PALETTE -->
+  <div class="modal-backdrop" id="cmdk-modal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="modal-panel cmdk-box">
+      <div class="csrch">
+        <span aria-hidden="true">⌘</span>
+        <input id="cmdk-input" type="text" placeholder="Search projects, architecture, live demos, or sections..." autocomplete="off" spellcheck="false" />
+        <button type="button" class="modal-close" id="cmdk-close" aria-label="Close command palette">✕</button>
       </div>
+      <div class="clist" id="cmdk-list" role="listbox" aria-label="Command palette results"></div>
     </div>
   </div>
-</section>
 
-<div class="sdiv"></div>
-
-<!-- CERTS -->
-<section class="sec" id="certs" aria-labelledby="ctitle2">
-  <div class="stag">🏅 CERTIFICATIONS</div>
-  <h2 class="stitle rv" id="ctitle2">Credentials &amp; Badges</h2>
-  <p class="ssub rv">Hover to flip · Click to view full certificate · All verified.</p>
-  <div class="cgrid">
-    <div class="ccrd rv" role="button" tabindex="0" data-img="assets/certificates/servicenow-cad.jpg" data-cap="ServiceNow Certified Application Developer (CAD)">
-      <div class="ccin"><div class="cface"><img src="assets/certificates/servicenow-cad.jpg" alt="ServiceNow CAD" loading="lazy"><div class="cfn">ServiceNow CAD</div><div class="cfi">CERTIFIED APPLICATION DEVELOPER</div></div><div class="cback"><div class="cbi">🏢</div><div class="cbt">Certified Application Developer</div><div class="cbs">ServiceNow</div><button class="cbb">View Certificate</button></div></div>
-    </div>
-    <div class="ccrd rv d1" role="button" tabindex="0" data-img="assets/certificates/servicenow-csa.jpg" data-cap="ServiceNow Certified System Administrator (CSA)">
-      <div class="ccin"><div class="cface"><img src="assets/certificates/servicenow-csa.jpg" alt="ServiceNow CSA" loading="lazy"><div class="cfn">ServiceNow CSA</div><div class="cfi">CERTIFIED SYSTEM ADMINISTRATOR</div></div><div class="cback"><div class="cbi">🏢</div><div class="cbt">Certified System Administrator</div><div class="cbs">ServiceNow</div><button class="cbb">View Certificate</button></div></div>
-    </div>
-    <div class="ccrd rv d2" role="button" tabindex="0" data-img="assets/certificates/nptel-intro-to-ml.jpg" data-cap="NPTEL Introduction to Machine Learning">
-      <div class="ccin"><div class="cface"><img src="assets/certificates/nptel-intro-to-ml.jpg" alt="NPTEL ML" loading="lazy"><div class="cfn">NPTEL ML</div><div class="cfi">INTRO TO MACHINE LEARNING</div></div><div class="cback"><div class="cbi">🎓</div><div class="cbt">Introduction to Machine Learning</div><div class="cbs">NPTEL · IIT</div><button class="cbb">View Certificate</button></div></div>
-    </div>
-    <div class="ccrd rv d3" role="button" tabindex="0" data-img="assets/certificates/excelr-aiml-internship.jpg" data-cap="EXCELR AI/ML Virtual Internship">
-      <div class="ccin"><div class="cface"><img src="assets/certificates/excelr-aiml-internship.jpg" alt="EXCELR Internship" loading="lazy"><div class="cfn">EXCELR Internship</div><div class="cfi">AI/ML VIRTUAL INTERNSHIP</div></div><div class="cback"><div class="cbi">🤖</div><div class="cbt">AI/ML Virtual Internship</div><div class="cbs">EXCELR (APSCHE)</div><button class="cbb">View Certificate</button></div></div>
-    </div>
-    <div class="ccrd rv d4" role="button" tabindex="0" data-img="assets/certificates/csedge-webdev-internship.jpg" data-cap="CSEDGE Web Development Internship">
-      <div class="ccin"><div class="cface"><img src="assets/certificates/csedge-webdev-internship.jpg" alt="CSEDGE Internship" loading="lazy"><div class="cfn">CSEDGE Internship</div><div class="cfi">WEB DEVELOPMENT INTERNSHIP</div></div><div class="cback"><div class="cbi">💻</div><div class="cbt">Web Development Internship</div><div class="cbs">CSEDGE</div><button class="cbb">View Certificate</button></div></div>
-    </div>
-  </div>
-</section>
-
-<div class="sdiv"></div>
-
-<!-- CONTACT -->
-<section class="sec" id="contact" aria-labelledby="ctitle3">
-  <div class="stag">✉ CONTACT</div>
-  <h2 class="stitle rv" id="ctitle3">Let's Build Something</h2>
-  <p class="ssub rv">Open to full-time roles, freelance &amp; collaborations. I respond within 24 hours.</p>
-  <div class="ctgrid">
-    <div class="ctinfo rv">
-      <div class="ctitle">Get in touch</div>
-      <div class="csub">I'm actively looking for opportunities. Email is best — I typically respond within 24 hours. Let's talk!</div>
-      <div class="clinks">
-        <a href="mailto:kamalpraneethbatchu@gmail.com" class="clnk"><div class="clico" style="background:rgba(234,67,53,.14);color:#EA4335">✉</div><div><div class="clbl">EMAIL</div><div class="clval">kamalpraneethbatchu@gmail.com</div></div><div class="clarr">→</div></a>
-        <a href="tel:+916301179267" class="clnk"><div class="clico" style="background:rgba(16,185,129,.14);color:var(--green)">📱</div><div><div class="clbl">PHONE</div><div class="clval">+91 6301179267</div></div><div class="clarr">→</div></a>
-        <a href="https://linkedin.com/in/kamal-praneeth-batchu-352b68258" target="_blank" rel="noopener" class="clnk"><div class="clico" style="background:rgba(10,102,194,.14);color:#0A66C2">🔗</div><div><div class="clbl">LINKEDIN</div><div class="clval">kamal-praneeth-batchu-352b68258</div></div><div class="clarr">↗</div></a>
-        <a href="https://github.com/kamalpraneeth" target="_blank" rel="noopener" class="clnk"><div class="clico" style="background:rgba(255,255,255,.07);color:var(--text)">⚡</div><div><div class="clbl">GITHUB</div><div class="clval">github.com/kamalpraneeth</div></div><div class="clarr">↗</div></a>
+  <!-- KAI ASSISTANT -->
+  <button type="button" id="ctoggle" aria-label="Ask KAI portfolio assistant" aria-expanded="false" aria-controls="cwin">
+    <span>Ask KAI</span>
+  </button>
+  <section id="cwin" aria-label="KAI Portfolio Assistant" hidden>
+    <div class="chh">
+      <div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:0.95rem;">KAI &middot; Portfolio Guide</div>
+        <div style="font-size:0.74rem;color:var(--text-muted);">Grounded in verified project &amp; credential data</div>
       </div>
+      <button type="button" class="modal-close" id="cclose" aria-label="Close KAI assistant">✕</button>
     </div>
-    <div class="cform rv d2">
-      <form id="cform" novalidate>
-        <div class="fg2"><label class="fl" for="cname">YOUR NAME</label><input class="fc2" type="text" id="cname" placeholder="John Doe" required autocomplete="name"></div>
-        <div class="fg2"><label class="fl" for="cemail">EMAIL ADDRESS</label><input class="fc2" type="email" id="cemail" placeholder="john@company.com" required autocomplete="email"></div>
-        <div class="fg2"><label class="fl" for="csubj">SUBJECT</label><input class="fc2" type="text" id="csubj" placeholder="Opportunity / Collaboration / Hello"></div>
-        <div class="fg2"><label class="fl" for="cmsg">MESSAGE</label><textarea class="fc2" id="cmsg" placeholder="Tell me about your project..." required></textarea></div>
-        <button type="submit" class="fsub" id="fsubmit">Send Message →</button>
-        <div class="fsucc" id="fsucc">✅ Opening email client... Thanks for reaching out!</div>
-      </form>
+    <div id="cmsgs" role="log" aria-live="polite"></div>
+    <div class="chips2" id="chips2"></div>
+    <div class="cinrow">
+      <input id="cin" type="text" placeholder="Ask about EKIA, PredictIQ, AWS, Power BI..." aria-label="Ask KAI a question" />
+      <button type="button" class="btn btn-primary btn-sm" id="csend">Ask</button>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="fin">
-    <div class="fll">
-      <div class="flogo">BKP · BATCHU KAMAL PRANEETH</div>
-      <div class="fcopy">Built with ♥ · © 2026 · All rights reserved</div>
-      <div class="fhint">Press <kbd>/</kbd> for command palette</div>
-    </div>
-    <div class="frr">
-      <a href="https://github.com/kamalpraneeth" target="_blank" rel="noopener" class="ficon" aria-label="GitHub">⚡</a>
-      <a href="https://linkedin.com/in/kamal-praneeth-batchu-352b68258" target="_blank" rel="noopener" class="ficon" aria-label="LinkedIn">🔗</a>
-      <a href="mailto:kamalpraneethbatchu@gmail.com" class="ficon" aria-label="Email">✉</a>
-      <div class="fclock" id="fclock" aria-live="polite">00:00:00</div>
-    </div>
-  </div>
-</footer>
-
-<!-- COMMAND PALETTE -->
-<div id="cmdk" role="dialog" aria-modal="true" aria-label="Command palette">
-  <div class="cbox">
-    <div class="csrch">
-      <span class="cico">⌘</span>
-      <input id="cinput" type="text" placeholder="Search sections, projects, links..." autocomplete="off" spellcheck="false">
-      <span class="cesc">ESC</span>
-    </div>
-    <div id="clist" role="listbox"></div>
-  </div>
-</div>
-
-<!-- CHATBOT -->
-<button id="ctoggle" aria-label="Open KAI chat">🤖</button>
-<div id="cwin" role="dialog" aria-modal="true" aria-label="KAI Portfolio Assistant">
-  <div class="chh">
-    <div class="chav">K</div>
-    <div class="cht"><div class="chn">KAI · Portfolio Assistant</div><div class="chs">● Online · Ask me anything!</div></div>
-    <button id="cclose" aria-label="Close chat">✕</button>
-  </div>
-  <div id="cmsgs" role="log" aria-live="polite"></div>
-  <div class="chips2" id="chips2"></div>
-  <div class="cinrow">
-    <input id="cin" type="text" placeholder="Ask about skills, projects, contact...">
-    <button id="csend" aria-label="Send">↑</button>
-  </div>
-</div>
-
-<!-- ARCH MODAL -->
-<div id="amod" role="dialog" aria-modal="true">
-  <div class="abox">
-    <div class="amh"><span id="atitle"></span><button id="aclose" aria-label="Close">✕</button></div>
-    <div class="abody"><pre id="acode"></pre></div>
-  </div>
-</div>
-
-<!-- LIGHTBOX -->
-<div id="lb" role="dialog" aria-modal="true" aria-label="Certificate viewer">
-  <button id="lbclose" aria-label="Close">✕</button>
-  <img id="lbimg" src="" alt="">
-  <p id="lbcap"></p>
-</div>
-
-<!-- DEMO MODAL -->
-<div id="dmod" role="dialog" aria-modal="true" aria-label="Live demo">
-  <div class="dmh">
-    <div class="dmhl"><div class="ndot"></div><div id="dtitle"></div><a id="dext" href="#" target="_blank" rel="noopener">Open ↗</a></div>
-    <button id="dclose" aria-label="Close demo">✕</button>
-  </div>
-  <div style="position:relative;flex:1;display:flex">
-    <div id="dloader">⟳ Loading live demo...</div>
-    <iframe id="diframe" title="Live project demo" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
-  </div>
-</div>
-
-<!-- TOAST -->
-<div class="toastwrap"><div class="toast" id="toast" aria-live="assertive"></div></div>
-
-<script src="js/three-scene.js"></script>
-<script src="js/app.js"></script>
+  <!-- UMD Scripts: core UI first, Three.js + GSAP loaded after initial paint for zero TBT -->
+  <script src="js/data.js?v=3" defer></script>
+  <script src="js/app.js?v=3" defer></script>
+  <script>
+    (function () {
+      function loadScript(src, cb) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        if (cb) s.onload = cb;
+        document.body.appendChild(s);
+      }
+      function bootVisuals() {
+        loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js', function () {
+          loadScript('js/three-scene.js?v=3');
+        });
+        loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js');
+      }
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(bootVisuals, { timeout: 250 });
+      } else {
+        setTimeout(bootVisuals, 80);
+      }
+    })();
+  </script>
 </body>
 </html>
