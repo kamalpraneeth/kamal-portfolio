@@ -9,6 +9,8 @@
 
   var PROFILE = DATA.PROFILE;
   var EXPERTISE = DATA.EXPERTISE_DOMAINS || [];
+  var TARGET_ROLES = DATA.TARGET_ROLES || [];
+  var EVIDENCE = DATA.ENGINEERING_EVIDENCE || [];
   var PROJECTS = DATA.PROJECTS;
   var ARCHITECTURES = DATA.ARCHITECTURES;
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -166,6 +168,26 @@
           '</article>'
         );
       }).join('');
+  }
+
+  function renderEvidence() {
+    var root = document.getElementById('evidence-list');
+    if (!root || !EVIDENCE.length) return;
+    root.innerHTML = EVIDENCE.map(function (ev) {
+      return (
+        '<article class="glass-panel ev-card rv">' +
+          '<div class="porder" style="margin-bottom:0;">' + escHtml(ev.category) + '</div>' +
+          '<h3>' + escHtml(ev.headline) + '</h3>' +
+          '<p>' + escHtml(ev.detail) + '</p>' +
+          '<div class="tag-row" style="margin-bottom:0;">' +
+            ev.tags.map(function (t) { return '<span class="chip">' + escHtml(t) + '</span>'; }).join('') +
+            (ev.proofImg
+              ? '<button type="button" class="chip chip-accent" style="cursor:pointer;" data-lb-src="' + escHtml(ev.proofImg) + '" data-lb-title="' + escHtml(ev.headline) + '" data-lb-cap="' + escHtml(ev.detail) + '">' + escHtml(ev.proofLabel || 'View Proof') + ' ↗</button>'
+              : '') +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
   }
 
   function renderExperienceAndCerts() {
@@ -369,6 +391,20 @@
     }
 
     draw();
+
+    var rolesRoot = document.getElementById('target-roles-root');
+    if (rolesRoot && TARGET_ROLES.length) {
+      rolesRoot.innerHTML =
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">' +
+          '<h3 style="margin:0;font-family:var(--font-display);font-size:1.06rem;">Target Entry-Level Engineering Roles — Direct Project Proof</h3>' +
+          '<span class="chip">Click any role to jump to evidence</span>' +
+        '</div>' +
+        '<div class="roles-grid">' +
+          TARGET_ROLES.map(function (r) {
+            return '<a class="role-pill" href="' + escHtml(r.anchor) + '"><strong>' + escHtml(r.role) + '</strong><span>' + escHtml(r.proof) + '</span></a>';
+          }).join('') +
+        '</div>';
+    }
   }
 
   /* ── 4. MODALS: LIGHTBOX, CASE STUDY & RECRUITER QUICK VIEW ── */
@@ -386,15 +422,21 @@
     var qvBody = document.getElementById('quickview-content');
 
     var activeShots = {};
+    var lastFocusEl = null;
 
     function closeAll() {
       [lb, cs, qv].forEach(function (el) { if (el) el.hidden = true; });
       if (lbImg) lbImg.removeAttribute('src');
       document.body.style.overflow = '';
+      if (lastFocusEl && typeof lastFocusEl.focus === 'function') {
+        try { lastFocusEl.focus(); } catch (_e) {}
+      }
+      lastFocusEl = null;
     }
 
     function openLightbox(src, title, cap) {
       if (!lb || !lbImg) return;
+      lastFocusEl = document.activeElement;
       lbImg.src = src;
       lbImg.alt = title;
       if (lbTitle) lbTitle.textContent = title;
@@ -407,6 +449,7 @@
     function openCaseStudy(pid) {
       var p = PROJECTS.find(function (x) { return x.id === pid; });
       if (!p || !cs || !csBody) return;
+      lastFocusEl = document.activeElement;
       var modalPillars = '';
       if (p.pillars && p.pillars.length) {
         modalPillars =
@@ -418,6 +461,20 @@
           '</div>';
       }
 
+      var probSol = (p.problem && p.solution)
+        ? '<div class="cs-block-grid">' +
+            '<div class="mbox"><div class="mlbl" style="margin-bottom:4px;">Problem Addressed</div><div class="mctx" style="font-size:0.84rem;color:var(--silver);">' + escHtml(p.problem) + '</div></div>' +
+            '<div class="mbox"><div class="mlbl" style="margin-bottom:4px;">Implemented Solution</div><div class="mctx" style="font-size:0.84rem;color:var(--silver);">' + escHtml(p.solution) + '</div></div>' +
+          '</div>'
+        : '';
+
+      var featHtml = (p.features && p.features.length)
+        ? '<h4 style="margin:14px 0 8px;font-family:var(--font-display);">Key Implemented Features</h4>' +
+          '<ul style="margin:0 0 14px;padding-left:18px;color:var(--silver);font-size:0.9rem;">' +
+            p.features.map(function (f) { return '<li style="margin-bottom:5px;">' + escHtml(f) + '</li>'; }).join('') +
+          '</ul>'
+        : '';
+
       csBody.innerHTML =
         '<div class="modal-head">' +
           '<div>' +
@@ -428,8 +485,10 @@
           '<button type="button" class="modal-close" id="cs-close-btn" aria-label="Close case study">✕</button>' +
         '</div>' +
         '<p style="color:var(--silver);margin-top:0;">' + escHtml(p.summary) + '</p>' +
+        probSol +
+        featHtml +
         modalPillars +
-        '<h4 style="margin:14px 0 8px;font-family:var(--font-display);">Engineering Highlights</h4>' +
+        '<h4 style="margin:14px 0 8px;font-family:var(--font-display);">Verified Engineering Highlights</h4>' +
         '<ul style="margin:0 0 14px;padding-left:18px;color:var(--silver);font-size:0.9rem;">' +
           p.caseStudy.highlights.map(function (h) { return '<li style="margin-bottom:6px;">' + escHtml(h) + '</li>'; }).join('') +
         '</ul>' +
@@ -450,19 +509,20 @@
 
     function openQuickView() {
       if (!qv || !qvBody) return;
+      lastFocusEl = document.activeElement;
       var proCerts = PROFILE.certifications.filter(function (c) { return c.kind === 'professional'; });
       qvBody.innerHTML =
         '<div class="modal-head">' +
           '<div>' +
-            '<span class="chip chip-accent" style="margin-bottom:8px;">Recruiter Quick View / Resume Summary</span>' +
+            '<span class="chip chip-accent" style="margin-bottom:8px;">Recruiter Quick View / Printable Resume Summary</span>' +
             '<h3 style="margin:0 0 4px;font-family:var(--font-display);font-size:1.35rem;">' + escHtml(PROFILE.name) + '</h3>' +
-            '<p style="margin:0;color:var(--silver);font-size:0.9rem;">' + escHtml(PROFILE.headline) + '</p>' +
+            '<p style="margin:0;color:var(--silver);font-size:0.9rem;">' + escHtml(PROFILE.title || 'AI/ML & Software Engineer') + ' · ' + escHtml(PROFILE.headline) + '</p>' +
           '</div>' +
-          '<button type="button" class="modal-close" id="qv-close-btn" aria-label="Close quick view">✕</button>' +
+          '<button type="button" class="modal-close" id="qv-close-btn" aria-label="Close resume view">✕</button>' +
         '</div>' +
         '<p style="margin:0 0 14px;color:var(--silver);font-size:0.92rem;">' + escHtml(PROFILE.intro) + '</p>' +
         '<div class="pacts" style="margin-bottom:18px;">' +
-          '<button type="button" class="btn btn-primary btn-sm" id="qv-print-btn">Print / Save Summary PDF</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" id="qv-print-btn">Download / Print Resume PDF</button>' +
           '<a class="btn btn-sm" href="' + escHtml(PROFILE.github) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
           '<a class="btn btn-sm" href="' + escHtml(PROFILE.linkedin) + '" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>' +
           '<a class="btn btn-sm" href="mailto:' + escHtml(PROFILE.email) + '">Email</a>' +
@@ -622,7 +682,9 @@
       });
     }
 
+    var cmdkReturnEl = null;
     function open() {
+      cmdkReturnEl = document.activeElement;
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
       input.value = '';
@@ -632,6 +694,10 @@
     function close() {
       modal.hidden = true;
       document.body.style.overflow = '';
+      if (cmdkReturnEl && typeof cmdkReturnEl.focus === 'function') {
+        try { cmdkReturnEl.focus(); } catch (_e) {}
+      }
+      cmdkReturnEl = null;
     }
 
     input.addEventListener('input', function () { render(input.value); });
@@ -770,6 +836,26 @@
       };
     }
 
+    if (q.indexOf('test') !== -1 || q.indexOf('qa') !== -1 || q.indexOf('evidence') !== -1 || /\bci\b/.test(q) || q.indexOf('pytest') !== -1 || q.indexOf('playwright') !== -1) {
+      return {
+        text: 'Verified Testing & CI/CD Evidence: PredictIQ passes 8/8 GitHub Actions workflows (Docker, LocalStack 3.8 + Terraform, kind K8s + Helm, Prometheus/Grafana, Ollama RAG) and ephemeral 39-resource AWS teardown. EKIA passes 83/83 Pytest (88% cov), 5/5 Vitest, 9/9 live Playwright E2E, and 3/3 CI jobs. AI Support: 192 passed Pytest; P2P & Payroll: 48 JUnit 5 tests; ServiceNow Gateway: 9/9 Pytest.',
+        links: [
+          { label: 'Engineering Evidence', href: '#evidence' },
+          { label: 'Target Roles', href: '#skills' },
+        ],
+      };
+    }
+
+    if (q.indexOf('role') !== -1 || q.indexOf('python') !== -1 || q.indexOf('backend') !== -1 || q.indexOf('fit') !== -1 || q.indexOf('graduate') !== -1) {
+      return {
+        text: 'As a 2026 B.Tech CSE (AI & ML) graduate (8.1/10 CGPA), Kamal aligns with entry-level AI/ML Engineer, Generative AI Engineer, Software Engineer, Python/Backend Developer, Data Analyst/Engineer, Cloud/MLOps, QA Automation, AI Support, and ServiceNow Developer roles—backed by live demos, repository test suites, and ServiceNow CAD/CSA credentials.',
+        links: [
+          { label: 'Role Alignment Matrix', href: '#target-roles-root' },
+          { label: 'Flagship Platforms', href: '#flagships' },
+        ],
+      };
+    }
+
     if (q.indexOf('cert') !== -1 || q.indexOf('education') !== -1 || q.indexOf('intern') !== -1 || q.indexOf('experience') !== -1) {
       return {
         text: 'Education: B.Tech CSE (AI & ML), JNTUK — Ramachandra College of Engineering (April 2026, CGPA 8.1/10). Internships: AI/ML Virtual Intern at EXCELR (APSCHE, Jun–Aug 2024) & Web Dev Intern at CSEDGE (May–Jun 2024). Certifications: ServiceNow CAD, ServiceNow CSA, and NPTEL Intro to ML (IIT Kharagpur).',
@@ -831,9 +917,15 @@
       msgs.scrollTop = msgs.scrollHeight;
     }
 
+    var lastAskTs = 0;
     function ask(q) {
-      addMsg({ text: q }, 'user');
-      addMsg(resolveKaiReply(q), 'bot');
+      var clean = String(q || '').replace(/\s+/g, ' ').trim().slice(0, 280);
+      if (!clean) return;
+      var now = Date.now();
+      if (now - lastAskTs < 150) return;
+      lastAskTs = now;
+      addMsg({ text: clean }, 'user');
+      addMsg(resolveKaiReply(clean), 'bot');
     }
 
     if (chips) {
@@ -845,21 +937,28 @@
       });
     }
 
+    var kaiReturnEl = null;
     function open() {
+      kaiReturnEl = document.activeElement;
       win.hidden = false;
       fab.setAttribute('aria-expanded', 'true');
       if (!msgs.children.length) {
-        addMsg({ text: "Hi, I'm KAI — Kamal's verified engineering assistant. Ask about AWS & Terraform, Power BI analytics, EKIA hybrid RAG, MLOps/K8s, software architecture, or live demos." }, 'bot');
+        addMsg({ text: "Hi, I'm KAI — Kamal's verified engineering assistant. Ask about AWS & Terraform, Power BI analytics, EKIA hybrid RAG, MLOps/K8s, software architecture, target roles, or live demos." }, 'bot');
       }
       requestAnimationFrame(function () { inp.focus(); });
     }
     function close() {
       win.hidden = true;
       fab.setAttribute('aria-expanded', 'false');
+      if (kaiReturnEl && typeof kaiReturnEl.focus === 'function') {
+        try { kaiReturnEl.focus(); } catch (_e) {}
+      }
+      kaiReturnEl = null;
     }
 
     fab.addEventListener('click', function () { if (win.hidden) open(); else close(); });
     if (closeBtn) closeBtn.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !win.hidden) close(); });
     if (send) send.addEventListener('click', function () { var v = inp.value.trim(); if (v) { inp.value = ''; ask(v); } });
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var v = inp.value.trim(); if (v) { inp.value = ''; ask(v); } } });
 
@@ -1053,6 +1152,9 @@
   }
 
   function boot() {
+    var gf = document.getElementById('gfonts-css');
+    if (gf && gf.media !== 'all') gf.media = 'all';
+
     initHeroVideo();
     initChromeAndMotion();
 
@@ -1060,7 +1162,7 @@
     var kaiApi = null;
     var tasks = [
       function () { renderFlagships(); if (window.__observeReveals) window.__observeReveals(); },
-      function () { renderSecondaryProjects(); if (window.__observeReveals) window.__observeReveals(); },
+      function () { renderSecondaryProjects(); renderEvidence(); if (window.__observeReveals) window.__observeReveals(); },
       function () { renderExperienceAndCerts(); if (window.__observeReveals) window.__observeReveals(); },
       function () { initArchitectureExplorer(); if (window.__observeReveals) window.__observeReveals(); },
       function () { initTechUniverse(); if (window.__observeReveals) window.__observeReveals(); },
@@ -1069,16 +1171,30 @@
         kaiApi = initKai();
         initCmdk(modals, kaiApi);
         initContact();
+        document.addEventListener('keydown', function (e) {
+          if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && document.activeElement && document.activeElement.getAttribute('role') === 'tab') {
+            var list = document.activeElement.closest('[role="tablist"]');
+            if (!list) return;
+            var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+            var idx = tabs.indexOf(document.activeElement);
+            if (idx === -1) return;
+            e.preventDefault();
+            var nextIdx = e.key === 'ArrowRight' ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
+            tabs[nextIdx].click();
+            tabs[nextIdx].focus();
+          }
+        });
         if (window.__observeReveals) window.__observeReveals();
       },
     ];
 
+    var rIC = window.requestIdleCallback || function (cb) { return setTimeout(cb, 30); };
     function runNext(i) {
       if (i >= tasks.length) return;
-      setTimeout(function () {
+      rIC(function () {
         tasks[i]();
         runNext(i + 1);
-      }, i === 0 ? 16 : 60);
+      });
     }
 
     requestAnimationFrame(function () {

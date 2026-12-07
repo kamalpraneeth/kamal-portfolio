@@ -7,9 +7,10 @@
   var PROFILE = {
     name: 'Batchu Kamal Praneeth',
     shortName: 'BKP',
-    headline: 'AI/ML | Generative AI & Agentic AI | Data Analytics | Cloud & MLOps | Software Engineering',
+    title: 'AI/ML & Software Engineer',
+    headline: 'Generative AI · Backend Engineering · Data Analytics · Cloud & MLOps · Enterprise Automation',
     intro:
-      'Computer Science (AI & ML) graduate architecting production-grade Machine Learning platforms, hybrid RAG & LangGraph agents, AWS Terraform infrastructure, Power BI semantic models, MLOps observability, and full-stack software systems.',
+      '2026 B.Tech CSE (AI & ML) graduate building predictive machine learning systems, hybrid RAG AI assistants, scalable backend APIs, data analytics pipelines, and automated enterprise software.',
     highlights: [
       'AWS & Terraform IaC',
       'Agentic AI & LangGraph',
@@ -226,7 +227,17 @@
       shortName: 'PredictIQ',
       subtitle: 'Predictive ML + SHAP · Power BI (.pbix) · Star-Schema ETL · AWS Terraform · MLflow & K8s MLOps · FastAPI / React',
       summary:
-        'Multi-tenant enterprise intelligence platform uniting 4 predictive ML pipelines with SHAP explainability, a 5-page Power BI Desktop semantic model (62 DAX measures), Pandera Kimball star-schema ETL, MLflow registry + Evidently drift detection, pgvector RAG + read-only NL-to-SQL, Terraform AWS infrastructure (ephemerally verified & torn down), and kind/Helm Kubernetes CI.',
+        'Enterprise analytics and predictive intelligence platform solving disconnected forecasting, BI reporting, and model governance across multi-tenant datasets.',
+      problem:
+        'Organizations often split ingestion, predictive ML scoring, BI dashboards, model registry tracking, and natural-language Q&A across fragile, unmonitored scripts.',
+      solution:
+        'Unified multi-tenant Pandera ETL into a PostgreSQL 16 star schema feeding 4 SHAP-explainable ML pipelines, a compiled 5-page Power BI semantic model (62 DAX measures), MLflow + Evidently drift controls, Groq NL-to-SQL RAG, and Terraform AWS / kind K8s infrastructure.',
+      features: [
+        '4 ML pipelines (Telco Churn XGBoost 0.8391 AUC, 5-model Sales Forecasting, RFM Segmentation, WDBC Anomaly 0.9318 AUC) with SHAP explanations.',
+        'Compiled Microsoft Power BI Desktop model (.pbix/.pbip) with 11 VertiPaq tables, 8 star relationships, and 62 DAX measures.',
+        'Persistent MLflow registry (71 tables on Neon PG16), champion promotion/rollback, and Evidently + PSI drift alerts.',
+        'Terraform 1.11.2 AWS stack (39 resources, 10 services verified & destroyed cleanly) plus LocalStack 3.8 & kind/Helm CI (8/8 green jobs).',
+      ],
       githubUrl: 'https://github.com/kamalpraneeth/predictiq-cloud-analytics-mlops',
       liveDemoUrl: 'https://predictiq-cloud-analytics.onrender.com',
       liveDemoNote:
@@ -412,7 +423,17 @@
       shortName: 'EKIA',
       subtitle: 'Hybrid RAG (pgvector HNSW + GIN RRF) · 6-Node LangGraph + HITL · Gemini 768d · Groq LLM · 4-Tier ACLs',
       summary:
-        'Enterprise Generative AI workspace pairing 768-dim Google Gemini dense neural embeddings and PostgreSQL 16 pgvector HNSW + GIN Full-Text Search with Reciprocal Rank Fusion, a compiled 6-node LangGraph StateGraph with Human-in-the-Loop approvals, 4-tier RBAC document ACLs, strict [Source N] citation validation, and empirical real-model evaluations.',
+        'Permission-aware enterprise knowledge assistant solving ungrounded LLM hallucinations and unauthorized document exposure in multi-clearance organizations.',
+      problem:
+        'Standard RAG prototypes leak restricted internal documents across user roles and fabricate unverified policy statements without clickable source lineage.',
+      solution:
+        'Enforced SQL-level 4-tier document ACLs before hybrid pgvector HNSW + PostgreSQL GIN RRF retrieval using 768d Gemini embeddings, orchestrated through a 6-node LangGraph StateGraph with HITL approvals and strict [Source N] citation validation.',
+      features: [
+        '4-tier document ACL filtering (public / internal / confidential / restricted) enforced prior to RRF chunk fusion.',
+        'Gemini 768d dense neural embeddings + PostgreSQL GIN full-text search lifting paraphrase top-1 cosine similarity by +384%.',
+        'Groq openai/gpt-oss-120b synthesis with automatic HTTP 429 failover to qwen/qwen3.8-27b.',
+        '100% pass rate (15/15) on independent v3_unseen benchmark, 100% citation validity, 83/83 Pytest (88% coverage), and 9/9 live E2E.',
+      ],
       githubUrl: 'https://github.com/kamalpraneeth/enterprise-knowledge-intelligence-assistant',
       liveDemoUrl: 'https://enterprise-knowledge-intelligence-a.vercel.app',
       liveDemoNote: 'Instant no-sign-up Demo Session on Vercel Hobby + Render Free + Neon PG16 (~30–50s Render cold start).',
@@ -506,7 +527,17 @@
       shortName: 'AI Support Platform',
       subtitle: 'Hybrid ML + RAG + Multimodal Computer Vision & Responsible AI',
       summary:
-        'End-to-end FastAPI support automation platform combining TF-IDF + Logistic Regression classification, VADER sentiment, DistilBERT + LoRA adapter support, category-boosted TF-IDF RAG retrieval, Groq LLaMA-3.1 generation (with safe deterministic fallback), optional YOLOv8 + EasyOCR screenshot inspection, and Responsible AI prompt-injection/PII/HITL escalation.',
+        'FastAPI customer support triage platform automating ticket categorization, sentiment risk detection, grounded KB draft replies, and HITL escalation.',
+      problem:
+        'Manual support queues delay urgent negative tickets and risk unsafe LLM responses or PII exposure when customers paste sensitive errors or screenshots.',
+      solution:
+        'Combined TF-IDF + Logistic Regression classification, VADER sentiment, optional YOLOv8 + EasyOCR screenshot parsing, category-boosted RAG + Groq LLaMA-3.1 (with deterministic fallback), and pre/post Responsible AI guardrails.',
+      features: [
+        'Input defense screens prompt-injection attempts and flags PII prior to generation.',
+        'Optional YOLOv8 + EasyOCR extracts UI context from customer error screenshots.',
+        'Post-generation heuristic evaluator and automatic low-confidence / high-urgency HITL escalation.',
+        '192 passed Pytest tests verified in recorded pytest_output.txt.',
+      ],
       githubUrl: 'https://github.com/kamalpraneeth/ai-support-platform',
       liveDemoUrl: 'https://ai-support-platform-2xnp.onrender.com',
       liveDemoNote: 'Live interactive ticket triage UI on Render Free.',
@@ -554,7 +585,17 @@
       shortName: 'ServiceNow AIOps Portal',
       subtitle: 'ServiceNow Scoped App (x_snc_ai_ops) + FastAPI AI Gateway',
       summary:
-        'Enterprise ITSM gateway integrating a ServiceNow Scoped Application (x_snc_ai_ops, AIOpsIncidentEngine, IntakeAPI, AIOpsAutoEscalation, u_ai_audit_trail) with a FastAPI AI Gateway featuring TF-IDF duplicate detection, KB recommendations, Groq llama-3.3-70b-versatile root-cause insights, and 3-tier Human-in-the-Loop confidence routing.',
+        'Governed ITSM automation portal pairing a ServiceNow Scoped Application (x_snc_ai_ops) with a FastAPI AI gateway for confidence-routed incident handling.',
+      problem:
+        'Blindly auto-closing or routing ITSM tickets with AI creates compliance risk when uncertain classifications bypass human approval or audit logs.',
+      solution:
+        'Kept ServiceNow (x_snc_ai_ops) as system of record while routing FastAPI + TF-IDF + Groq llama-3.3-70b analysis through 3 confidence bands with mandatory audit trails.',
+      features: [
+        '3-tier confidence routing (>=90% auto-create, 70-89% manager review queue, <70% manual triage).',
+        'ServiceNow Scoped App (IntakeAPI, AIOpsIncidentEngine, AIOpsAutoEscalation, u_ai_audit_trail).',
+        'Duplicate incident detection and knowledge base recommendations prior to creation.',
+        '9/9 FastAPI gateway Pytest unit and integration tests passing.',
+      ],
       githubUrl: 'https://github.com/kamalpraneeth/enterprise-ai-servicenow-platform',
       liveDemoUrl: 'https://enterprise-ai-servicenow-platform.vercel.app',
       liveDemoNote: 'Live AIOps Ticket Intake & Manager Review Console on Vercel.',
@@ -591,11 +632,21 @@
       id: 'p2p-payroll',
       order: '05 / MICROSERVICES & FINTECH',
       tier: 'secondary',
-      name: 'P2P & Payroll Platform',
-      shortName: 'P2P & Payroll Platform',
+      name: 'P2P & Payroll Platform — Java Spring Boot Financial Microservices',
+      shortName: 'P2P & Payroll Microservices',
       subtitle: 'Spring Boot 3.x Microservices · Database Idempotency · React 19 Ledger Console',
       summary:
-        'Decoupled enterprise Procure-to-Pay and Payroll platform featuring three independent Spring Boot 3.x / Java 17 microservices (procurement-service, invoice-finance-service, payroll-service), REST validation with 422/503 fault isolation, JPA unique-index payroll idempotency, Docker Compose, and a route-split React 19 + Tailwind v4 Ledger Console.',
+        'Decoupled Java 17 / Spring Boot 3.x Procure-to-Pay and Payroll financial microservices platform paired with a route-split React 19 Ledger Console.',
+      problem:
+        'Monolithic procurement and payroll pipelines risk cascading upstream failures and costly duplicate salary disbursements under network retries.',
+      solution:
+        'Separated Procurement (:8081), Invoice Finance (:8082), and Payroll (:8083) into bounded Spring Boot services with 422/503 fault isolation and unique (employee_id, pay_month) database constraints.',
+      features: [
+        'PO approval rules (<= $10k auto-approve; > $10k pending) with validated cross-service invoice checks.',
+        'Fault isolation mapping invalid PO references to HTTP 422 and unreachable upstream services to HTTP 503.',
+        'Database unique key idempotency preventing duplicate monthly payroll execution.',
+        '48 JUnit 5 backend tests (16 per service) and React.lazy code splitting (791 kB -> 394 kB).',
+      ],
       githubUrl: 'https://github.com/kamalpraneeth/p2p-payroll-platform',
       liveDemoUrl: 'https://p2p-payroll-platform.vercel.app',
       liveDemoNote: 'Live Ledger Console frontend on Vercel backed by 3 Spring Boot microservices.',
@@ -755,9 +806,58 @@
     },
   };
 
+  /* ── RECRUITER ROLE ALIGNMENT (11 ENTRY-LEVEL ROLES) ──────────── */
+  var TARGET_ROLES = [
+    { role: 'AI/ML Engineer', proof: 'Churn XGBoost 0.8391, Forecasting, SHAP, WDBC Anomaly', anchor: '#project-predictiq' },
+    { role: 'Generative AI Engineer', proof: 'Hybrid pgvector+GIN RRF, Gemini 768d, 6-Node LangGraph', anchor: '#project-ekia' },
+    { role: 'Software Engineer', proof: 'FastAPI (90 ops), Spring Boot 3.x, React 19, Next.js 16.5', anchor: '#project-p2p-payroll' },
+    { role: 'Python Developer', proof: 'FastAPI Async Services, Pydantic v2, Pandera ETL, Pytest', anchor: '#project-predictiq' },
+    { role: 'Backend Developer', proof: 'PyJWT/Argon2id RBAC, 4-Tier ACLs, 422/503 Fault Isolation', anchor: '#project-ekia' },
+    { role: 'Data Analyst', proof: 'Power BI (.pbix/.pbip, 62 DAX), SQL Windows, Mann-Whitney', anchor: '#project-predictiq' },
+    { role: 'Data Engineer', proof: 'SHA-256 Dedupe, Pandera Contracts, 11-Table Star Schema', anchor: '#project-predictiq' },
+    { role: 'Cloud & MLOps Engineer', proof: 'Terraform AWS (39 res), LocalStack, kind K8s, MLflow, Grafana', anchor: '#evidence' },
+    { role: 'QA Automation Engineer', proof: '192 + 83 + 48 + 9 Tests, 9/9 Live E2E, CI Quality Gates', anchor: '#evidence' },
+    { role: 'AI Support Engineer', proof: 'Ticket Classification, TF-IDF RAG, EasyOCR, Guardrails', anchor: '#project-ai-support' },
+    { role: 'ServiceNow Developer', proof: 'Certified CAD & CSA, x_snc_ai_ops, 3-Tier Confidence Router', anchor: '#project-servicenow' },
+  ];
+
+  /* ── COMPACT VERIFIED ENGINEERING EVIDENCE ───────────────────── */
+  var ENGINEERING_EVIDENCE = [
+    {
+      category: 'CI/CD & Kubernetes Verification',
+      headline: '8 / 8 & 3 / 3 Green Workflows',
+      detail: 'PredictIQ passes 8 GitHub Actions verification workflows (lint, security, Docker build, LocalStack 3.8 + Terraform, kind + Calico + metrics-server + Helm HPA rollback, Prometheus/Alertmanager/Grafana scrape, and Ollama RAG). EKIA passes all 3 CI jobs.',
+      proofImg: 'assets/projects/predictiq/08-ci-k8s-terraform.webp',
+      proofLabel: 'View K8s & Terraform CI Run',
+      tags: ['GitHub Actions', 'kind + Calico + Helm', 'Prometheus + Grafana'],
+    },
+    {
+      category: 'Automated Test Suites & Coverage',
+      headline: '332+ Verified Repo Tests',
+      detail: 'EKIA: 83/83 Pytest (88% coverage) + 5/5 Vitest + 9/9 live Playwright E2E. AI Support: 192 passed Pytest (2 conditional skipped). P2P & Payroll: 48 JUnit 5 microservice tests. ServiceNow AIOps: 9/9 FastAPI gateway Pytest tests.',
+      proofImg: 'assets/projects/predictiq/09-ci-pipeline-green.webp',
+      proofLabel: 'View Quality & CI Gate Screenshot',
+      tags: ['Pytest (88% Cov)', 'Playwright E2E', 'JUnit 5 + Vitest'],
+    },
+    {
+      category: 'ML & Grounded LLM Benchmarks',
+      headline: '0.8391 AUC · 100% (15/15) Unseen',
+      detail: 'PredictIQ: Telco Churn XGBoost 0.8391 test ROC-AUC, WDBC Isolation Forest 0.9318 ROC-AUC, and 0.9778 live Groq NL2SQL evaluation across 5 domains. EKIA: 100% pass (15/15) & 100% citation validity on v3_unseen (81.8% lexical recall).',
+      tags: ['IBM Telco & WDBC', 'EKIA v3_unseen', 'MLflow + Evidently'],
+    },
+    {
+      category: 'Cloud & Infrastructure Honesty',
+      headline: 'AWS Ephemeral vs $0/mo Live',
+      detail: 'PredictIQ provisioned & verified 39 Terraform 1.11.2 resources across 10 AWS services (11/11 checks, 32/32 load, 16/16 E2E) before full teardown (0 orphans); live demos run on Render + Neon + Vercel. EKIA uses Vercel + Render + Neon (no AWS or Terraform).',
+      tags: ['Terraform 1.11.2 AWS', 'LocalStack 3.8 CI', 'Render + Vercel + Neon'],
+    },
+  ];
+
   global.PORTFOLIO_DATA = {
     PROFILE: PROFILE,
     EXPERTISE_DOMAINS: EXPERTISE_DOMAINS,
+    TARGET_ROLES: TARGET_ROLES,
+    ENGINEERING_EVIDENCE: ENGINEERING_EVIDENCE,
     PROJECTS: PROJECTS,
     ARCHITECTURES: ARCHITECTURES,
   };
