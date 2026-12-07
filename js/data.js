@@ -1,5 +1,5 @@
 /* ============================================================================
-   PORTFOLIO DATA — Verified READMEs, Screenshots, Credentials & Skills
+   PORTFOLIO DATA — Verified Projects, 8 Expertise Domains & 7 Architectures
    ============================================================================ */
 (function (global) {
   'use strict';
@@ -7,9 +7,16 @@
   var PROFILE = {
     name: 'Batchu Kamal Praneeth',
     shortName: 'BKP',
-    headline: 'AI/ML Engineer | Generative AI & Agentic AI | Software Developer',
+    headline: 'AI/ML | Generative AI & Agentic AI | Data Analytics | Cloud & MLOps | Software Engineering',
     intro:
-      'AI & Machine Learning graduate building intelligent software systems, advanced AI applications, scalable backend solutions and data-driven platforms.',
+      'Computer Science (AI & ML) graduate architecting production-grade Machine Learning platforms, hybrid RAG & LangGraph agents, AWS Terraform infrastructure, Power BI semantic models, MLOps observability, and full-stack software systems.',
+    highlights: [
+      'AWS & Terraform IaC',
+      'Agentic AI & LangGraph',
+      'Power BI & DAX Analytics',
+      'Data Engineering & ETL',
+      'Enterprise Automation',
+    ],
     location: 'Eluru, Andhra Pradesh, India',
     email: 'kamalpraneethbatchu@gmail.com',
     phone: '+91 6301179267',
@@ -101,6 +108,115 @@
     ],
   };
 
+  /* ── 8 INTERACTIVE TECHNICAL EXPERTISE DOMAINS ─────────────── */
+  var EXPERTISE_DOMAINS = [
+    {
+      id: 'ai-ml',
+      code: '01',
+      title: 'Artificial Intelligence & Machine Learning',
+      shortTitle: 'AI & Machine Learning',
+      summary:
+        'Supervised, unsupervised, and time-series modeling with holdout validation, SHAP explainability, and statistical rigor.',
+      spotlight: 'XGBoost · Scikit-learn · SHAP · Isolation Forest · K-Means · DistilBERT + LoRA',
+      proof:
+        'Built PredictIQ churn prediction (XGBoost 0.8391 test ROC-AUC on IBM Telco 7,043 rows), 5-model walk-forward sales forecasting, RFM clustering, WDBC anomaly detection (0.9318 ROC-AUC), and TF-IDF + VADER + YOLOv8 triage in AI Support.',
+      projects: ['PredictIQ', 'AI Support Platform', 'ServiceNow AIOps'],
+      skills: ['Python', 'XGBoost', 'Scikit-learn', 'SHAP', 'Isolation Forest', 'K-Means', 'VADER', 'DistilBERT'],
+    },
+    {
+      id: 'generative-agentic',
+      code: '02',
+      title: 'Generative AI & Agentic AI',
+      shortTitle: 'GenAI & Agentic AI',
+      summary:
+        'Hybrid RAG pipelines, LangGraph multi-node workflows, human-in-the-loop governance, and strict citation/guardrail verification.',
+      spotlight: 'LangGraph · Hybrid RAG · Google Gemini 768d · Groq LLM · HITL Governance · NL-to-SQL',
+      proof:
+        'Engineered EKIA 6-node LangGraph StateGraph with 768d Gemini embeddings, pgvector HNSW + GIN RRF retrieval (100% pass on v3_unseen 15/15 benchmark), 429 LLM failover, and PredictIQ read-only NL-to-SQL RAG assistant (0.9778 live eval score).',
+      projects: ['EKIA', 'PredictIQ', 'AI Support Platform', 'ServiceNow AIOps'],
+      skills: ['LangGraph', 'Hybrid RAG', 'Gemini Embeddings', 'Groq LLM', 'HITL Approval', 'Guardrails', 'NL-to-SQL'],
+    },
+    {
+      id: 'data-analytics-bi',
+      code: '03',
+      title: 'Data Analytics & Business Intelligence',
+      shortTitle: 'Data Analytics & BI',
+      summary:
+        'Executive semantic modeling, DAX KPI calculation libraries, cohort retention, statistical hypothesis testing, and interactive BI dashboards.',
+      spotlight: 'Power BI (.pbix / .pbip) · 62 DAX Measures · SQL Window Functions · Mann-Whitney U · Pearson r',
+      proof:
+        'Authored compiled Microsoft Power BI Desktop models in PredictIQ (11 VertiPaq tables, 8 star relationships, 62 DAX measures across 5 pages + drill-through) paired with SQL analytics, cohort tracking, and statistical test workflows.',
+      projects: ['PredictIQ'],
+      skills: ['Power BI', 'DAX', 'TMDL / .pbip', 'SQL', 'Statistical Tests', 'Executive KPIs', 'Recharts / Plotly'],
+    },
+    {
+      id: 'aws-cloud',
+      code: '04',
+      title: 'AWS & Cloud Computing',
+      shortTitle: 'AWS & Cloud Computing',
+      summary:
+        'Infrastructure as Code provisioning across core AWS networking, compute, serverless, database, storage, and observability services.',
+      spotlight: 'AWS · Terraform 1.11.2 (39 Resources) · VPC · EC2 · RDS PG16 · S3 · ECR · Lambda · LocalStack 3.8',
+      proof:
+        'Provisioned and ephemerally verified 39 Terraform resources across 10 AWS services in PredictIQ (11/11 checks, 32/32 load tests, 16/16 E2E, cleanly torn down to 0 orphans), backed by LocalStack 3.8 CI and zero-cost Render/Vercel/Neon production hosting.',
+      projects: ['PredictIQ', 'EKIA', 'P2P & Payroll'],
+      skills: ['AWS', 'Terraform', 'LocalStack', 'VPC / EC2 / RDS', 'S3 / ECR / Lambda', 'CloudWatch', 'Render & Vercel'],
+    },
+    {
+      id: 'data-engineering',
+      code: '05',
+      title: 'Data Engineering',
+      shortTitle: 'Data Engineering',
+      summary:
+        'Idempotent ingestion pipelines, contract schema validation, dimensional warehouse modeling, and hybrid vector-relational schemas.',
+      spotlight: 'PostgreSQL 16 · pgvector · Kimball Star Schema · Pandera Validation · Alembic · SHA-256 Dedupe',
+      proof:
+        'Built PredictIQ multi-tenant CSV/Excel/JSON ingestion with SHA-256 deduplication, Pandera validation, and 11-table Kimball star-schema ETL, alongside EKIA pgvector HNSW + GIN full-text indexing on Neon PostgreSQL 16.',
+      projects: ['PredictIQ', 'EKIA'],
+      skills: ['PostgreSQL 16', 'pgvector', 'Kimball Star Schema', 'Pandera', 'Alembic', 'SQL', 'SHA-256 ETL'],
+    },
+    {
+      id: 'mlops-devops',
+      code: '06',
+      title: 'MLOps & DevOps',
+      shortTitle: 'MLOps & DevOps',
+      summary:
+        'Model lineage governance, drift alerting, containerization, Kubernetes orchestration, observability stacks, and automated CI/CD gates.',
+      spotlight: 'MLflow · Evidently AI · Docker · Kubernetes (kind / Helm) · GitHub Actions · Prometheus & Grafana',
+      proof:
+        'Implemented MLflow tracking (71 tables on Neon PG16 + S3 storage), champion promotion & 1-click rollback, PSI/KS/Evidently drift checks, kind/Calico/Helm K8s HPA CI, Prometheus/Alertmanager/Grafana verification, and 8/8 passing GitHub Actions jobs.',
+      projects: ['PredictIQ', 'EKIA', 'P2P & Payroll'],
+      skills: ['MLflow', 'Evidently AI', 'Docker', 'Kubernetes', 'Helm & Calico', 'Prometheus', 'Grafana', 'GitHub Actions'],
+    },
+    {
+      id: 'software-engineering',
+      code: '07',
+      title: 'Full-Stack Software Engineering',
+      shortTitle: 'Full-Stack Engineering',
+      summary:
+        'High-concurrency Python/Java microservices, typed React & Next.js web applications, fault isolation, RBAC security, and comprehensive testing.',
+      spotlight: 'Python 3.12 · FastAPI · React 18/19 · Next.js 16.5 · TypeScript · Java 17 · Spring Boot 3.x · Pytest',
+      proof:
+        'Shipped 90 FastAPI ops + PyJWT/Argon2id RBAC in PredictIQ, Next.js 16.5 + SSE in EKIA (83/83 Pytest 88% cov, 9/9 live E2E), and 3 Spring Boot 3.x microservices with database payroll idempotency + React 19 route-split console (48 JUnit tests) in P2P & Payroll.',
+      projects: ['PredictIQ', 'EKIA', 'P2P & Payroll', 'AI Support Platform'],
+      skills: ['Python', 'FastAPI', 'TypeScript', 'React 18/19', 'Next.js 16.5', 'Java 17', 'Spring Boot 3.x', 'Pytest & Playwright'],
+    },
+    {
+      id: 'enterprise-automation',
+      code: '08',
+      title: 'Enterprise Automation',
+      shortTitle: 'Enterprise Automation',
+      summary:
+        'ServiceNow scoped ITSM engineering, confidence-based autonomous ticket routing, audit-compliant workflows, and screenshot-assisted support triage.',
+      spotlight: 'ServiceNow CAD & CSA · Scoped App (x_snc_ai_ops) · Scripted REST APIs · 3-Tier HITL Routing · EasyOCR',
+      proof:
+        'ServiceNow Certified Application Developer & Administrator: built Scoped App x_snc_ai_ops (IntakeAPI, AIOpsIncidentEngine, AIOpsAutoEscalation, u_ai_audit_trail) synced with FastAPI 3-tier confidence routing (>=90% auto, 70-89% manager review, <70% manual).',
+      projects: ['ServiceNow AIOps', 'AI Support Platform', 'P2P & Payroll'],
+      skills: ['ServiceNow CAD', 'ServiceNow CSA', 'Scoped App Dev', 'Scripted REST', 'Business Rules', '3-Tier Routing', 'YOLOv8 + EasyOCR'],
+    },
+  ];
+
+  /* ── 5 PROJECTS (EXACT SCOPE, HONEST INFRASTRUCTURE BOUNDARIES) ── */
   var PROJECTS = [
     {
       id: 'predictiq',
@@ -108,33 +224,109 @@
       tier: 'flagship',
       name: 'PredictIQ — Enterprise Predictive Analytics & Cloud Intelligence Platform',
       shortName: 'PredictIQ',
-      subtitle: 'Predictive ML · SHAP Explainability · Power BI · GenAI RAG · MLOps',
+      subtitle: 'Predictive ML + SHAP · Power BI (.pbix) · Star-Schema ETL · AWS Terraform · MLflow & K8s MLOps · FastAPI / React',
       summary:
-        'End-to-end multi-tenant predictive analytics, data engineering, MLOps, and Business Intelligence platform combining churn prediction, 5-model sales forecasting, RFM K-Means segmentation, Isolation Forest anomaly detection, SHAP explainability, compiled Microsoft Power BI Desktop dashboards, MLflow governance, Evidently drift alerts, and a pgvector RAG + read-only NL-to-SQL assistant.',
+        'Multi-tenant enterprise intelligence platform uniting 4 predictive ML pipelines with SHAP explainability, a 5-page Power BI Desktop semantic model (62 DAX measures), Pandera Kimball star-schema ETL, MLflow registry + Evidently drift detection, pgvector RAG + read-only NL-to-SQL, Terraform AWS infrastructure (ephemerally verified & torn down), and kind/Helm Kubernetes CI.',
       githubUrl: 'https://github.com/kamalpraneeth/predictiq-cloud-analytics-mlops',
       liveDemoUrl: 'https://predictiq-cloud-analytics.onrender.com',
-      liveDemoNote: 'Live on Render Free + Neon PG16 + Groq (interactive read-only demo; sleeps after 15m idle).',
+      liveDemoNote:
+        'Live Deployment: Render Free + Neon PG16 + Groq (interactive read-only demo; Render sleeps after 15m idle). AWS stack verified via Terraform 1.11.2 & destroyed cleanly; LocalStack + K8s verified in CI.',
       tags: [
+        'AWS (Terraform Verified)',
+        'Power BI (.pbix/.pbip)',
         'Python 3.12',
-        'FastAPI',
+        'FastAPI (90 ops)',
         'React 18',
         'PostgreSQL 16 + pgvector',
-        'XGBoost',
-        'SHAP',
-        'MLflow',
-        'Evidently',
-        'Groq (gpt-oss-120b)',
-        'Power BI (.pbix/.pbip)',
-        'Docker',
-        'Kubernetes (kind CI)',
-        'Terraform (AWS + LocalStack)',
+        'XGBoost + SHAP',
+        'Pandera ETL',
+        'MLflow + Evidently',
+        'Groq + NL-to-SQL',
+        'Docker + Kubernetes (kind)',
+        'Prometheus + Grafana',
+        'LocalStack 3.8 CI',
         'GitHub Actions',
       ],
       metrics: [
-        { value: '0.8391', label: 'Churn Test ROC-AUC', context: 'XGBoost on IBM Telco (7,043 rows); RF 0.8405' },
-        { value: '0.9318', label: 'Anomaly ROC-AUC', context: 'Isolation Forest on UCI WDBC benchmark (397 rows)' },
-        { value: '5 Pages', label: 'Power BI Desktop Report', context: '11 VertiPaq tables, 8 relationships, 62 DAX measures' },
-        { value: '8 / 8 Jobs', label: 'CI & Verification Workflows', context: 'CI/CD + kind/Helm K8s + LocalStack + Ollama RAG' },
+        { value: '0.8391 / 0.9318', label: 'Churn & Anomaly ROC-AUC', context: 'XGBoost Telco Churn (7,043 rows) & WDBC Isolation Forest' },
+        { value: '62 DAX / 5 Pages', label: 'Compiled Power BI Model', context: '11 VertiPaq tables, 8 relationships (.pbix / .pbip)' },
+        { value: '39 AWS / 0 Left', label: 'Terraform 1.11.2 Ephemeral Run', context: '10 AWS services applied, tested 11/11 & destroyed cleanly' },
+        { value: '8 / 8 Jobs Green', label: 'CI, K8s & Observability', context: 'kind/Calico/Helm HPA, LocalStack 3.8 & Prometheus/Grafana' },
+      ],
+      pillars: [
+        {
+          id: 'ml',
+          label: 'AI & ML',
+          badge: 'Predictive Modeling + XAI',
+          summary:
+            'Four production ML pipelines trained on verified benchmarks and tenant datasets with holdout evaluation and local/global SHAP explainability.',
+          points: [
+            'Churn Prediction (XGBoost 0.8391 test ROC-AUC, RandomForest 0.8405 on IBM Telco 7,043 rows) with confusion matrix & PR curves.',
+            '5-Model Walk-Forward Sales Forecasting (SeasonalNaive, MovingAverage, Ridge, RandomForest, XGBoost) with TimeSeriesSplit & 95% residual intervals.',
+            'RFM K-Means Customer Segmentation & Isolation Forest Anomaly Detection (0.9318 ROC-AUC on UCI WDBC).',
+            'SHAP TreeExplainer / LinearExplainer global feature drivers + per-prediction breakdown & Groq NL-to-SQL RAG assistant (0.9778 live eval).',
+          ],
+        },
+        {
+          id: 'bi',
+          label: 'Data Analytics & BI',
+          badge: 'Power BI Desktop + SQL',
+          summary:
+            'Compiled Microsoft Power BI Desktop semantic model paired with SQL statistical analytics and executive KPI views.',
+          points: [
+            '11 VertiPaq tables connected through 8 star-schema relationships inside PredictIQ_Enterprise_Analytics.pbix / .pbip.',
+            '62 DAX measures organized across 5 main report pages plus custom tooltips and customer/product drill-through pages.',
+            'Statistical analytics modules covering Mann-Whitney U significance tests, Pearson correlation, cohort retention, and regional margin views.',
+          ],
+        },
+        {
+          id: 'data',
+          label: 'Data Engineering',
+          badge: 'Kimball Star Schema + ETL',
+          summary:
+            'Multi-tenant ingestion and dimensional warehousing on PostgreSQL 16 with strict data contracts.',
+          points: [
+            'CSV, Excel, and JSON upload pipeline with SHA-256 payload hashing and completeness/validity quality scoring.',
+            'Pandera schema enforcement prior to idempotent star-schema loading (dim_date, dim_region, dim_product, dim_customer, fact_sales).',
+            'Row-level tenant isolation across shared Neon/RDS PostgreSQL 16 tables alongside pgvector 384d document chunk indexing.',
+          ],
+        },
+        {
+          id: 'aws',
+          label: 'AWS & Cloud Computing',
+          badge: 'Terraform 1.11.2 + LocalStack',
+          summary:
+            'Full AWS infrastructure automated in Terraform with explicit separation between ephemeral real-AWS verification, LocalStack CI, and free-tier live hosting.',
+          points: [
+            'Real AWS Ephemeral Verification: Applied 39 Terraform resources across 10 AWS services (VPC, S3, ECR, Lambda, EC2 t3.micro, RDS PG 16.11 + pgvector 0.8.0, IAM, SSM, CloudWatch, Budgets).',
+            'Passed 11/11 health & API checks, 32/32 load checks, and 16/16 E2E tests against live AWS, then executed terraform destroy (39 destroyed, 0 orphans) to eliminate ongoing cost.',
+            'Continuous Integration: Automated LocalStack 3.8 AWS emulation runs on GitHub Actions alongside live $0/mo Render Free + Neon PG16 demo hosting.',
+          ],
+        },
+        {
+          id: 'mlops',
+          label: 'MLOps & DevOps',
+          badge: 'MLflow + K8s + Observability',
+          summary:
+            'End-to-end model governance, drift alerting, container builds, Kubernetes autoscaling CI, and Prometheus/Grafana telemetry.',
+          points: [
+            'Persistent MLflow Model Registry (71 tables on Neon PG16 + S3 artifact storage) with champion promotion gates & 1-click rollback.',
+            'Evidently AI + PSI/KS feature & concept drift detection triggered against incoming batch data.',
+            'GitHub Actions enterprise workflows passing on kind (Calico + metrics-server) Helm HPA & rollback, plus Prometheus/Alertmanager/Grafana live scrape tests.',
+          ],
+        },
+        {
+          id: 'swe',
+          label: 'Software Engineering',
+          badge: 'FastAPI + React 18 + RBAC',
+          summary:
+            'Type-safe full-stack engineering with OpenAPI governance, cryptographic authentication, and multi-layer test suites.',
+          points: [
+            'FastAPI backend exposing 90 documented OpenAPI operations with Pydantic v2 validation and streaming SSE/AI endpoints.',
+            'PyJWT + Argon2id multi-tenant RBAC authentication, rate limiting, and audit logging.',
+            'React 18 + TypeScript analytics interface with Recharts/Plotly visualizations and automated Pytest + Playwright verification.',
+          ],
+        },
       ],
       screenshots: [
         {
@@ -158,7 +350,7 @@
         {
           src: 'assets/projects/predictiq/04-model-registry.webp',
           title: 'MLflow Model Registry & Champion Lineage',
-          caption: 'Persistent MLflow tracking on Neon PG16 + S3 object storage with champion promotion gates and rollback.',
+          caption: 'Persistent MLflow tracking on Neon PG16 + S3 storage with champion promotion gates and rollback.',
           tag: 'MLOps',
         },
         {
@@ -179,24 +371,36 @@
           caption: 'Power BI Predictive Intelligence page surfacing 30-day revenue forecast, high-risk churn, anomalies, and MLflow registry.',
           tag: 'Power BI',
         },
+        {
+          src: 'assets/projects/predictiq/08-ci-k8s-terraform.webp',
+          title: 'GitHub Actions — AWS LocalStack, kind K8s & Prometheus Verification',
+          caption: 'Passing CI workflow verifying LocalStack + Terraform, kind/Calico/Helm HPA rollback, Prometheus/Grafana metrics, and Ollama RAG.',
+          tag: 'AWS + K8s CI',
+        },
+        {
+          src: 'assets/projects/predictiq/09-ci-pipeline-green.webp',
+          title: 'CI/CD Quality, Container Build & Security Pipeline',
+          caption: 'Automated lint, test, Docker build, and security gates green across repository pushes.',
+          tag: 'CI/CD Green',
+        },
       ],
       caseStudy: {
         highlights: [
-          'Multi-tenant CSV, Excel, and JSON upload with SHA-256 hashing, Pandera validation, and idempotent Kimball star-schema ETL.',
-          '4 ML pipelines (Churn, Forecasting, RFM Segmentation, Anomaly Detection) with global + per-prediction SHAP explanations.',
-          'MLflow model registry (71 tables on Neon PG16) with automated promotion gates, 1-click rollback, and Evidently + PSI drift alerts.',
-          'Terraform 1.11.2 AWS stack (39 resources across VPC, EC2, RDS PG16 + pgvector, S3, ECR, Lambda, CloudWatch, Budgets) verified ephemerally and destroyed cleanly; LocalStack + kind/Calico/Helm validated in GitHub Actions.',
+          'AI & ML: 4 pipelines (XGBoost Churn 0.8391 Telco ROC-AUC, 5-Model Forecasting, RFM K-Means, Isolation Forest 0.9318 WDBC) + global/local SHAP.',
+          'BI & Data Engineering: 5-page Power BI Desktop semantic model (11 tables, 62 DAX measures) fed by SHA-256 + Pandera Kimball star-schema ETL.',
+          'AWS & Cloud IaC: Terraform 1.11.2 stack (39 resources across 10 AWS services) verified live with 11/11 checks and destroyed cleanly; LocalStack 3.8 + kind/Calico/Helm verified in CI.',
+          'MLOps & Full-Stack: MLflow (71 tables on Neon PG16), Evidently/PSI drift, FastAPI (90 OpenAPI ops), PyJWT/Argon2id RBAC, and React 18 SPA live on Render + Neon.',
         ],
         evalScope:
-          'Public benchmarks (IBM Telco 7,043 rows, UCI Online Retail 15k rows, WDBC 397 rows) are strictly separated from [SYNTHETIC DEMO] workspace data. Live Groq NL2SQL evaluation verified across 5 business domains (0.9778 grounded score).',
+          'Public benchmarks (IBM Telco 7,043 rows, UCI Online Retail 15k rows, WDBC 397 rows) remain strictly isolated from [SYNTHETIC DEMO] workspaces. Live Groq NL2SQL evaluation passed across 5 business domains (0.9778 grounded score). Real AWS Terraform resources were verified ephemerally and destroyed (0 orphans); live public demo runs on Render Free + Neon.',
         code: [
-          '// PredictIQ Case Study — Verified Stack & Endpoints',
-          'App URL     : https://predictiq-cloud-analytics.onrender.com',
+          '// PredictIQ Case Study — Verified Multi-Discipline Stack',
+          'Live Demo   : https://predictiq-cloud-analytics.onrender.com (Render Free + Neon)',
           'OpenAPI     : https://predictiq-cloud-analytics.onrender.com/docs (90 ops)',
-          'Models      : XGBoost, RandomForest, LogReg, Ridge, K-Means, IsolationForest',
-          'Explainable : SHAP LinearExplainer + TreeExplainer',
-          'Power BI    : PredictIQ_Enterprise_Analytics.pbix / .pbip (62 DAX measures)',
-          'Cloud/IaC   : Render + Neon PG16 + Terraform 1.11.2 (AWS verified & torn down) + kind CI',
+          'ML + XAI    : XGBoost, RF, LogReg, Ridge, K-Means, IsolationForest + SHAP',
+          'BI / ETL    : Power BI (.pbix/.pbip, 62 DAX measures) + Pandera Kimball ETL',
+          'AWS + IaC   : Terraform 1.11.2 (39 resources, 10 AWS services verified & torn down)',
+          'MLOps + K8s : MLflow + Evidently + kind/Calico/Helm + Prometheus + Grafana (8/8 CI)',
         ].join('\n'),
       },
     },
@@ -206,9 +410,9 @@
       tier: 'flagship',
       name: 'EKIA — Enterprise Knowledge Intelligence Assistant',
       shortName: 'EKIA',
-      subtitle: 'Permission-Aware Hybrid RAG · 6-Node LangGraph · Empirical Groq/Gemini Benchmarks',
+      subtitle: 'Hybrid RAG (pgvector HNSW + GIN RRF) · 6-Node LangGraph + HITL · Gemini 768d · Groq LLM · 4-Tier ACLs',
       summary:
-        'Production-hardened enterprise Generative AI platform pairing 768-dim Google Gemini dense neural embeddings (gemini-embedding-001) and PostgreSQL 16 pgvector HNSW + GIN Full-Text Search with Reciprocal Rank Fusion, a compiled 6-node LangGraph StateGraph with Human-in-the-Loop approvals, 4-tier document ACLs, and strict [Source N] citation validation.',
+        'Enterprise Generative AI workspace pairing 768-dim Google Gemini dense neural embeddings and PostgreSQL 16 pgvector HNSW + GIN Full-Text Search with Reciprocal Rank Fusion, a compiled 6-node LangGraph StateGraph with Human-in-the-Loop approvals, 4-tier RBAC document ACLs, strict [Source N] citation validation, and empirical real-model evaluations.',
       githubUrl: 'https://github.com/kamalpraneeth/enterprise-knowledge-intelligence-assistant',
       liveDemoUrl: 'https://enterprise-knowledge-intelligence-a.vercel.app',
       liveDemoNote: 'Instant no-sign-up Demo Session on Vercel Hobby + Render Free + Neon PG16 (~30–50s Render cold start).',
@@ -218,21 +422,21 @@
         'FastAPI',
         'Next.js 16.5',
         'TypeScript',
-        'LangGraph 1.2',
-        'Groq (openai/gpt-oss-120b)',
-        'Google Gemini Embeddings (768d)',
+        'LangGraph 1.2 + HITL',
+        'Hybrid RAG + RRF',
+        'Gemini Embeddings (768d)',
+        'Groq (gpt-oss-120b + qwen3.8 fallback)',
         'PostgreSQL 16 + pgvector',
+        '4-Tier Document ACLs',
         'Docker',
         'GitHub Actions',
-        'Neon',
-        'Render',
-        'Vercel',
+        'Vercel + Render + Neon',
       ],
       metrics: [
-        { value: '100% (15/15)', label: 'Unseen Benchmark Pass Rate', context: 'Independent v3_unseen suite (11 QA + 4 refusal) across 5 seeded policies' },
-        { value: '100% / 100%', label: 'Hit Rate & Citation Validity', context: 'MRR 1.0000 & 11/11 clickable citations on v3_unseen (81.8% strict lexical recall)' },
-        { value: '83 / 88%', label: 'Backend Pytest & Coverage', context: '83/83 Pytest tests passed (88% coverage) + 5/5 Vitest frontend tests' },
-        { value: '9/9 & 3/3', label: 'Live Playwright E2E & CI', context: '9/9 live E2E browser journeys passed (0 errors) + 3/3 GitHub Actions CI jobs' },
+        { value: '100% (15/15)', label: 'Unseen Benchmark Pass Rate', context: 'v3_unseen (11 QA + 4 refusal) across 5 seeded policies' },
+        { value: '100% / 100%', label: 'Hit Rate & Citation Validity', context: 'MRR 1.0000 & 11/11 clickable citations (81.8% lexical recall)' },
+        { value: '83 / 88%', label: 'Backend Pytest & Coverage', context: '83/83 Pytest tests (88% coverage) + 5/5 Vitest tests' },
+        { value: '9/9 & 3/3', label: 'Live Playwright E2E & CI', context: '9/9 live E2E journeys passed + 3/3 GitHub Actions CI jobs' },
       ],
       screenshots: [
         {
@@ -274,20 +478,20 @@
       ],
       caseStudy: {
         highlights: [
-          'Dense neural embedding upgrade (gemini-embedding-001, 768d) raised zero-overlap paraphrase top-1 cosine similarity from 0.1454 to 0.7033 (+384%) and paraphrase hit rate to 100%.',
+          'Dense neural embedding upgrade (gemini-embedding-001, 768d) lifted zero-overlap paraphrase top-1 cosine similarity from 0.1454 to 0.7033 (+384%) and hit rate to 100%.',
           '6-node typed LangGraph StateGraph (router → retrieve / tool_node → generate → guardrail → fallback) with HITL AgentApproval gating and secret-leak redaction.',
-          'Resilient Groq free-tier inference (openai/gpt-oss-120b with reasoning_effort="low" and automatic HTTP 429 failover to qwen/qwen3.8-27b).',
-          '$0/month cloud architecture (Vercel Hobby + Render Free + Neon PG16 + Groq + Gemini) with measured 150.07 MB peak RSS under load.',
+          'SQL-enforced 4-tier document ACLs (public / internal / confidential / restricted) prevent unauthorized chunk leakage prior to RRF fusion.',
+          'Resilient Groq free-tier inference (openai/gpt-oss-120b with reasoning_effort="low" + HTTP 429 automatic failover to qwen/qwen3.8-27b) on $0/month Vercel + Render + Neon stack (150.07 MB peak RSS).',
         ],
         evalScope:
-          'Evaluated on offline mocks vs live Groq/Gemini separately. Independent v3_unseen suite (15 questions across 5 synthetic policies) achieved 100% pass rate, 100% hit rate, 100% citation validity, and 100% refusal defense (4/4); strict lexical substring recall is 81.8% due to valid semantic paraphrases.',
+          'Evaluated offline mocks separately from live Groq + Gemini runs. Independent v3_unseen benchmark achieved 15/15 (100% pass, 100% hit rate, 100% citation validity, 4/4 refusal defense, 81.8% strict lexical substring recall due to valid semantic paraphrasing).',
         code: [
-          '// EKIA Verified Execution Flow',
-          '1. User Query -> Vercel Next.js 16.5 SSE client',
-          '2. PyJWT Auth + 4-tier Document ACLs (public / internal / confidential / restricted)',
-          '3. LangGraph router_node (prompt-injection guard + intent/tool routing)',
+          '// EKIA Verified Execution Flow ($0/mo Vercel + Render + Neon)',
+          '1. User Query -> Vercel Next.js 16.5 SSE Client',
+          '2. PyJWT Auth + 4-Tier Document ACLs (public / internal / confidential / restricted)',
+          '3. LangGraph router_node (prompt-injection screen + intent / tool routing + HITL)',
           '4. Google Gemini Embeddings (gemini-embedding-001, 768d RETRIEVAL_QUERY)',
-          '5. Hybrid Retrieval (Neon pgvector HNSW + PostgreSQL GIN FTS) + RRF',
+          '5. Hybrid Retrieval (Neon PG16 pgvector HNSW + PostgreSQL GIN FTS) -> RRF Fusion',
           '6. Groq LLM (openai/gpt-oss-120b; qwen/qwen3.8-27b on 429) -> [Source N] Guardrail',
           'Live Demo : https://enterprise-knowledge-intelligence-a.vercel.app',
           'API Docs  : https://ekia-backend.onrender.com/docs',
@@ -337,14 +541,14 @@
           'Input -> Responsible AI Validation (Injection / PII)',
           '     -> Optional YOLOv8 + EasyOCR image context',
           '     -> TF-IDF + LogisticRegression + VADER Sentiment',
-          '     -> Category-boosted TF-IDF RAG -> Groq LLaMA-3.1 (or canned fallback)',
+          '     -> Category-boosted TF-IDF RAG -> Groq LLaMA-3.1 (or deterministic fallback)',
           '     -> Heuristic Eval + HITL Escalation Gate',
         ].join('\n'),
       },
     },
     {
       id: 'servicenow',
-      order: '04 / ENTERPRISE ITSM',
+      order: '04 / ENTERPRISE AUTOMATION',
       tier: 'secondary',
       name: 'Enterprise AI ServiceNow Operations Portal',
       shortName: 'ServiceNow AIOps Portal',
@@ -367,13 +571,6 @@
           tag: 'Live UI',
         },
       ],
-      schematic: [
-        { k: 'Intake Gateway', v: 'FastAPI /api/v1/tickets/intake' },
-        { k: 'Pre-Checks', v: 'KB Recommender + TF-IDF Duplicate Check' },
-        { k: 'AI Analysis', v: 'Sentiment + Groq llama-3.3-70b-versatile' },
-        { k: '3-Tier Router', v: '>=90% Auto | 70–89% HITL | <70% Manual' },
-        { k: 'ServiceNow Scope', v: 'x_snc_ai_ops + u_ai_audit_trail' },
-      ],
       caseStudy: {
         highlights: [
           'Scoped ServiceNow application (x_snc_ai_ops) keeps ServiceNow as the authoritative system of record.',
@@ -392,7 +589,7 @@
     },
     {
       id: 'p2p-payroll',
-      order: '05 / MICROSERVICES',
+      order: '05 / MICROSERVICES & FINTECH',
       tier: 'secondary',
       name: 'P2P & Payroll Platform',
       shortName: 'P2P & Payroll Platform',
@@ -415,12 +612,6 @@
           tag: 'Live UI',
         },
       ],
-      schematic: [
-        { k: 'Ledger Console', v: 'React 19 + TypeScript + Tailwind v4' },
-        { k: 'procurement-service', v: 'PO auto-approve <= $10k; > $10k pending' },
-        { k: 'invoice-finance-service', v: 'RestTemplate PO check + 422/503 guard' },
-        { k: 'payroll-service', v: 'Unique (employee_id, pay_month) guard' },
-      ],
       caseStudy: {
         highlights: [
           'Fault-isolated inter-service communication maps missing POs to 422 and upstream outages to 503.',
@@ -439,104 +630,135 @@
     },
   ];
 
+  /* ── 7 INTERACTIVE SYSTEM ARCHITECTURE VIEWS ───────────────── */
   var ARCHITECTURES = {
-    ekia: {
-      title: 'EKIA — Permission-Aware Hybrid RAG & 6-Node LangGraph Pipeline',
-      subtitle: 'Runtime execution order across Next.js, PyJWT/ACL, LangGraph, Gemini 768d, pgvector RRF & Groq.',
-      flow: 'User Query → Auth & 4-Tier ACL → LangGraph Router → Gemini 768d Embeddings → Hybrid Retrieval (pgvector HNSW + GIN FTS) → RRF → Groq LLM → Grounded Citations',
+    'rag-agentic': {
+      tabLabel: 'RAG & Agentic AI (EKIA)',
+      title: 'EKIA — Hybrid RAG (pgvector + GIN RRF) & 6-Node LangGraph Pipeline',
+      subtitle: 'Permission-aware enterprise retrieval, Gemini 768d neural embeddings, HITL approvals, and Groq synthesis with 429 fallback.',
+      flow: 'Next.js SSE → PyJWT & 4-Tier ACL → LangGraph Router → Gemini 768d Embeddings → Hybrid pgvector HNSW + GIN RRF → Groq LLM → Citation Guardrail',
       nodes: [
-        { id: 'query', label: 'User Query', sub: 'Next.js 16.5 · SSE', x: 40, y: 105, ref: 'Vercel Hobby Frontend', desc: 'Isolated read-only Demo Session or authenticated user submits queries over HTTPS REST & SSE streaming.', tech: ['Next.js 16.5', 'TypeScript', 'Vercel'] },
-        { id: 'auth', label: 'Auth & ACL', sub: 'PyJWT · 4-Tier Clearance', x: 205, y: 105, ref: 'FastAPI Security Layer', desc: 'Validates JWT identity, enforces rate limits + UTC daily DB quotas, and determines allowed clearance (public..restricted).', tech: ['PyJWT', 'RBAC', 'Rate Limiter'] },
-        { id: 'router', label: 'LangGraph Router', sub: 'Injection Guard + Intent', x: 370, y: 105, ref: '6-Node StateGraph', desc: 'Screens prompt injection and routes between hybrid RAG retrieval or RBAC-allowlisted tools with HITL approval queue.', tech: ['LangGraph', 'HITL Queue', 'Guardrails'] },
-        { id: 'emb', label: 'Neural Embeddings', sub: 'Gemini 768d Vectors', x: 540, y: 40, ref: 'Google Gemini Free Tier', desc: 'Encodes queries using gemini-embedding-001 (768d) with RETRIEVAL_QUERY task separation and LRU caching.', tech: ['gemini-embedding-001', '768 dims'] },
-        { id: 'rrf', label: 'Hybrid Retrieval + RRF', sub: 'pgvector HNSW + GIN', x: 540, y: 170, ref: 'Neon PostgreSQL 16', desc: 'Executes ACL-filtered pgvector HNSW cosine search + PostgreSQL GIN full-text search, fused via Reciprocal Rank Fusion.', tech: ['PostgreSQL 16', 'pgvector HNSW', 'GIN FTS'] },
-        { id: 'llm', label: 'Groq LLM Synthesis', sub: 'gpt-oss-120b + Fallback', x: 725, y: 105, ref: 'Groq Free Tier', desc: 'Generates grounded answers from numbered [Source N] chunks with automatic 429 fallback to qwen/qwen3.8-27b.', tech: ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b'] },
-        { id: 'cite', label: 'Citations & Guardrail', sub: 'Validation + Trace', x: 895, y: 105, ref: 'Guardrail Node', desc: 'Normalizes brackets, strips out-of-range citation indices, scrubs secret leaks, and returns clickable citations.', tech: ['100% Citation Validity', 'Node Trace'] },
+        { id: 'query', icon: 'web', label: 'Next.js 16.5 SSE', sub: 'Vercel Hobby Client', x: 35, y: 105, ref: 'Frontend Entry', desc: 'Isolated Demo Session or signed-in workspace user submits streaming queries and policy comparisons over HTTPS/SSE.', tech: ['Next.js 16.5', 'TypeScript', 'Vercel'] },
+        { id: 'auth', icon: 'shield', label: 'PyJWT & 4-Tier ACL', sub: 'RBAC Clearance', x: 205, y: 105, ref: 'Security Gateway', desc: 'Enforces JWT claims, UTC daily token/request budgets in PostgreSQL, and 4-tier document clearance (public..restricted).', tech: ['PyJWT', '4-Tier ACLs', 'Quota Guard'] },
+        { id: 'router', icon: 'graph', label: 'LangGraph Router', sub: '6-Node + HITL', x: 375, y: 105, ref: 'LangGraph 1.2', desc: 'Screens prompt injection and routes requests across hybrid RAG or allowlisted tools with Human-in-the-Loop approval queues.', tech: ['LangGraph', 'HITL Approval', 'Injection Shield'] },
+        { id: 'emb', icon: 'spark', label: 'Gemini 768d Emb', sub: 'gemini-embedding-001', x: 545, y: 38, ref: 'Dense Vectors', desc: 'Generates 768-dim neural query embeddings (RETRIEVAL_QUERY task separation + LRU cache), boosting zero-overlap paraphrase similarity by +384%.', tech: ['Gemini 768d', 'LRU Cache', 'Semantic Search'] },
+        { id: 'rrf', icon: 'db', label: 'pgvector + GIN RRF', sub: 'Neon PG16 Hybrid', x: 545, y: 172, ref: 'Hybrid Retrieval', desc: 'Executes SQL ACL-filtered pgvector HNSW cosine distance + GIN full-text search, fused via Reciprocal Rank Fusion.', tech: ['PostgreSQL 16', 'pgvector HNSW', 'GIN + RRF'] },
+        { id: 'llm', icon: 'cpu', label: 'Groq LLM Engine', sub: 'gpt-oss-120b / qwen', x: 725, y: 105, ref: 'Resilient Inference', desc: 'Generates structured answers from [Source N] evidence using openai/gpt-oss-120b with automatic HTTP 429 fallback to qwen/qwen3.8-27b.', tech: ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'Groq'] },
+        { id: 'cite', icon: 'check', label: '[Source N] Guardrail', sub: '100% Validated Trace', x: 895, y: 105, ref: 'Output Verification', desc: 'Strips invalid citations, scrubs potential secrets, enforces refusal policy on out-of-scope questions, and attaches node latency trace.', tech: ['100% Citation Validity', 'v3_unseen 15/15'] },
       ],
       edges: [
         ['query', 'auth'], ['auth', 'router'], ['router', 'emb'], ['emb', 'rrf'], ['router', 'rrf'], ['rrf', 'llm'], ['llm', 'cite'],
       ],
     },
-    predictiq: {
-      title: 'PredictIQ — Predictive ML, Power BI, GenAI RAG & Cloud MLOps Stack',
-      subtitle: 'End-to-end star-schema warehouse, SHAP explainability, MLflow registry, Power BI & IaC pipeline.',
-      flow: 'Ingest & Pandera ETL → PG16 Star Schema → ML + SHAP Pipelines → MLflow & Drift Monitor → FastAPI + pgvector RAG → React 18 SPA & Power BI',
+    'aws-cloud': {
+      tabLabel: 'AWS Infrastructure (PredictIQ)',
+      title: 'PredictIQ — AWS Terraform Stack (39 Resources) vs CI LocalStack & Render Hosting',
+      subtitle: 'Explicit architectural separation: Ephemeral real AWS verification via Terraform 1.11.2 (torn down cleanly), LocalStack CI, and $0/mo Render+Neon live hosting.',
+      flow: 'Terraform 1.11.2 IaC → VPC & Security Groups → EC2 (FastAPI + Docker/ECR) + RDS PG16 (pgvector) + S3/Lambda → CloudWatch & Budgets → Destroyed Cleanly (0 Orphans)',
       nodes: [
-        { id: 'etl', label: 'Ingest & Pandera ETL', sub: 'CSV / Excel / JSON', x: 45, y: 105, ref: 'data_engineering/etl.py', desc: 'SHA-256 dataset hashing, Pandera schema validation, quality scoring, and multi-tenant star-schema ingestion.', tech: ['Pandera', 'SHA-256', 'Star ETL'] },
-        { id: 'wh', label: 'Star Warehouse', sub: 'PG16 + pgvector', x: 225, y: 105, ref: 'Neon / RDS PG16', desc: 'Kimball star schema (dim_date, dim_region, dim_product, dim_customer, fact_sales) with tenant isolation.', tech: ['PostgreSQL 16', 'pgvector', 'Alembic'] },
-        { id: 'ml', label: 'ML & SHAP Pipelines', sub: 'XGBoost · RFM · Anomaly', x: 410, y: 40, ref: 'ml_pipelines/', desc: 'Churn (XGBoost 0.8391 Telco ROC-AUC), 5-model TimeSeriesSplit forecasting, RFM K-Means, Isolation Forest & SHAP.', tech: ['XGBoost', 'Scikit-learn', 'SHAP'] },
-        { id: 'mlflow', label: 'MLflow & Drift', sub: 'Champion + Evidently', x: 410, y: 170, ref: 'mlops/governance.py', desc: 'Tracks runs in Neon PG16 + S3 storage, enforces promotion gates & rollback, and detects PSI/Evidently drift.', tech: ['MLflow', 'Evidently', 'PSI / KS'] },
-        { id: 'api', label: 'FastAPI + GenAI RAG', sub: '90 Ops · Read-Only NL2SQL', x: 605, y: 105, ref: 'backend/app/main.py', desc: 'JWT/Argon2id RBAC API serving analytics, predictions, Prometheus metrics, and pgvector + Groq NL-to-SQL chat.', tech: ['FastAPI', 'Groq LLM', 'Prometheus'] },
-        { id: 'bi', label: 'React SPA & Power BI', sub: 'UI + 62 DAX Measures', x: 795, y: 45, ref: 'React 18 + .pbix/.pbip', desc: 'Interactive React 18 analytics console paired with compiled 5-page Power BI Desktop semantic model.', tech: ['React 18', 'Recharts/Plotly', 'Power BI'] },
-        { id: 'iac', label: 'Cloud & CI/CD IaC', sub: 'Render + Terraform / kind', x: 795, y: 170, ref: 'Docker + Terraform + K8s', desc: 'Live on Render Free + Neon; Terraform AWS stack verified & destroyed cleanly; LocalStack & kind/Helm in CI.', tech: ['Docker', 'Terraform', 'kind + Helm'] },
+        { id: 'tf', icon: 'cloud', label: 'Terraform 1.11.2', sub: '39 AWS Resources', x: 35, y: 105, ref: 'Infrastructure as Code', desc: 'Declarative Terraform state provisioning 10 AWS services for reproducible cloud verification and clean teardown.', tech: ['Terraform 1.11.2', '39 Resources', '10 Services'] },
+        { id: 'vpc', icon: 'shield', label: 'VPC & IAM Scope', sub: 'Subnets + Least Priv', x: 205, y: 105, ref: 'Network Perimeter', desc: 'Isolated public/private subnets, security groups, IAM instance profiles, and SSM Parameter Store secrets.', tech: ['AWS VPC', 'IAM', 'SSM Parameters'] },
+        { id: 'ecr', icon: 'box', label: 'ECR + EC2 Compute', sub: 'Docker · t3.micro', x: 380, y: 40, ref: 'Application Tier', desc: 'Container image pushed to Amazon ECR and served on EC2 t3.micro passing 11/11 health checks & 32/32 load requests.', tech: ['Amazon ECR', 'EC2 t3.micro', 'Docker'] },
+        { id: 's3', icon: 'db', label: 'S3 + Lambda Trigger', sub: 'Artifacts & Events', x: 380, y: 170, ref: 'Storage & Serverless', desc: 'S3 buckets store MLflow/dataset objects alongside event-driven AWS Lambda validation hooks.', tech: ['Amazon S3', 'AWS Lambda', 'MLflow Store'] },
+        { id: 'rds', icon: 'db', label: 'RDS PG 16.11', sub: 'pgvector 0.8.0', x: 565, y: 105, ref: 'Managed Database', desc: 'Amazon RDS PostgreSQL 16.11 with pgvector 0.8.0 hosting star-schema warehouse and embeddings during AWS test run.', tech: ['Amazon RDS', 'PG 16.11', 'pgvector 0.8.0'] },
+        { id: 'cw', icon: 'pulse', label: 'CloudWatch + Budget', sub: '11/11 + 16/16 E2E', x: 745, y: 40, ref: 'Observability & Cost', desc: 'CloudWatch log/metric monitoring and AWS Budget guardrails verified before executing terraform destroy (0 orphaned resources).', tech: ['CloudWatch', 'AWS Budgets', '0 Orphans'] },
+        { id: 'ci', icon: 'check', label: 'LocalStack & Render', sub: 'CI Emulation + Live', x: 745, y: 170, ref: 'Continuous & Live Host', desc: 'GitHub Actions continuously runs LocalStack 3.8 Terraform tests; live public demo runs at $0/mo on Render Free + Neon PG16.', tech: ['LocalStack 3.8 CI', 'Render + Neon Live'] },
       ],
       edges: [
-        ['etl', 'wh'], ['wh', 'ml'], ['ml', 'mlflow'], ['wh', 'api'], ['mlflow', 'api'], ['api', 'bi'], ['api', 'iac'],
+        ['tf', 'vpc'], ['vpc', 'ecr'], ['vpc', 's3'], ['ecr', 'rds'], ['s3', 'rds'], ['ecr', 'cw'], ['rds', 'cw'], ['tf', 'ci'],
+      ],
+    },
+    'ml-shap': {
+      tabLabel: 'AI / ML & SHAP Pipelines',
+      title: 'PredictIQ — Predictive ML, Walk-Forward Forecasting & SHAP Explainability',
+      subtitle: 'Four specialized modeling engines strictly separating public benchmarks (Telco, WDBC, UCI) from synthetic workspaces.',
+      flow: 'Feature Store → Churn (XGBoost 0.8391) · 5-Model TimeSeriesSplit · RFM K-Means · Isolation Forest (0.9318) → SHAP Explainability → Champion Registry',
+      nodes: [
+        { id: 'feat', icon: 'db', label: 'Warehouse Features', sub: 'Holdout Splits', x: 40, y: 105, ref: 'Feature Engineering', desc: 'Deterministic lag, rolling-window, RFM monetary/frequency, and behavioral encodings with zero target leakage.', tech: ['Pandas / NumPy', 'Feature Store', 'Strict Split'] },
+        { id: 'churn', icon: 'cpu', label: 'Churn Classification', sub: 'XGBoost 0.8391 AUC', x: 235, y: 38, ref: 'IBM Telco (7,043 rows)', desc: 'Calibrated XGBoost and RandomForest churn scoring with precision-recall threshold tuning and customer risk drivers.', tech: ['XGBoost 0.8391', 'RF 0.8405', 'Confusion Matrix'] },
+        { id: 'fcst', icon: 'pulse', label: '5-Model Forecasting', sub: 'TimeSeriesSplit + CI', x: 235, y: 172, ref: 'Walk-Forward Eval', desc: 'Compares SeasonalNaive, MovingAverage, Ridge, RandomForest, and XGBoost with 30-day revenue horizon & 95% residual bounds.', tech: ['Ridge / XGBoost', '95% Residual CI', 'MAPE / RMSE'] },
+        { id: 'seg', icon: 'graph', label: 'RFM & Anomaly', sub: 'K-Means + IsoForest', x: 445, y: 105, ref: 'Unsupervised Engine', desc: 'RFM clustering (Champions/At-Risk) paired with Isolation Forest outlier scoring (0.9318 ROC-AUC on WDBC).', tech: ['K-Means RFM', 'Isolation Forest', '0.9318 WDBC AUC'] },
+        { id: 'shap', icon: 'spark', label: 'SHAP Explainer', sub: 'Tree + Linear Global/Local', x: 655, y: 105, ref: 'Explainable AI', desc: 'Computes TreeExplainer & LinearExplainer attributions for both cohort-wide drivers and single-customer waterfall reasoning.', tech: ['SHAP Values', 'Global Importance', 'Local Attribution'] },
+        { id: 'api', icon: 'web', label: 'Scoring & NL2SQL', sub: 'FastAPI + Groq Grounded', x: 860, y: 105, ref: 'Inference & Insights', desc: 'Serves live predictions via REST and grounds Groq NL-to-SQL explanations (0.9778 live eval score across 5 domains).', tech: ['FastAPI Inference', 'Groq NL2SQL'] },
+      ],
+      edges: [
+        ['feat', 'churn'], ['feat', 'fcst'], ['feat', 'seg'], ['churn', 'shap'], ['fcst', 'shap'], ['seg', 'shap'], ['shap', 'api'],
+      ],
+    },
+    'data-eng': {
+      tabLabel: 'Data Engineering & Star Schema',
+      title: 'Multi-Tenant Ingestion, Pandera Data Contracts & Kimball Star Warehouse',
+      subtitle: 'Idempotent PostgreSQL 16 dimensional modeling + pgvector indexing supporting both analytics BI and hybrid RAG.',
+      flow: 'CSV / Excel / JSON → SHA-256 Content Hash → Pandera Contract Checks → Quality Score Gate → PG16 Star Schema + pgvector HNSW/GIN',
+      nodes: [
+        { id: 'ingest', icon: 'box', label: 'Multi-Format Upload', sub: 'CSV · XLSX · JSON', x: 40, y: 105, ref: 'Ingestion Entry', desc: 'Accepts tenant datasets via FastAPI streaming upload with size/type validation and UTF-8 normalization.', tech: ['FastAPI Upload', 'Multi-Tenant', 'Streaming'] },
+        { id: 'hash', icon: 'shield', label: 'SHA-256 Dedupe', sub: 'Idempotent Hash', x: 230, y: 105, ref: 'Lineage Key', desc: 'Generates deterministic SHA-256 content fingerprints to prevent duplicate warehouse loads on retry.', tech: ['SHA-256', 'Idempotency'] },
+        { id: 'pandera', icon: 'check', label: 'Pandera Contracts', sub: 'Type & Bounds Check', x: 420, y: 105, ref: 'Data Quality Gate', desc: 'Validates required columns, nullable bounds, date ranges, and computes dataset completeness/validity telemetry.', tech: ['Pandera', 'Schema Contract', 'Quality Score'] },
+        { id: 'star', icon: 'db', label: 'Kimball Star ETL', sub: '4 Dims + fact_sales', x: 635, y: 40, ref: 'PostgreSQL 16', desc: 'Loads dim_date, dim_region, dim_product, dim_customer, and fact_sales with composite keys managed via Alembic.', tech: ['Star Schema', 'Alembic', 'PostgreSQL 16'] },
+        { id: 'vec', icon: 'spark', label: 'pgvector + GIN', sub: 'HNSW + Full-Text', x: 635, y: 170, ref: 'Vector + Lexical Store', desc: 'Indexes document chunks with HNSW dense vectors (384d PredictIQ / 768d EKIA) alongside PostgreSQL GIN tsvector indices.', tech: ['pgvector HNSW', 'GIN tsvector', 'SQL ACL'] },
+        { id: 'consumers', icon: 'web', label: 'ML, BI & RAG Store', sub: 'Single Source Truth', x: 855, y: 105, ref: 'Downstream Consumers', desc: 'Powers Power BI Direct/Import refresh, ML feature extraction, and grounded RAG / read-only NL-to-SQL queries.', tech: ['Power BI', 'ML Pipelines', 'NL2SQL'] },
+      ],
+      edges: [
+        ['ingest', 'hash'], ['hash', 'pandera'], ['pandera', 'star'], ['pandera', 'vec'], ['star', 'consumers'], ['vec', 'consumers'],
+      ],
+    },
+    'powerbi': {
+      tabLabel: 'Power BI Semantic Architecture',
+      title: 'PredictIQ — Compiled Power BI Desktop (.pbix / .pbip) Semantic Model',
+      subtitle: '11-table VertiPaq star model, 8 relationships, and 62 DAX measures driving 5 executive and predictive report pages.',
+      flow: 'PostgreSQL 16 Star Schema → 11 VertiPaq Tables → 8 Active Star Relationships → 62 Organized DAX Measures → 5 Interactive Report Pages + Drill-Through',
+      nodes: [
+        { id: 'src', icon: 'db', label: 'PG16 Star Tables', sub: 'Facts & Dimensions', x: 40, y: 105, ref: 'Source Layer', desc: 'Connects curated dimensional facts, ML scoring outputs, anomaly logs, and MLflow registry summaries.', tech: ['PostgreSQL 16', 'Star Schema'] },
+        { id: 'verti', icon: 'box', label: 'VertiPaq Model', sub: '11 Tables · 8 Links', x: 235, y: 105, ref: 'TMDL Definition', desc: 'Structured .pbip TMDL definition enforcing clean 1-to-many single-direction star filtering across 11 model tables.', tech: ['11 Tables', '8 Relationships', '.pbip / TMDL'] },
+        { id: 'dax', icon: 'spark', label: '62 DAX Measures', sub: 'YoY · Margin · Risk', x: 435, y: 105, ref: 'Calculation Layer', desc: 'Time-intelligence revenue growth, retention cohorts, churn exposure bands, forecast deltas, and model accuracy KPIs.', tech: ['62 DAX Measures', 'Time Intelligence', 'Variables'] },
+        { id: 'exec', icon: 'web', label: 'Executive & Sales', sub: 'Pages 1–3 BI Views', x: 655, y: 40, ref: 'Executive BI', desc: 'Executive Overview, Sales & Profit Dynamics, Customer Cohorts, and Regional Product Matrix report pages.', tech: ['Executive Page', 'Sales & Regional'] },
+        { id: 'pred', icon: 'pulse', label: 'Predictive Intelligence', sub: 'Churn · Forecast · MLflow', x: 655, y: 170, ref: 'ML in Power BI', desc: 'Surfaces 30-day ML forecasts, high-risk churn segments, WDBC/sales anomalies, and active Champion model metadata.', tech: ['Forecast View', 'Churn Segments', 'Tooltip + Drill'] },
+        { id: 'pbix', icon: 'check', label: 'Compiled .pbix', sub: 'Validated Artifact', x: 865, y: 105, ref: 'Deliverable', desc: 'Version-controlled .pbip semantic definition alongside compiled PredictIQ_Enterprise_Analytics.pbix artifact.', tech: ['.pbix Artifact', '5 Pages + Drill'] },
+      ],
+      edges: [
+        ['src', 'verti'], ['verti', 'dax'], ['dax', 'exec'], ['dax', 'pred'], ['exec', 'pbix'], ['pred', 'pbix'],
+      ],
+    },
+    'mlops-k8s': {
+      tabLabel: 'MLOps, Kind K8s & Drift',
+      title: 'PredictIQ — MLflow Governance, Evidently Drift & Kubernetes (kind / Helm) CI',
+      subtitle: 'Model lifecycle reliability with promotion gates, PSI/KS drift checks, Prometheus/Grafana monitoring, and 8/8 passing GitHub Actions jobs.',
+      flow: 'Experiment Runs → MLflow Registry (71 Tables + S3) → Promotion Gate & Rollback → Evidently & PSI Drift → kind/Calico/Helm K8s → Prometheus + Grafana',
+      nodes: [
+        { id: 'exp', icon: 'cpu', label: 'Model Training', sub: 'Cross-Val & Metrics', x: 40, y: 105, ref: 'Training Pipeline', desc: 'Logs parameters, ROC-AUC/RMSE metrics, SHAP summaries, and serialized model binaries per training run.', tech: ['XGBoost / SKLearn', 'Artifacts'] },
+        { id: 'reg', icon: 'db', label: 'MLflow Registry', sub: '71 Tables + S3 Store', x: 230, y: 105, ref: 'Neon PG16 + S3', desc: 'Persistent MLflow tracking backend managing Staging → Champion promotion rules and 1-click rollback.', tech: ['MLflow', 'Neon PG16', 'Champion Gate'] },
+        { id: 'drift', icon: 'pulse', label: 'Evidently + PSI/KS', sub: 'Feature & Concept', x: 430, y: 40, ref: 'Drift Monitoring', desc: 'Detects covariate and prediction drift across incoming tenant uploads and triggers automated retraining alerts.', tech: ['Evidently AI', 'PSI / KS Tests', 'Drift Alert'] },
+        { id: 'prom', icon: 'web', label: 'Prometheus + Grafana', sub: 'Alertmanager Live', x: 430, y: 170, ref: 'Observability Stack', desc: 'Scrapes FastAPI latency, prediction error rates, and drift counters with Alertmanager routing verified in CI.', tech: ['Prometheus', 'Alertmanager', 'Grafana'] },
+        { id: 'k8s', icon: 'cloud', label: 'Kubernetes (kind)', sub: 'Calico + Helm HPA', x: 645, y: 105, ref: 'Container Orchestration', desc: 'Provisions ephemeral kind cluster with Calico CNI, metrics-server, Helm chart release, HPA scaling, and rollback tests.', tech: ['kind + Calico', 'Helm HPA', 'Rolling Upgrade'] },
+        { id: 'gha', icon: 'check', label: '8 / 8 CI Workflows', sub: 'GitHub Actions Green', x: 855, y: 105, ref: 'Automated Verification', desc: 'Enforces lint, unit tests, LocalStack Terraform, Docker build, K8s Helm, observability, and RAG checks per push.', tech: ['GitHub Actions', '8/8 Jobs Passed'] },
+      ],
+      edges: [
+        ['exp', 'reg'], ['reg', 'drift'], ['reg', 'prom'], ['drift', 'k8s'], ['prom', 'k8s'], ['k8s', 'gha'],
+      ],
+    },
+    'fullstack': {
+      tabLabel: 'Full-Stack & Microservices',
+      title: 'Polyglot Full-Stack, ServiceNow ITSM Gateway & Spring Boot Microservices',
+      subtitle: 'Production API contracts, route-split React 18/19 & Next.js 16.5 frontends, Java 17 Spring Boot isolation, and Scoped ServiceNow ITSM.',
+      flow: 'React 18 / Next.js 16.5 UI → FastAPI / Spring Boot 3.x Gateways → Fault Isolation (422/503) & Idempotency → ServiceNow x_snc_ai_ops + PG16',
+      nodes: [
+        { id: 'ui', icon: 'web', label: 'React 19 & Next.js', sub: 'TS · Lazy Route Split', x: 40, y: 105, ref: 'Frontend Clients', desc: 'TypeScript UIs with TanStack Query, React.lazy chunk splitting (791 kB → 394 kB), and dark editorial accessibility.', tech: ['React 18/19', 'Next.js 16.5', 'TypeScript'] },
+        { id: 'fapi', icon: 'cpu', label: 'FastAPI Gateways', sub: '90 Ops · PyJWT · SSE', x: 245, y: 40, ref: 'Python APIs', desc: 'Async Pydantic v2 backends power PredictIQ, EKIA, AI Support, and ServiceNow AIOps with OpenAPI & SSE streaming.', tech: ['FastAPI', 'Argon2id / PyJWT', '83/83 Pytest'] },
+        { id: 'sb', icon: 'box', label: 'Spring Boot 3.x', sub: 'Java 17 (3 Services)', x: 245, y: 170, ref: 'P2P & Payroll', desc: 'Bounded services (:8081 Procurement, :8082 Invoice, :8083 Payroll) with 48 JUnit tests and Docker Compose.', tech: ['Java 17', 'Spring Boot 3.x', '48 JUnit Tests'] },
+        { id: 'resil', icon: 'shield', label: 'Fault & Idempotency', sub: '422 / 503 · Unique Key', x: 475, y: 105, ref: 'Reliability Layer', desc: 'Unique (employee_id, pay_month) constraint prevents duplicate payrolls; RestTemplate PO guard isolates upstream errors.', tech: ['422/503 Guards', 'DB Idempotency', 'Rate Limits'] },
+        { id: 'sn', icon: 'graph', label: 'ServiceNow Scope', sub: 'x_snc_ai_ops + HITL', x: 685, y: 105, ref: 'Enterprise ITSM', desc: 'Scripted REST IntakeAPI, AIOpsAutoEscalation, 3-tier confidence router, and u_ai_audit_trail governance table.', tech: ['ServiceNow CAD', 'x_snc_ai_ops', 'Audit Trail'] },
+        { id: 'qa', icon: 'check', label: 'Pytest + Playwright', sub: 'Multi-Repo QA', x: 880, y: 105, ref: 'End-to-End Verification', desc: 'Combined Pytest, JUnit 5, Vitest, and live Playwright browser E2E suites verifying APIs and live production deployments.', tech: ['192+83+48+9 Tests', 'Playwright E2E'] },
+      ],
+      edges: [
+        ['ui', 'fapi'], ['ui', 'sb'], ['fapi', 'resil'], ['sb', 'resil'], ['resil', 'sn'], ['sn', 'qa'],
       ],
     },
   };
 
-  var SKILL_CATEGORIES = [
-    { id: 'all', label: 'All Domains' },
-    { id: 'programming', label: 'Programming' },
-    { id: 'ai-ml', label: 'AI & ML' },
-    { id: 'generative-ai', label: 'Generative AI' },
-    { id: 'agentic-ai', label: 'Agentic AI' },
-    { id: 'data-analytics', label: 'Data Analytics' },
-    { id: 'backend', label: 'Backend' },
-    { id: 'frontend', label: 'Frontend' },
-    { id: 'databases', label: 'Databases' },
-    { id: 'cloud-devops', label: 'Cloud & DevOps' },
-    { id: 'enterprise', label: 'ServiceNow' },
-    { id: 'testing', label: 'Testing & Evals' },
-  ];
-
-  var SKILLS = [
-    { id: 'python', name: 'Python 3.12', cat: 'programming', summary: 'Primary language across FastAPI services, ML pipelines, LangGraph agents, and Pytest suites.', projects: ['PredictIQ', 'EKIA', 'AI Support Platform', 'ServiceNow AIOps'], related: ['fastapi', 'langgraph', 'xgboost'] },
-    { id: 'typescript', name: 'TypeScript', cat: 'programming', summary: 'Typed frontend engineering across React SPAs and Next.js App Router.', projects: ['PredictIQ', 'EKIA', 'P2P & Payroll'], related: ['react', 'nextjs'] },
-    { id: 'java', name: 'Java 17', cat: 'programming', summary: 'Microservice architecture using Spring Boot 3.x, JPA, and JUnit 5.', projects: ['P2P & Payroll'], related: ['spring-boot', 'docker'] },
-    { id: 'javascript', name: 'JavaScript', cat: 'programming', summary: 'ServiceNow Scoped App scripting, Node.js APIs, and interactive browser UIs.', projects: ['ServiceNow AIOps', 'Portfolio'], related: ['servicenow-app', 'nodejs'] },
-    { id: 'sql', name: 'SQL (CTE / Window / Vector)', cat: 'programming', summary: 'Star-schema analytics, pgvector similarity queries, GIN full-text ranking, and read-only NL-to-SQL.', projects: ['PredictIQ', 'EKIA'], related: ['postgresql', 'pgvector', 'powerbi'] },
-    { id: 'cpp', name: 'C++', cat: 'programming', summary: 'Core algorithms, data structures, and object-oriented programming foundations.', projects: ['Academic Coursework'], related: ['python', 'java'] },
-
-    { id: 'xgboost', name: 'XGBoost & Scikit-learn', cat: 'ai-ml', summary: 'Churn classification, walk-forward forecasting, RFM K-Means clustering, TF-IDF routing, and Isolation Forest.', projects: ['PredictIQ', 'AI Support Platform', 'ServiceNow AIOps'], related: ['shap', 'mlflow'] },
-    { id: 'shap', name: 'SHAP (Explainable AI)', cat: 'ai-ml', summary: 'Global feature drivers and per-prediction local explanations via TreeExplainer and LinearExplainer.', projects: ['PredictIQ'], related: ['xgboost', 'mlflow'] },
-    { id: 'nlp-cv', name: 'VADER · DistilBERT/LoRA · YOLOv8/OCR', cat: 'ai-ml', summary: 'Sentiment polarity, transformer adapter classification, and screenshot text extraction.', projects: ['AI Support Platform'], related: ['python', 'rag'] },
-
-    { id: 'rag', name: 'Hybrid RAG (pgvector + FTS + RRF)', cat: 'generative-ai', summary: 'Dense vector similarity combined with PostgreSQL full-text search via Reciprocal Rank Fusion.', projects: ['EKIA', 'PredictIQ', 'AI Support Platform'], related: ['gemini-emb', 'groq', 'langgraph'] },
-    { id: 'gemini-emb', name: 'Google Gemini Embeddings (768d)', cat: 'generative-ai', summary: 'Dense neural semantic retrieval (gemini-embedding-001) with document/query task separation.', projects: ['EKIA'], related: ['rag', 'pgvector'] },
-    { id: 'groq', name: 'Groq LLM Inference & Failover', cat: 'generative-ai', summary: 'Low-latency inference (openai/gpt-oss-120b, qwen/qwen3.8-27b fallback, llama-3.3-70b) with SSE streaming.', projects: ['EKIA', 'PredictIQ', 'ServiceNow AIOps', 'AI Support Platform'], related: ['rag', 'langgraph'] },
-    { id: 'guardrails', name: 'Citation Grounding & Guardrails', cat: 'generative-ai', summary: 'Strict [Source N] citation validation, prompt-injection defense, PII/secret redaction, and refusal handling.', projects: ['EKIA', 'AI Support Platform'], related: ['langgraph', 'evals'] },
-
-    { id: 'langgraph', name: 'LangGraph StateGraph', cat: 'agentic-ai', summary: 'Compiled 6-node typed StateGraph orchestrating routing, retrieval, allowlisted tools, and guardrails.', projects: ['EKIA'], related: ['hitl', 'rag'] },
-    { id: 'hitl', name: 'Human-in-the-Loop (HITL) Governance', cat: 'agentic-ai', summary: 'AgentApproval confirmation queues and confidence-threshold manager review consoles.', projects: ['EKIA', 'ServiceNow AIOps', 'AI Support Platform'], related: ['langgraph', 'servicenow-app'] },
-
-    { id: 'powerbi', name: 'Power BI (.pbix / TMDL / DAX)', cat: 'data-analytics', summary: '5-page Desktop semantic model with 11 VertiPaq tables, 8 star relationships, and 62 DAX measures.', projects: ['PredictIQ'], related: ['sql', 'mlflow'] },
-    { id: 'mlflow', name: 'MLflow & Evidently Drift Monitoring', cat: 'data-analytics', summary: 'Experiment tracking, champion promotion gates, rollback lineage, and PSI/KS/Concept drift alerts.', projects: ['PredictIQ'], related: ['xgboost', 'shap'] },
-
-    { id: 'fastapi', name: 'FastAPI & REST / SSE APIs', cat: 'backend', summary: 'Async Python APIs with Pydantic v2, OpenAPI docs, JWT/RBAC, and streaming responses.', projects: ['PredictIQ', 'EKIA', 'AI Support Platform', 'ServiceNow AIOps'], related: ['python', 'postgresql'] },
-    { id: 'spring-boot', name: 'Spring Boot 3.x Microservices', cat: 'backend', summary: 'Decoupled domain services with RestTemplate fault isolation and database-enforced idempotency.', projects: ['P2P & Payroll'], related: ['java', 'docker'] },
-    { id: 'nodejs', name: 'Node.js & Express.js', cat: 'backend', summary: 'JWT-authenticated REST microservices developed during CSEDGE internship.', projects: ['CSEDGE Internship'], related: ['javascript', 'typescript'] },
-
-    { id: 'react', name: 'React 18 / 19 & Route Splitting', cat: 'frontend', summary: 'Interactive analytics dashboards with TanStack Query, Recharts/Plotly, and React.lazy code splitting.', projects: ['PredictIQ', 'P2P & Payroll'], related: ['typescript', 'nextjs'] },
-    { id: 'nextjs', name: 'Next.js 16.5 & Tailwind CSS', cat: 'frontend', summary: 'App Router enterprise AI workspace deployed on Vercel Hobby with Tailwind v4 styling.', projects: ['EKIA', 'P2P & Payroll'], related: ['react', 'typescript'] },
-
-    { id: 'postgresql', name: 'PostgreSQL 16 (Neon & RDS)', cat: 'databases', summary: 'Star-schema warehousing, Alembic migrations, GIN full-text indexing, and persistent usage quotas.', projects: ['EKIA', 'PredictIQ'], related: ['pgvector', 'sql'] },
-    { id: 'pgvector', name: 'pgvector (HNSW Cosine Index)', cat: 'databases', summary: 'In-database vector similarity search paired with SQL-level tenant and ACL filtering.', projects: ['EKIA', 'PredictIQ'], related: ['postgresql', 'rag'] },
-
-    { id: 'docker', name: 'Docker, Kubernetes & Terraform', cat: 'cloud-devops', summary: 'Multi-stage containers, Compose, kind/Calico/Helm CI verification, and Terraform AWS/LocalStack IaC.', projects: ['PredictIQ', 'EKIA', 'P2P & Payroll'], related: ['ci-cd', 'spring-boot'] },
-    { id: 'ci-cd', name: 'GitHub Actions · Render · Vercel', cat: 'cloud-devops', summary: 'Automated lint/security/DB/E2E pipelines deploying zero-cost cloud architectures.', projects: ['PredictIQ', 'EKIA', 'AI Support Platform', 'P2P & Payroll'], related: ['docker', 'evals'] },
-
-    { id: 'servicenow-app', name: 'ServiceNow CAD & CSA · Scoped Apps', cat: 'enterprise', summary: 'Certified CAD/CSA building x_snc_ai_ops Script Includes, Scripted REST APIs, Business Rules, and audit tables.', projects: ['ServiceNow AIOps'], related: ['javascript', 'hitl'] },
-
-    { id: 'evals', name: 'Pytest · Playwright · Empirical RAG Evals', cat: 'testing', summary: 'Unit, API, and live Playwright browser suites plus strictly separated mock vs live LLM benchmarks.', projects: ['EKIA', 'PredictIQ', 'AI Support Platform', 'ServiceNow AIOps', 'P2P & Payroll'], related: ['guardrails', 'ci-cd'] },
-  ];
-
   global.PORTFOLIO_DATA = {
     PROFILE: PROFILE,
+    EXPERTISE_DOMAINS: EXPERTISE_DOMAINS,
     PROJECTS: PROJECTS,
     ARCHITECTURES: ARCHITECTURES,
-    SKILL_CATEGORIES: SKILL_CATEGORIES,
-    SKILLS: SKILLS,
   };
 })(window);
