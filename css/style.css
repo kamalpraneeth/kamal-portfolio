@@ -306,8 +306,12 @@ button, input, textarea { font: inherit; color: inherit; }
     linear-gradient(180deg, rgba(2, 2, 4, 0.35) 0%, transparent 8%, transparent 92%, #020204 100%);
 }
 [data-theme="ent"] .hero-video-vignette { display: none; }
+[data-theme="ent"] .hero-video-stage {
+  width: clamp(420px, 47vw, 740px);
+  right: clamp(14px, 3vw, 42px);
+}
 [data-theme="ent"] .hero-video-frame {
-  padding: 20px clamp(16px, 3vw, 34px) 24px 0;
+  padding: 20px 0 24px 0;
   height: calc(100svh - 96px);
 }
 [data-theme="ent"] #hero-photo {
