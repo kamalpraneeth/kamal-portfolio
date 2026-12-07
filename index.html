@@ -18,12 +18,12 @@
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kamal-portfolio-one-beta.vercel.app/" />
-  <meta property="og:image" content="https://kamal-portfolio-one-beta.vercel.app/assets/hero-poster.webp" />
+  <meta property="og:image" content="https://kamal-portfolio-one-beta.vercel.app/assets/hero-blacksuit-poster.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="preload" as="image" href="assets/hero-poster.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="preload" as="image" href="assets/hero-blacksuit-poster.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="css/style.css?v=11" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=optional" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -62,17 +62,15 @@
         </a>
 
         <ul class="nlinks">
-          <li><a href="#flagships">Flagships</a></li>
-          <li><a href="#secondary-projects">Projects</a></li>
+          <li><a href="#flagships">Projects</a></li>
           <li><a href="#architecture">Architecture</a></li>
           <li><a href="#skills">Expertise</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#certs">Credentials</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
 
         <div class="nav-actions">
-          <button type="button" class="btn btn-ghost btn-sm nav-desktop-only" id="quickview-trigger">Resume / Quick View</button>
+          <button type="button" class="btn btn-ghost btn-sm nav-desktop-only" id="quickview-trigger">Resume</button>
           <button type="button" class="btn btn-sm nav-desktop-only" id="cmdk-trigger">
             <span>Search</span>
             <kbd class="nav-kbd">Ctrl K</kbd>
@@ -116,11 +114,13 @@
         <div class="hero-video-frame" id="hero-video-frame">
           <video
             id="hero-photo"
-            data-src="assets/hero-walk.mp4"
-            poster="assets/hero-poster.webp"
+            src="assets/hero-walk.mp4"
+            poster="assets/hero-blacksuit-poster.webp"
+            autoplay
             muted
             playsinline
-            preload="none"
+            webkit-playsinline
+            preload="auto"
             width="1280"
             height="720"
             aria-label="Batchu Kamal Praneeth walking in black suit"
@@ -423,7 +423,7 @@
     </div>
   </section>
 
-  <script src="js/data.js?v=8" defer></script>
-  <script src="js/app.js?v=8" defer></script>
+  <script src="js/data.js?v=11" defer></script>
+  <script src="js/app.js?v=11" defer></script>
 </body>
 </html>

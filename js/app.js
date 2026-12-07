@@ -923,6 +923,7 @@
       var p = vid.play();
       if (p && p.catch) {
         p.catch(function () {
+          started = false;
           vid.addEventListener('canplay', function () {
             if (!frozen && vid.paused) {
               var retry = vid.play();
@@ -933,14 +934,10 @@
       }
     }
 
-    ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) {
+    startPlayback();
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
       window.addEventListener(ev, startPlayback, { once: true, passive: true });
     });
-    if (document.readyState === 'complete') {
-      setTimeout(startPlayback, 1800);
-    } else {
-      window.addEventListener('load', function () { setTimeout(startPlayback, 1800); }, { once: true });
-    }
   }
 
   function initChromeAndMotion() {
@@ -955,6 +952,7 @@
 
     function onScroll() {
       var y = window.scrollY;
+      document.body.classList.toggle('scrolled-hero', y > 40);
       if (nav) nav.classList.toggle('sc', y > 24);
       if (stb) stb.classList.toggle('v', y > 520);
       if (spf) {
