@@ -140,15 +140,15 @@
     {
       id: 'data-analytics-bi',
       code: '03',
-      title: 'Data Analytics & Business Intelligence',
-      shortTitle: 'Data Analytics & BI',
+      title: 'Data Science, Analytics & Business Intelligence',
+      shortTitle: 'Data Science & BI',
       summary:
-        'Executive semantic modeling, DAX KPI calculation libraries, cohort retention, statistical hypothesis testing, and interactive BI dashboards.',
+        'Statistical hypothesis testing, feature engineering, executive semantic modeling, DAX KPI libraries, cohorts, and interactive BI dashboards.',
       spotlight: 'Power BI (.pbix / .pbip) · 62 DAX Measures · SQL Window Functions · Mann-Whitney U · Pearson r',
       proof:
-        'Authored compiled Microsoft Power BI Desktop models in PredictIQ (11 VertiPaq tables, 8 star relationships, 62 DAX measures across 5 pages + drill-through) paired with SQL analytics, cohort tracking, and statistical test workflows.',
+        'Authored compiled Microsoft Power BI Desktop models in PredictIQ (11 VertiPaq tables, 8 star relationships, 62 DAX measures across 5 pages + drill-through) paired with SQL analytics, cohort tracking, and statistical significance testing.',
       projects: ['PredictIQ'],
-      skills: ['Power BI', 'DAX', 'TMDL / .pbip', 'SQL', 'Statistical Tests', 'Executive KPIs', 'Recharts / Plotly'],
+      skills: ['Power BI', 'DAX', 'TMDL / .pbip', 'SQL', 'Hypothesis Testing', 'Executive KPIs', 'Recharts / Plotly'],
     },
     {
       id: 'aws-cloud',
@@ -813,12 +813,12 @@
     { role: 'Software Engineer', proof: 'FastAPI (90 ops), Spring Boot 3.x, React 19, Next.js 16.5', anchor: '#project-p2p-payroll' },
     { role: 'Python Developer', proof: 'FastAPI Async Services, Pydantic v2, Pandera ETL, Pytest', anchor: '#project-predictiq' },
     { role: 'Backend Developer', proof: 'PyJWT/Argon2id RBAC, 4-Tier ACLs, 422/503 Fault Isolation', anchor: '#project-ekia' },
-    { role: 'Data Analyst', proof: 'Power BI (.pbix/.pbip, 62 DAX), SQL Windows, Mann-Whitney', anchor: '#project-predictiq' },
+    { role: 'Data Scientist', proof: 'Predictive Modeling, SHAP Explainability, Mann-Whitney & Pearson Tests', anchor: '#project-predictiq' },
+    { role: 'Data Analyst', proof: 'Power BI (.pbix/.pbip, 62 DAX), SQL Windows, Cohort Analytics', anchor: '#project-predictiq' },
     { role: 'Data Engineer', proof: 'SHA-256 Dedupe, Pandera Contracts, 11-Table Star Schema', anchor: '#project-predictiq' },
     { role: 'Cloud & MLOps Engineer', proof: 'Terraform AWS (39 res), LocalStack, kind K8s, MLflow, Grafana', anchor: '#evidence' },
     { role: 'QA Automation Engineer', proof: '192 + 83 + 48 + 9 Tests, 9/9 Live E2E, CI Quality Gates', anchor: '#evidence' },
-    { role: 'AI Support Engineer', proof: 'Ticket Classification, TF-IDF RAG, EasyOCR, Guardrails', anchor: '#project-ai-support' },
-    { role: 'ServiceNow Developer', proof: 'Certified CAD & CSA, x_snc_ai_ops, 3-Tier Confidence Router', anchor: '#project-servicenow' },
+    { role: 'AI Support & ServiceNow Dev', proof: 'Certified CAD & CSA, x_snc_ai_ops, 3-Tier Router, TF-IDF RAG + EasyOCR', anchor: '#project-servicenow' },
   ];
 
   /* ── COMPACT VERIFIED ENGINEERING EVIDENCE ───────────────────── */

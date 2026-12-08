@@ -762,9 +762,9 @@
       };
     }
 
-    if (q.indexOf('power bi') !== -1 || q.indexOf('dax') !== -1 || q.indexOf('pbix') !== -1 || q.indexOf('analytics') !== -1 || q.indexOf('bi ') !== -1 || q === 'bi') {
+    if (q.indexOf('power bi') !== -1 || q.indexOf('dax') !== -1 || q.indexOf('pbix') !== -1 || q.indexOf('analytics') !== -1 || q.indexOf('data sci') !== -1 || q.indexOf('scientist') !== -1 || q.indexOf('bi ') !== -1 || q === 'bi') {
       return {
-        text: 'Data Analytics & Power BI (PredictIQ): Built a compiled Power BI Desktop semantic model (.pbix/.pbip) with 11 VertiPaq star tables, 8 relationships, and 62 DAX measures across 5 pages + tooltip & drill-through views, alongside SQL analytics, Mann-Whitney U & Pearson tests, and interactive Recharts/Plotly dashboards.',
+        text: 'Data Science, Analytics & Power BI (PredictIQ): Built predictive models (Telco Churn XGBoost 0.8391 ROC-AUC, 5-model forecasting, WDBC Isolation Forest 0.9318 ROC-AUC), SHAP explainability, Mann-Whitney U & Pearson statistical tests, and a compiled Power BI Desktop semantic model (.pbix/.pbip) with 11 VertiPaq tables, 8 relationships, and 62 DAX measures.',
         links: [
           { label: 'PredictIQ BI Galleries', href: '#project-predictiq' },
           { label: 'Power BI Architecture', href: '#architecture' },
