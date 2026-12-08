@@ -24,13 +24,24 @@
     github: 'https://github.com/kamalpraneeth',
     linkedin: 'https://linkedin.com/in/kamal-praneeth-batchu-352b68258',
     portfolio: 'https://kamal-portfolio-one-beta.vercel.app/',
+    resumeUrl: 'assets/Batchu_Kamal_Praneeth_Resume.pdf',
+    resumeFile: 'Batchu_Kamal_Praneeth_Resume.pdf',
     education: {
       degree: 'B.Tech in Computer Science & Engineering (AI & ML)',
-      institution: 'JNTUK — Ramachandra College of Engineering, Eluru, AP',
+      institution: 'Ramachandra College of Engineering, JNTUK',
       period: '2022 – April 2026',
       status: 'Completed April 2026',
       cgpa: '8.1 / 10',
+      intermediate: 'Intermediate (MPC) — Narayana Junior College (2020–2022) · 88.3%',
+      ssc: 'SSC (Class X) — Narayana School (2019–2020) · 597/600 (99.5%)',
     },
+    resumeCertifications: [
+      'ServiceNow Certified System Administrator (CSA)',
+      'ServiceNow Certified Application Developer (CAD)',
+      'Machine Learning (NPTEL)',
+      'Machine Learning & Artificial Intelligence (Great Learning)',
+      'Python Programming (Coursera)',
+    ],
     experiences: [
       {
         role: 'AI/ML Virtual Intern',

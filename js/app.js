@@ -510,11 +510,13 @@
     function openQuickView() {
       if (!qv || !qvBody) return;
       lastFocusEl = document.activeElement;
-      var proCerts = PROFILE.certifications.filter(function (c) { return c.kind === 'professional'; });
+      var resumeHref = PROFILE.resumeUrl || 'assets/Batchu_Kamal_Praneeth_Resume.pdf';
+      var resumeName = PROFILE.resumeFile || 'Batchu_Kamal_Praneeth_Resume.pdf';
+      var certList = PROFILE.resumeCertifications || PROFILE.certifications.filter(function (c) { return c.kind === 'professional'; }).map(function (c) { return c.title; });
       qvBody.innerHTML =
         '<div class="modal-head">' +
           '<div>' +
-            '<span class="chip chip-accent" style="margin-bottom:8px;">Recruiter Quick View / Printable Resume Summary</span>' +
+            '<span class="chip chip-accent" style="margin-bottom:8px;">Recruiter Quick View · Official 1-Page Resume Synced</span>' +
             '<h3 style="margin:0 0 4px;font-family:var(--font-display);font-size:1.35rem;">' + escHtml(PROFILE.name) + '</h3>' +
             '<p style="margin:0;color:var(--silver);font-size:0.9rem;">' + escHtml(PROFILE.title || 'AI/ML & Software Engineer') + ' · ' + escHtml(PROFILE.headline) + '</p>' +
           '</div>' +
@@ -522,14 +524,19 @@
         '</div>' +
         '<p style="margin:0 0 14px;color:var(--silver);font-size:0.92rem;">' + escHtml(PROFILE.intro) + '</p>' +
         '<div class="pacts" style="margin-bottom:18px;">' +
-          '<button type="button" class="btn btn-primary btn-sm" id="qv-print-btn">Download / Print Resume PDF</button>' +
+          '<a class="btn btn-primary btn-sm" id="qv-download-pdf" href="' + escHtml(resumeHref) + '" download="' + escHtml(resumeName) + '">Download Official PDF</a>' +
+          '<a class="btn btn-sm" href="' + escHtml(resumeHref) + '" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="qv-print-btn">Print Quick View</button>' +
           '<a class="btn btn-sm" href="' + escHtml(PROFILE.github) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
           '<a class="btn btn-sm" href="' + escHtml(PROFILE.linkedin) + '" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>' +
           '<a class="btn btn-sm" href="mailto:' + escHtml(PROFILE.email) + '">Email</a>' +
         '</div>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:16px;">' +
-          '<div class="mbox"><div class="mlbl">Education</div><strong>' + escHtml(PROFILE.education.degree) + '</strong><div class="mctx">' + escHtml(PROFILE.education.institution) + ' · CGPA ' + escHtml(PROFILE.education.cgpa) + '</div></div>' +
-          '<div class="mbox"><div class="mlbl">Certifications</div><div class="mctx">' + proCerts.map(function (c) { return escHtml(c.title); }).join(' · ') + '</div></div>' +
+          '<div class="mbox"><div class="mlbl">Education</div><strong>' + escHtml(PROFILE.education.degree) + '</strong><div class="mctx">' + escHtml(PROFILE.education.institution) + ' · ' + escHtml(PROFILE.education.period) + ' · CGPA ' + escHtml(PROFILE.education.cgpa) + '</div>' +
+            (PROFILE.education.intermediate ? '<div class="mctx" style="margin-top:4px;">' + escHtml(PROFILE.education.intermediate) + '</div>' : '') +
+            (PROFILE.education.ssc ? '<div class="mctx">' + escHtml(PROFILE.education.ssc) + '</div>' : '') +
+          '</div>' +
+          '<div class="mbox"><div class="mlbl">Certifications</div><div class="mctx">' + certList.map(function (t) { return escHtml(t); }).join(' · ') + '</div></div>' +
         '</div>' +
         '<h4 style="margin:12px 0 8px;font-family:var(--font-display);">Core Expertise Areas</h4>' +
         '<div class="tag-row">' + EXPERTISE.map(function (d) { return '<span class="chip">' + escHtml(d.shortTitle) + '</span>'; }).join('') + '</div>' +
@@ -633,7 +640,15 @@
       { g: 'Navigate', l: 'Experience & Certifications', d: 'EXCELR, CSEDGE, CAD, CSA, NPTEL', run: function () { jump('#certs'); } },
       { g: 'Navigate', l: 'Contact', d: PROFILE.email, run: function () { jump('#contact'); } },
 
-      { g: 'Actions', l: 'Resume / Recruiter Quick View', d: 'Fast summary + Save PDF', run: function () { modals.openQuickView(); } },
+      { g: 'Actions', l: 'Download Official Resume (PDF)', d: 'Batchu_Kamal_Praneeth_Resume.pdf (1-page PDF)', run: function () {
+        var a = document.createElement('a');
+        a.href = PROFILE.resumeUrl || 'assets/Batchu_Kamal_Praneeth_Resume.pdf';
+        a.download = PROFILE.resumeFile || 'Batchu_Kamal_Praneeth_Resume.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } },
+      { g: 'Actions', l: 'Resume Quick View', d: 'Structured summary + PDF link', run: function () { modals.openQuickView(); } },
       { g: 'Actions', l: 'Ask KAI Portfolio Assistant', d: 'Ask about AWS, Power BI, EKIA, MLOps & demos', run: function () { kaiApi.open(); } },
       { g: 'Actions', l: 'Toggle Theme (Dark / Light)', d: 'Switch Obsidian / Editorial surface', run: toggleTheme },
       { g: 'Actions', l: 'Open GitHub Profile', d: 'github.com/kamalpraneeth', run: function () { window.open(PROFILE.github, '_blank', 'noopener,noreferrer'); } },
@@ -858,15 +873,19 @@
 
     if (q.indexOf('cert') !== -1 || q.indexOf('education') !== -1 || q.indexOf('intern') !== -1 || q.indexOf('experience') !== -1) {
       return {
-        text: 'Education: B.Tech CSE (AI & ML), JNTUK — Ramachandra College of Engineering (April 2026, CGPA 8.1/10). Internships: AI/ML Virtual Intern at EXCELR (APSCHE, Jun–Aug 2024) & Web Dev Intern at CSEDGE (May–Jun 2024). Certifications: ServiceNow CAD, ServiceNow CSA, and NPTEL Intro to ML (IIT Kharagpur).',
-        links: [{ label: 'Experience & Certs', href: '#certs' }],
+        text: 'Education: B.Tech CSE (AI & ML), Ramachandra College of Engineering, JNTUK (2022–2026, CGPA 8.1/10); Intermediate (MPC, 88.3%); SSC (597/600, 99.5%). Internships: AI/ML Intern at EXCELR (APSCHE, Jun–Aug 2024) & Web Development Intern at CSEDGE (May–Jun 2024). Certifications: ServiceNow CSA, ServiceNow CAD, Machine Learning (NPTEL), ML & AI (Great Learning), Python Programming (Coursera).',
+        links: [
+          { label: 'Experience & Certs', href: '#certs' },
+          { label: 'Open Resume PDF ↗', href: PROFILE.resumeUrl || 'assets/Batchu_Kamal_Praneeth_Resume.pdf', ext: true },
+        ],
       };
     }
 
-    if (q.indexOf('contact') !== -1 || q.indexOf('email') !== -1 || q.indexOf('resume') !== -1 || q.indexOf('hire') !== -1) {
+    if (q.indexOf('contact') !== -1 || q.indexOf('email') !== -1 || q.indexOf('resume') !== -1 || q.indexOf('hire') !== -1 || q.indexOf('pdf') !== -1) {
       return {
-        text: 'Contact Kamal at ' + PROFILE.email + ' or ' + PROFILE.phone + '. Open Resume / Quick View in the header to print or save a structured summary PDF.',
+        text: 'You can download Kamal\'s official 1-page resume (Batchu_Kamal_Praneeth_Resume.pdf) directly or contact him at ' + PROFILE.email + ' / ' + PROFILE.phone + '. You can also open Resume in the top bar for Quick View.',
         links: [
+          { label: 'Download Resume PDF', href: PROFILE.resumeUrl || 'assets/Batchu_Kamal_Praneeth_Resume.pdf', dl: true },
           { label: 'Contact Section', href: '#contact' },
           { label: 'GitHub ↗', href: PROFILE.github, ext: true },
           { label: 'LinkedIn ↗', href: PROFILE.linkedin, ext: true },
@@ -908,6 +927,7 @@
           a.className = 'chip chip-accent';
           a.textContent = lnk.label;
           a.href = lnk.href;
+          if (lnk.dl) { a.setAttribute('download', PROFILE.resumeFile || 'Batchu_Kamal_Praneeth_Resume.pdf'); }
           if (lnk.ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
           row.appendChild(a);
         });
