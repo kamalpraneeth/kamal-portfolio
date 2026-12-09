@@ -79,9 +79,9 @@ export function ProjectsSection({
           </button>
         </div>
 
-        {/* 3D Suspended Project Exhibition Showroom Floor & Displays (Reference Image 2 Bottom) */}
+        {/* 3D Suspended Project Exhibition Showroom Floor & Displays (Tablet & Desktop only so narrow phones never crop displays) */}
         {webglReady && !reducedMotion && (
-          <div className="holo-glass mt-8 overflow-hidden rounded-2xl">
+          <div className="holo-glass mt-8 hidden overflow-hidden rounded-2xl md:block">
             <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2 font-mono-code text-[11px] text-[var(--accent)]">
               <span>INTERACTIVE 3D EXHIBITION // CLICK ANY DISPLAY OR TAB TO FOCUS</span>
               <span>{selectedProject.shortName.toUpperCase()}</span>
@@ -101,11 +101,11 @@ export function ProjectsSection({
           </div>
         )}
 
-        {/* Floating Holographic Pedestal Selector Strip (Interactive Perspective Exhibition) */}
+        {/* Project Switcher: Compact Horizontal Scrollable Bar on Mobile, 5-Pedestal Strip on Desktop */}
         <div
           role="tablist"
           aria-label="Holographic Project Exhibition Selector"
-          className="perspective-stage mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
+          className="perspective-stage mt-6 flex gap-2.5 overflow-x-auto px-0.5 py-2 md:mt-10 md:grid md:grid-cols-5 md:gap-3 md:overflow-visible md:p-0"
         >
           {PROJECTS.map((p, idx) => {
             const isSelected = p.id === selectedProjectId;
@@ -119,12 +119,9 @@ export function ProjectsSection({
                   setSelectedProjectId(p.id);
                   setViewAll(false);
                 }}
-                style={{
-                  transform: isSelected && !viewAll ? 'translateY(-6px) scale(1.02)' : 'none',
-                }}
-                className={`group relative overflow-hidden rounded-xl border p-4 text-left transition duration-300 ${
+                className={`group relative min-w-[148px] shrink-0 overflow-hidden rounded-xl border px-3.5 py-2.5 text-left transition duration-300 md:min-w-0 md:shrink md:p-4 ${
                   isSelected
-                    ? 'holo-glass border-[var(--accent)] shadow-[0_14px_34px_rgba(0,229,255,0.2)]'
+                    ? `holo-glass border-[var(--accent)] shadow-[0_10px_28px_rgba(0,229,255,0.2)] ${!viewAll ? 'md:-translate-y-1.5 md:scale-[1.02]' : ''}`
                     : 'border-[var(--border)] bg-[var(--surface)]/65 hover:border-[var(--border-strong)]'
                 }`}
               >
@@ -145,10 +142,10 @@ export function ProjectsSection({
                     {p.tier === 'flagship' ? 'Flagship' : 'System'}
                   </span>
                 </div>
-                <p className="mt-2 font-display text-sm font-bold text-[var(--text)]">
+                <p className="mt-1 font-display text-xs font-bold text-[var(--text)] md:mt-2 md:text-sm">
                   {p.shortName}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                <p className="mt-0.5 hidden text-[11px] text-[var(--text-muted)] md:block">
                   {p.exhibition.disciplineLabel}
                 </p>
               </button>
@@ -166,7 +163,7 @@ export function ProjectsSection({
         </div>
 
         {/* Suspended Holographic Exhibit Focus Display */}
-        <div className="mt-10 space-y-12">
+        <div className="mt-6 space-y-8 md:mt-10 md:space-y-12">
           {displayedProjects.map((project, index) => {
             const isFlagship = project.tier === 'flagship';
             const reverseDesktop = viewAll && index % 2 === 1;
@@ -176,7 +173,7 @@ export function ProjectsSection({
                 key={project.id}
                 id={`project-${project.id}`}
                 data-cursor="project"
-                className="holo-glass relative overflow-hidden rounded-2xl p-6 sm:p-10 scroll-mt-24"
+                className="holo-glass relative overflow-hidden rounded-2xl p-5 sm:p-10 scroll-mt-24"
               >
                 {/* Animated Top Projection Line */}
                 <span
@@ -191,16 +188,16 @@ export function ProjectsSection({
                       isFlagship ? 'lg:col-span-5' : 'lg:col-span-6'
                     } ${reverseDesktop ? 'lg:order-2' : ''}`}
                   >
-                    <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold">
                       <span
-                        className="h-2.5 w-2.5 rounded-full"
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
                         style={{ backgroundColor: project.exhibition.accent }}
                         aria-hidden="true"
                       />
                       <span className="font-mono-code text-[var(--accent)]">
                         {project.exhibition.disciplineLabel}
                       </span>
-                      <span aria-hidden="true" className="text-[var(--border-strong)]">
+                      <span aria-hidden="true" className="hidden text-[var(--border-strong)] sm:inline">
                         ·
                       </span>
                       <span className="text-[var(--text-secondary)]">{project.badge}</span>
@@ -335,6 +332,37 @@ export function ProjectsSection({
                     />
                   </div>
                 </div>
+
+                {!viewAll && (
+                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-4 md:hidden">
+                    {(() => {
+                      const currentIdx = PROJECTS.findIndex((p) => p.id === project.id);
+                      const prevProj = PROJECTS[(currentIdx - 1 + PROJECTS.length) % PROJECTS.length];
+                      const nextProj = PROJECTS[(currentIdx + 1) % PROJECTS.length];
+                      return (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProjectId(prevProj.id)}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                          >
+                            ← {prevProj.shortName}
+                          </button>
+                          <span className="font-mono-code text-[11px] text-[var(--text-muted)]">
+                            {currentIdx + 1} / {PROJECTS.length}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProjectId(nextProj.id)}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/80 px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:border-[var(--accent)]"
+                          >
+                            {nextProj.shortName} →
+                          </button>
+                        </>
+                      );
+                    })()}
+                  </div>
+                )}
               </article>
             );
           })}

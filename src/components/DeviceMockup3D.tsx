@@ -20,7 +20,7 @@ export function DeviceMockup3D({
   const current = screenshots[selectedIdx] ?? screenshots[0];
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion) return;
+    if (reducedMotion || e.pointerType === 'touch') return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
