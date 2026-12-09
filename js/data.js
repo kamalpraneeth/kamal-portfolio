@@ -18,7 +18,7 @@
       'Data Engineering & ETL',
       'Enterprise Automation',
     ],
-    location: 'Eluru, Andhra Pradesh, India',
+    location: 'Eluru, Andhra Pradesh, India (Open to Relocate)',
     email: 'kamalpraneethbatchu@gmail.com',
     phone: '+91 6301179267',
     github: 'https://github.com/kamalpraneeth',
