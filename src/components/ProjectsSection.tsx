@@ -2,6 +2,7 @@
 
 import React, { Suspense, lazy, useState } from 'react';
 import {
+  ArrowLeft,
   BookOpenCheck,
   ExternalLink,
   FileCode2,
@@ -27,15 +28,13 @@ export function ProjectsSection({
   onOpenLightbox: (shot: ProjectScreenshot, projectName: string) => void;
 }) {
   const [selectedProjectId, setSelectedProjectId] = useState(PROJECTS[0].id);
+  const [viewAll, setViewAll] = useState(false);
   const [activeCaseStudy, setActiveCaseStudy] = useState<PortfolioProject | null>(null);
 
-  const handleProjectSelect = (id: string) => {
-    setSelectedProjectId(id);
-    const el = document.getElementById(`project-${id}`);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  };
+  const selectedProject =
+    PROJECTS.find((p) => p.id === selectedProjectId) ?? PROJECTS[0];
+
+  const displayedProjects = viewAll ? PROJECTS : [selectedProject];
 
   return (
     <section
@@ -44,27 +43,44 @@ export function ProjectsSection({
       className="relative border-b border-[var(--border)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-        <div className="max-w-3xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-            Selected Work
-          </p>
-          <h2
-            id="projects-heading"
-            className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-3xl space-y-3">
+            <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+              Environment 03 · Floating 3D Project Showroom
+            </p>
+            <h2
+              id="projects-heading"
+              className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
+            >
+              Suspended Engineering Exhibition
+            </h2>
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              Select any holographic exhibit pedestal below to bring its live interface, verified
+              benchmarks, architecture layers, source repository, and case study into focus.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setViewAll((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elev)]/80 px-4 py-2 text-xs font-semibold text-[var(--accent)] transition hover:border-[var(--accent)]"
           >
-            Five Engineered Platforms &amp; Systems
-          </h2>
-          <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Select any system below to explore its real application screenshots, architecture,
-            live deployment, source repository, and complete engineering case study.
-          </p>
+            {viewAll ? (
+              <>
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                Return to Focused Showroom
+              </>
+            ) : (
+              'Show All 5 Exhibits Simultaneously'
+            )}
+          </button>
         </div>
 
-        {/* Interactive Exhibition System Index Strip */}
+        {/* Floating Holographic Pedestal Selector Strip (Interactive Perspective Exhibition) */}
         <div
           role="tablist"
-          aria-label="Jump to engineered system"
-          className="mt-10 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5"
+          aria-label="Holographic Project Exhibition Selector"
+          className="perspective-stage mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
         >
           {PROJECTS.map((p, idx) => {
             const isSelected = p.id === selectedProjectId;
@@ -74,50 +90,75 @@ export function ProjectsSection({
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => handleProjectSelect(p.id)}
-                className={`group flex flex-col justify-between rounded-xl border p-3.5 text-left transition ${
+                onClick={() => {
+                  setSelectedProjectId(p.id);
+                  setViewAll(false);
+                }}
+                style={{
+                  transform: isSelected && !viewAll ? 'translateY(-6px) scale(1.02)' : 'none',
+                }}
+                className={`group relative overflow-hidden rounded-xl border p-4 text-left transition duration-300 ${
                   isSelected
-                    ? 'border-[var(--accent)] bg-[var(--surface-solid)] shadow-lg'
-                    : 'border-[var(--border)] bg-[var(--surface)]/65 hover:border-[var(--border-strong)] hover:bg-[var(--surface)]'
+                    ? 'holo-glass border-[var(--accent)] shadow-[0_14px_34px_rgba(0,229,255,0.2)]'
+                    : 'border-[var(--border)] bg-[var(--surface)]/65 hover:border-[var(--border-strong)]'
                 }`}
               >
-                <div className="flex w-full items-center justify-between gap-2">
-                  <span className="font-mono-code text-[11px] font-semibold text-[var(--text-muted)]">
-                    0{idx + 1}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+                  style={{
+                    background: isSelected
+                      ? `linear-gradient(90deg, transparent, ${p.exhibition.accent}, transparent)`
+                      : 'transparent',
+                  }}
+                />
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-code text-[11px] font-semibold text-[var(--accent)]">
+                    EXH_0{idx + 1}
                   </span>
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: p.exhibition.accent }}
-                    aria-hidden="true"
-                  />
+                  <span className="text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                    {p.tier === 'flagship' ? 'Flagship' : 'System'}
+                  </span>
                 </div>
-                <span className="mt-2 font-display text-sm font-bold text-[var(--text)]">
+                <p className="mt-2 font-display text-sm font-bold text-[var(--text)]">
                   {p.shortName}
-                </span>
-                <span className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                </p>
+                <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
                   {p.exhibition.disciplineLabel}
-                </span>
+                </p>
               </button>
             );
           })}
         </div>
 
-        {/* Full-Width Spatial Exhibitions for All Five Systems */}
-        <div className="mt-12 divide-y divide-[var(--border)] border-t border-[var(--border)]">
-          {PROJECTS.map((project, index) => {
+        {/* Accessible direct anchor list so screen readers & deep links find every project */}
+        <div className="sr-only">
+          {PROJECTS.map((p) => (
+            <a key={p.id} href={`#project-${p.id}`}>
+              {p.name}
+            </a>
+          ))}
+        </div>
+
+        {/* Suspended Holographic Exhibit Focus Display */}
+        <div className="mt-10 space-y-12">
+          {displayedProjects.map((project, index) => {
             const isFlagship = project.tier === 'flagship';
-            const reverseDesktop = index % 2 === 1;
-            const isHighlighted = project.id === selectedProjectId;
+            const reverseDesktop = viewAll && index % 2 === 1;
 
             return (
               <article
                 key={project.id}
                 id={`project-${project.id}`}
-                className={`py-14 transition sm:py-20 ${
-                  isHighlighted ? 'scroll-mt-24' : ''
-                }`}
+                className="holo-glass relative overflow-hidden rounded-2xl p-6 sm:p-10 scroll-mt-24"
               >
-                <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+                {/* Animated Top Projection Line */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-80"
+                />
+
+                <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
                   {/* Narrative & Telemetry Column */}
                   <div
                     className={`space-y-5 ${
@@ -130,7 +171,7 @@ export function ProjectsSection({
                         style={{ backgroundColor: project.exhibition.accent }}
                         aria-hidden="true"
                       />
-                      <span className="text-[var(--accent)]">
+                      <span className="font-mono-code text-[var(--accent)]">
                         {project.exhibition.disciplineLabel}
                       </span>
                       <span aria-hidden="true" className="text-[var(--border-strong)]">
@@ -147,7 +188,7 @@ export function ProjectsSection({
                       >
                         {project.name}
                       </h3>
-                      <p className="mt-2 text-xs font-medium leading-relaxed text-[var(--accent)]">
+                      <p className="mt-2 text-xs font-medium leading-relaxed text-[var(--accent-ice)]">
                         {project.subtitle}
                       </p>
                     </div>
@@ -156,9 +197,9 @@ export function ProjectsSection({
                       {project.summary}
                     </p>
 
-                    <div className="grid grid-cols-1 gap-5 border-y border-[var(--border)] py-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 border-y border-[var(--border)] py-4 sm:grid-cols-2">
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                        <p className="font-mono-code text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                           Problem Addressed
                         </p>
                         <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -166,7 +207,7 @@ export function ProjectsSection({
                         </p>
                       </div>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                        <p className="font-mono-code text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                           Engineered Solution
                         </p>
                         <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -175,12 +216,12 @@ export function ProjectsSection({
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+                    <div className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-4">
                       {project.metrics.map((m) => (
                         <div
                           key={m.label}
                           title={m.context}
-                          className="border-l-2 border-[var(--border-strong)] pl-3"
+                          className="border-l-2 border-[var(--accent)]/60 pl-3"
                         >
                           <div className="font-display text-lg font-bold text-[var(--text)] tabular-nums">
                             {m.value}
@@ -196,7 +237,7 @@ export function ProjectsSection({
                       {project.tags.map((tag) => (
                         <li
                           key={tag}
-                          className="rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
+                          className="rounded-full border border-[var(--border)] bg-[var(--bg)]/60 px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
                         >
                           {tag}
                         </li>
@@ -233,7 +274,7 @@ export function ProjectsSection({
                       <button
                         type="button"
                         onClick={() => onInspectArchitecture(project.architectureKey)}
-                        className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-semibold text-[var(--text-muted)] transition hover:text-[var(--accent)]"
+                        className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-semibold text-[var(--accent)] transition hover:underline"
                       >
                         <Layers3 className="h-3.5 w-3.5" aria-hidden="true" />
                         Architecture
@@ -255,7 +296,7 @@ export function ProjectsSection({
                     </p>
                   </div>
 
-                  {/* Interactive 3D Exhibition Device Stage */}
+                  {/* Interactive 3D Holographic Glass Exhibit Display */}
                   <div
                     className={`${isFlagship ? 'lg:col-span-7' : 'lg:col-span-6'} ${
                       reverseDesktop ? 'lg:order-1' : ''

@@ -3,11 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { answerPortfolioQuestion, isPromptInjectionAttempt } from '@/lib/kai';
 import {
+  AI_LAB_DOMAINS,
+  AI_PROCESSOR_LAYERS,
   ARCHITECTURES,
   CHAPTERS,
   EXPERTISE_CATEGORIES,
   PORTFOLIO_PROFILE,
   PROJECTS,
+  SKILL_NETWORK_DOMAINS,
 } from '@/data/portfolio';
 import { PortfolioPrefsProvider } from '@/components/ThemeProvider';
 import { QuickOverview } from '@/components/QuickOverview';
@@ -35,8 +38,11 @@ describe('Portfolio verified data integrity', () => {
     expect(ekia?.tags.join(' ')).not.toMatch(/Terraform/i);
   });
 
-  it('covers all 8 expertise categories and 7 Infinity navigation chapters cleanly', () => {
+  it('covers all 8 expertise categories, 9 skill network domains, 8 AI lab domains, and 7 holographic chapters', () => {
     expect(EXPERTISE_CATEGORIES).toHaveLength(8);
+    expect(SKILL_NETWORK_DOMAINS).toHaveLength(9);
+    expect(AI_LAB_DOMAINS).toHaveLength(8);
+    expect(AI_PROCESSOR_LAYERS).toHaveLength(6);
     expect(CHAPTERS).toHaveLength(7);
     expect(JSON.stringify(CHAPTERS)).not.toMatch(/planet|solar system|cosmic/i);
     expect(ARCHITECTURES.length).toBeGreaterThanOrEqual(3);
@@ -280,7 +286,11 @@ describe('ContactSection UI behavior', () => {
       );
     globalThis.fetch = fetchMock as unknown as typeof fetch;
 
-    render(<ContactSection />);
+    render(
+      <PortfolioPrefsProvider>
+        <ContactSection />
+      </PortfolioPrefsProvider>
+    );
 
     const nameInput = screen.getByLabelText(/Full Name/i) as HTMLInputElement;
     const emailInput = screen.getByLabelText(/Email Address/i) as HTMLInputElement;

@@ -128,13 +128,13 @@ export interface TargetRoleItem {
 }
 
 export const CHAPTERS = [
-  { id: 'home', code: '01', label: 'Infinity Horizon' },
-  { id: 'expertise', code: '02', label: 'Engineering Systems' },
-  { id: 'projects', code: '03', label: 'Selected Work' },
-  { id: 'architecture', code: '04', label: 'System Architecture' },
-  { id: 'evidence', code: '05', label: 'Engineering Evidence' },
-  { id: 'experience', code: '06', label: 'Experience & Education' },
-  { id: 'contact', code: '07', label: 'Direct Connect' },
+  { id: 'home', code: '01', label: 'Identity Chamber' },
+  { id: 'ai-lab', code: '02', label: 'AI Laboratory' },
+  { id: 'projects', code: '03', label: 'Project Exhibition' },
+  { id: 'expertise', code: '04', label: 'Skill Network' },
+  { id: 'architecture', code: '05', label: 'System Architecture' },
+  { id: 'experience', code: '06', label: 'Journey Corridor' },
+  { id: 'contact', code: '07', label: 'Communication' },
 ] as const;
 
 export const PORTFOLIO_PROFILE = {
@@ -1034,4 +1034,219 @@ export const TARGET_ROLES: readonly TargetRoleItem[] = [
   { role: 'Cloud & MLOps Engineer', proof: 'Terraform AWS (39 res), LocalStack, kind K8s, MLflow', anchor: '#evidence' },
   { role: 'QA Automation Engineer', proof: '389+ Repo Tests, 9/9 Live E2E, CI Quality Gates', anchor: '#evidence' },
   { role: 'ServiceNow & AI Support Dev', proof: 'Certified CAD & CSA, x_snc_ai_ops, TF-IDF RAG + EasyOCR', anchor: '#project-servicenow' },
+];
+
+export interface AiLabDomain {
+  id: string;
+  label: string;
+  layerIndex: number;
+  summary: string;
+  technologies: readonly string[];
+  projectLinks: readonly { label: string; href: string }[];
+  color: string;
+}
+
+export const AI_PROCESSOR_LAYERS = [
+  { id: 'ingest', label: '01 · Data Input', detail: 'Multi-tenant datasets, ticket text, screenshots & policy documents', color: '#4169e1' },
+  { id: 'process', label: '02 · Data Processing', detail: 'Pandera validation, SHA-256 dedupe, chunking & ACL filtering', color: '#00e5ff' },
+  { id: 'embed', label: '03 · Embeddings & Features', detail: 'Gemini 768d vectors, TF-IDF matrices, RFM & lag features', color: '#78e8ff' },
+  { id: 'infer', label: '04 · Model Inference', detail: 'XGBoost, DistilBERT/LoRA, Isolation Forest, YOLOv8 & Groq LLMs', color: '#00e5ff' },
+  { id: 'orchestrate', label: '05 · Agent Orchestration', detail: '6-node LangGraph routing, hybrid RRF fusion & HITL approvals', color: '#8b5cf6' },
+  { id: 'eval', label: '06 · Output & Evaluation', detail: 'SHAP explainability, verified citations, ROC-AUC & drift metrics', color: '#34d399' },
+] as const;
+
+export const AI_LAB_DOMAINS: readonly AiLabDomain[] = [
+  {
+    id: 'ml',
+    label: 'Machine Learning',
+    layerIndex: 3,
+    summary: 'Supervised risk classification, unsupervised segmentation, ensemble validation, and threshold calibration on public benchmarks.',
+    technologies: ['Python', 'Scikit-learn', 'XGBoost', 'SHAP', 'Random Forest'],
+    projectLinks: [{ label: 'PredictIQ Churn & RFM', href: '#project-predictiq' }],
+    color: '#00e5ff',
+  },
+  {
+    id: 'dl',
+    label: 'Deep Learning',
+    layerIndex: 3,
+    summary: 'Fine-tuned transformer adapters with LoRA, PyTorch inference pipelines, and neural sequence modeling.',
+    technologies: ['PyTorch', 'TensorFlow', 'DistilBERT + LoRA'],
+    projectLinks: [{ label: 'AI Support Platform', href: '#project-ai-support' }],
+    color: '#4169e1',
+  },
+  {
+    id: 'genai',
+    label: 'Generative AI',
+    layerIndex: 4,
+    summary: 'Structured LLM synthesis with Groq provider failover, strict prompt-injection guards, and verifiable source citations.',
+    technologies: ['Large Language Models', 'Groq', 'Prompt Engineering'],
+    projectLinks: [
+      { label: 'EKIA Assistant', href: '#project-ekia' },
+      { label: 'ServiceNow AIOps', href: '#project-servicenow' },
+    ],
+    color: '#8b5cf6',
+  },
+  {
+    id: 'agentic',
+    label: 'Agentic AI',
+    layerIndex: 4,
+    summary: 'Typed multi-node LangGraph state machines with Human-in-the-Loop approvals and confidence-banded routing.',
+    technologies: ['LangGraph', 'LangChain', 'HITL Workflows'],
+    projectLinks: [
+      { label: 'EKIA 6-Node StateGraph', href: '#project-ekia' },
+      { label: 'ServiceNow 3-Tier Router', href: '#project-servicenow' },
+    ],
+    color: '#00e5ff',
+  },
+  {
+    id: 'rag',
+    label: 'Retrieval-Augmented Generation',
+    layerIndex: 2,
+    summary: 'Pre-fusion SQL document ACL filtering combining pgvector HNSW dense search and GIN lexical Reciprocal Rank Fusion.',
+    technologies: ['RAG', 'PostgreSQL + pgvector', 'Gemini 768d Embeddings', 'RRF'],
+    projectLinks: [
+      { label: 'EKIA Hybrid RAG', href: '#project-ekia' },
+      { label: 'PredictIQ NL-to-SQL', href: '#project-predictiq' },
+    ],
+    color: '#78e8ff',
+  },
+  {
+    id: 'nlp',
+    label: 'Natural Language Processing',
+    layerIndex: 2,
+    summary: 'Ticket classification, VADER sentiment scoring, keyword triage, and duplicate incident similarity detection.',
+    technologies: ['NLP', 'TF-IDF', 'VADER', 'Incident Classification'],
+    projectLinks: [
+      { label: 'AI Customer Support', href: '#project-ai-support' },
+      { label: 'ServiceNow AIOps', href: '#project-servicenow' },
+    ],
+    color: '#34d399',
+  },
+  {
+    id: 'predictive',
+    label: 'Predictive Analytics',
+    layerIndex: 5,
+    summary: 'Walk-forward TimeSeriesSplit sales forecasting, customer churn scoring, and Isolation Forest anomaly detection.',
+    technologies: ['XGBoost', 'SHAP Explainability', 'Isolation Forest', 'TimeSeriesSplit'],
+    projectLinks: [{ label: 'PredictIQ Analytics Engine', href: '#project-predictiq' }],
+    color: '#00e5ff',
+  },
+  {
+    id: 'cv',
+    label: 'Computer Vision',
+    layerIndex: 0,
+    summary: 'Optional screenshot parsing extracting application error codes and product defects via YOLOv8 segmentation and EasyOCR.',
+    technologies: ['YOLOv8', 'EasyOCR', 'OpenCV'],
+    projectLinks: [{ label: 'AI Customer Support', href: '#project-ai-support' }],
+    color: '#78e8ff',
+  },
+];
+
+export interface SkillNetworkDomain {
+  id: string;
+  name: string;
+  color: string;
+  summary: string;
+  skills: readonly string[];
+  projects: readonly { name: string; href: string }[];
+}
+
+export const SKILL_NETWORK_DOMAINS: readonly SkillNetworkDomain[] = [
+  {
+    id: 'programming',
+    name: 'Programming',
+    color: '#00e5ff',
+    summary: 'Core multi-language engineering across Python backends, Java Spring microservices, and strict TypeScript/JavaScript UIs.',
+    skills: ['Python', 'Java', 'SQL', 'JavaScript', 'TypeScript'],
+    projects: [
+      { name: 'PredictIQ', href: '#project-predictiq' },
+      { name: 'EKIA', href: '#project-ekia' },
+      { name: 'P2P & Payroll', href: '#project-p2p-payroll' },
+    ],
+  },
+  {
+    id: 'aiml-net',
+    name: 'AI & Machine Learning',
+    color: '#78e8ff',
+    summary: 'Classical ML pipelines, transformer fine-tuning, NLP classification, and model interpretability.',
+    skills: ['Scikit-learn', 'XGBoost', 'TensorFlow', 'PyTorch', 'NLP', 'SHAP'],
+    projects: [
+      { name: 'PredictIQ', href: '#project-predictiq' },
+      { name: 'AI Support Platform', href: '#project-ai-support' },
+    ],
+  },
+  {
+    id: 'genai-net',
+    name: 'Generative AI & Agentic AI',
+    color: '#8b5cf6',
+    summary: 'Grounded RAG retrieval, multi-step LangGraph agents, Groq inference failover, and structured prompting.',
+    skills: ['Large Language Models', 'RAG', 'LangChain', 'LangGraph', 'Groq', 'Prompt Engineering'],
+    projects: [
+      { name: 'EKIA', href: '#project-ekia' },
+      { name: 'ServiceNow AIOps', href: '#project-servicenow' },
+      { name: 'PredictIQ', href: '#project-predictiq' },
+    ],
+  },
+  {
+    id: 'software-net',
+    name: 'Software Engineering',
+    color: '#4169e1',
+    summary: 'Production REST APIs, distributed Spring Boot microservices, React/Next.js web apps, and relational/vector storage.',
+    skills: ['FastAPI', 'Spring Boot', 'REST APIs', 'Microservices', 'React', 'Next.js', 'PostgreSQL', 'pgvector'],
+    projects: [
+      { name: 'P2P & Payroll', href: '#project-p2p-payroll' },
+      { name: 'PredictIQ', href: '#project-predictiq' },
+      { name: 'EKIA', href: '#project-ekia' },
+    ],
+  },
+  {
+    id: 'analytics-net',
+    name: 'Data Analytics & BI',
+    color: '#34d399',
+    summary: 'Dimensional data preparation, DAX calculations, Power Query transformation, spreadsheet analysis, and automated ETL.',
+    skills: ['Pandas', 'NumPy', 'Power BI', 'DAX', 'Power Query', 'Excel', 'ETL'],
+    projects: [{ name: 'PredictIQ', href: '#project-predictiq' }],
+  },
+  {
+    id: 'cloud-net',
+    name: 'Cloud & DevOps',
+    color: '#00e5ff',
+    summary: 'Infrastructure as Code with Terraform on AWS, containerized builds, Kubernetes kind/Helm validation, and CI/CD pipelines.',
+    skills: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions', 'CI/CD'],
+    projects: [
+      { name: 'PredictIQ', href: '#project-predictiq' },
+      { name: 'P2P & Payroll', href: '#project-p2p-payroll' },
+    ],
+  },
+  {
+    id: 'mlops-net',
+    name: 'MLOps',
+    color: '#78e8ff',
+    summary: 'Experiment tracking, repeatable benchmark evaluation, PSI/covariate drift detection, and model governance gates.',
+    skills: ['MLflow', 'Model Evaluation', 'Model Monitoring', 'Model Governance'],
+    projects: [
+      { name: 'PredictIQ', href: '#project-predictiq' },
+      { name: 'EKIA', href: '#project-ekia' },
+    ],
+  },
+  {
+    id: 'servicenow-net',
+    name: 'ServiceNow',
+    color: '#34d399',
+    summary: 'Certified administration and scoped application development for governed ITSM workflows and automated triage.',
+    skills: ['ITSM', 'Incident Management', 'Scoped Applications', 'Workflow Automation'],
+    projects: [{ name: 'ServiceNow AIOps', href: '#project-servicenow' }],
+  },
+  {
+    id: 'fundamentals-net',
+    name: 'Engineering Fundamentals',
+    color: '#d5dce8',
+    summary: 'Version control, Unix tooling, automated test suites, API contract verification, security tokens, and core CS patterns.',
+    skills: ['Git', 'Linux', 'Pytest', 'Postman', 'API Testing', 'JWT', 'RBAC', 'OOP', 'DSA'],
+    projects: [
+      { name: 'EKIA', href: '#project-ekia' },
+      { name: 'PredictIQ', href: '#project-predictiq' },
+      { name: 'AI Support Platform', href: '#project-ai-support' },
+    ],
+  },
 ];

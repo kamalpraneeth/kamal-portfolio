@@ -4,11 +4,14 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Sparkles } from 'lucide-react';
 import { CHAPTERS, PORTFOLIO_PROFILE, type ProjectScreenshot } from '@/data/portfolio';
-import { InfinityCanvas } from './InfinityCanvas';
+import { HoloUniverseCanvas } from './HoloUniverseCanvas';
 import { HeroSection } from './HeroSection';
 import { Navbar } from './Navbar';
 import { usePortfolioPrefs } from './ThemeProvider';
 
+const AiLabSection = dynamic(() =>
+  import('./AiLabSection').then((m) => ({ default: m.AiLabSection }))
+);
 const ExpertiseSection = dynamic(() =>
   import('./ExpertiseSection').then((m) => ({ default: m.ExpertiseSection }))
 );
@@ -70,13 +73,9 @@ export function PortfolioApp() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Destination Synchronization: lightweight native observer initially + GSAP ScrollTrigger on first scroll/interaction
+  // Destination Synchronization via native IntersectionObserver (zero GSAP bundle overhead on initial load)
   useEffect(() => {
     if (quickOverview) return;
-    let cancelled = false;
-    let ctxRevert: (() => void) | undefined;
-    let gsapLoaded = false;
-
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -93,42 +92,8 @@ export function PortfolioApp() {
       if (el) io.observe(el);
     });
 
-    const bootGsap = () => {
-      if (cancelled || gsapLoaded) return;
-      gsapLoaded = true;
-      Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
-        ([{ gsap }, { ScrollTrigger }]) => {
-          if (cancelled) return;
-          gsap.registerPlugin(ScrollTrigger);
-          const triggers: Array<{ kill: () => void }> = [];
-
-          CHAPTERS.forEach((ch) => {
-            const el = document.getElementById(ch.id);
-            if (!el) return;
-            const st = ScrollTrigger.create({
-              trigger: el,
-              start: 'top 55%',
-              end: 'bottom 55%',
-              onEnter: () => setActiveDestination(ch.code),
-              onEnterBack: () => setActiveDestination(ch.code),
-            });
-            triggers.push(st);
-          });
-
-          ctxRevert = () => triggers.forEach((t) => t.kill());
-        }
-      );
-    };
-
-    window.addEventListener('scroll', bootGsap, { once: true, passive: true });
-    window.addEventListener('pointerdown', bootGsap, { once: true, passive: true });
-
     return () => {
-      cancelled = true;
       io.disconnect();
-      window.removeEventListener('scroll', bootGsap);
-      window.removeEventListener('pointerdown', bootGsap);
-      ctxRevert?.();
     };
   }, [quickOverview]);
 
@@ -142,8 +107,8 @@ export function PortfolioApp() {
 
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      {/* Persistent Full-Screen Project Infinity Kinetic WebGL Environment */}
-      <InfinityCanvas
+      {/* Persistent Full-Screen Holographic Chamber WebGL Environment */}
+      <HoloUniverseCanvas
         theme={theme}
         reducedMotion={reducedMotion}
         active={!quickOverview}
@@ -204,11 +169,12 @@ export function PortfolioApp() {
         ) : (
           <>
             <HeroSection />
-            <ExpertiseSection />
+            <AiLabSection />
             <ProjectsSection
               onInspectArchitecture={handleInspectArchitecture}
               onOpenLightbox={(shot, context) => setLightboxState({ shot, context })}
             />
+            <ExpertiseSection />
             <ArchitectureExplorer
               selectedArchId={selectedArchId}
               onSelectArchId={setSelectedArchId}
@@ -232,7 +198,7 @@ export function PortfolioApp() {
               {PORTFOLIO_PROFILE.name} — {PORTFOLIO_PROFILE.title}
             </p>
             <p className="mt-0.5">
-              Next.js · TypeScript · Three.js Interactive WebGL &amp; Tailwind CSS
+              BKP — Holographic Intelligence · Next.js · TypeScript · Three.js &amp; Tailwind CSS
             </p>
           </div>
           <div className="flex flex-wrap gap-4">

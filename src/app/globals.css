@@ -3,46 +3,50 @@
 
 :root,
 html[data-theme='dark'] {
-  --bg: #02050c;
-  --bg-elev: #060e1c;
-  --navy: #081426;
-  --surface: #081426;
-  --surface-solid: #0a182e;
-  --surface-hover: #102442;
-  --border: rgba(167, 199, 231, 0.14);
-  --border-strong: rgba(167, 199, 231, 0.34);
-  --text: #f8fafc;
-  --text-secondary: #cbd9ea;
-  --text-muted: #93abc7;
-  --accent: #a7c7e7;
-  --accent-blue: #244c78;
+  --bg: #030712;
+  --bg-elev: #071526;
+  --navy: #071526;
+  --surface: #101820;
+  --surface-solid: #0a1422;
+  --surface-hover: #13263d;
+  --border: rgba(0, 229, 255, 0.16);
+  --border-strong: rgba(0, 229, 255, 0.42);
+  --text: #ffffff;
+  --text-secondary: #d5dce8;
+  --text-muted: #90a4bd;
+  --accent: #00e5ff;
+  --accent-ice: #78e8ff;
+  --accent-blue: #4169e1;
+  --accent-violet: #8b5cf6;
   --accent-emerald: #34d399;
-  --btn-primary-bg: #f8fafc;
-  --btn-primary-fg: #02050c;
+  --btn-primary-bg: #00e5ff;
+  --btn-primary-fg: #030712;
   --code-bg: #050c18;
-  --shadow-soft: 0 28px 80px rgba(2, 5, 12, 0.78);
+  --shadow-soft: 0 24px 70px rgba(0, 229, 255, 0.1), 0 18px 50px rgba(3, 7, 18, 0.85);
   color-scheme: dark;
 }
 
 html[data-theme='light'] {
-  --bg: #f4f7fb;
+  --bg: #f1f6fb;
   --bg-elev: #ffffff;
-  --navy: #e6eef7;
+  --navy: #e2edf7;
   --surface: #ffffff;
   --surface-solid: #ffffff;
-  --surface-hover: #e8eff8;
-  --border: rgba(8, 20, 38, 0.12);
-  --border-strong: rgba(36, 76, 120, 0.34);
-  --text: #081426;
-  --text-secondary: #1e324d;
-  --text-muted: #4b6280;
-  --accent: #244c78;
-  --accent-blue: #1b3b60;
+  --surface-hover: #e5eff9;
+  --border: rgba(7, 21, 38, 0.14);
+  --border-strong: rgba(65, 105, 225, 0.38);
+  --text: #030712;
+  --text-secondary: #1e2f44;
+  --text-muted: #4b617a;
+  --accent: #0369a1;
+  --accent-ice: #0284c7;
+  --accent-blue: #2952cc;
+  --accent-violet: #6d28d9;
   --accent-emerald: #047857;
-  --btn-primary-bg: #081426;
-  --btn-primary-fg: #f8fafc;
-  --code-bg: #081426;
-  --shadow-soft: 0 24px 60px rgba(8, 20, 38, 0.08);
+  --btn-primary-bg: #071526;
+  --btn-primary-fg: #ffffff;
+  --code-bg: #071526;
+  --shadow-soft: 0 20px 54px rgba(7, 21, 38, 0.09);
   color-scheme: light;
 }
 
@@ -70,6 +74,10 @@ body {
 
 .font-display {
   font-family: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .tabular-nums {
@@ -100,6 +108,17 @@ body {
   top: 14px;
 }
 
+.holo-glass {
+  background: linear-gradient(155deg, rgba(7, 21, 38, 0.78), rgba(3, 7, 18, 0.86));
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(120, 232, 255, 0.16), var(--shadow-soft);
+}
+
+html[data-theme='light'] .holo-glass {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(241, 246, 251, 0.94));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), var(--shadow-soft);
+}
+
 .perspective-stage {
   perspective: 1400px;
 }
@@ -109,33 +128,39 @@ body {
 }
 
 section[id='projects'],
-section[id='architecture'] {
-  contain: layout style;
-}
-
+section[id='architecture'],
+section[id='expertise'],
 section[id='evidence'],
 section[id='experience'],
 section[id='certifications'],
 section[id='contact'] {
   contain: layout style;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
+}
+
+@keyframes holoScan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(350%);
+  }
+}
+
+.holo-scanline {
+  animation: holoScan 6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .holo-scanline {
+    animation: none;
   }
 }
 
 html[data-motion='reduced'] * {
   animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }

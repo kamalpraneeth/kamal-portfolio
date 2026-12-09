@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  AlertCircle,
   CheckCircle2,
   Download,
   Loader2,
@@ -9,10 +10,10 @@ import {
   MapPin,
   Phone,
   Send,
-  AlertCircle,
 } from 'lucide-react';
 import { PORTFOLIO_PROFILE } from '@/data/portfolio';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
+import { usePortfolioPrefs } from './ThemeProvider';
 
 const SUBJECT_PRESETS = [
   'Job Opportunity',
@@ -30,7 +31,7 @@ interface FormState {
   company: string;
   subject: string;
   message: string;
-  website: string; // Honeypot field
+  website: string;
 }
 
 const INITIAL_FORM: FormState = {
@@ -42,7 +43,69 @@ const INITIAL_FORM: FormState = {
   website: '',
 };
 
+/**
+ * Signature Holographic Message Transmission Particle Stream (§39):
+ * Fires ONLY after verified HTTP 200 delivery confirmation.
+ */
+function TransmissionParticleStream({ active }: { active: boolean }) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    if (!active || !canvasRef.current) return;
+    const canvas = canvasRef.current;
+    let ctx: CanvasRenderingContext2D | null = null;
+    try {
+      ctx = canvas.getContext('2d');
+    } catch {
+      return;
+    }
+    if (!ctx) return;
+
+    let rafId = 0;
+    const particles = Array.from({ length: 34 }, (_, i) => ({
+      x: (i / 34) * canvas.width * 0.4,
+      y: canvas.height / 2 + (Math.random() - 0.5) * 16,
+      vx: 2.8 + Math.random() * 2.4,
+      size: 1.5 + Math.random() * 2.2,
+      alpha: 0.4 + Math.random() * 0.6,
+    }));
+
+    const draw = () => {
+      rafId = requestAnimationFrame(draw);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Holographic conduit rail
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, canvas.height / 2);
+      ctx.lineTo(canvas.width, canvas.height / 2);
+      ctx.stroke();
+
+      for (const p of particles) {
+        p.x += p.vx;
+        if (p.x > canvas.width) p.x = 0;
+        ctx.fillStyle = `rgba(120, 232, 255, ${p.alpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+    draw();
+    return () => cancelAnimationFrame(rafId);
+  }, [active]);
+
+  if (!active) return null;
+
+  return (
+    <div aria-hidden="true" className="overflow-hidden rounded-lg border border-emerald-400/30 bg-[#030712]/70 px-3 py-1.5">
+      <canvas ref={canvasRef} width={520} height={28} className="h-7 w-full" />
+    </div>
+  );
+}
+
 export function ContactSection() {
+  const { reducedMotion } = usePortfolioPrefs();
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [statusError, setStatusError] = useState('');
@@ -93,7 +156,6 @@ export function ContactSection() {
     setStatusError('');
     setSuccessMessage('');
 
-    // Silent reject on honeypot fill
     if (form.website.trim().length > 0) {
       setStatusError('Unable to submit inquiry at this time.');
       return;
@@ -131,7 +193,6 @@ export function ContactSection() {
         fieldErrors?: Record<string, string>;
       };
 
-      // Optional browser-side Web3Forms fallback when configured via env var
       const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
       if (response.status === 503 && data.configured === false && web3FormsKey) {
         const w3Res = await fetch('https://api.web3forms.com/submit', {
@@ -189,11 +250,11 @@ export function ContactSection() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Direct Coordinates */}
+          {/* Holographic Coordinates Panel */}
           <div className="space-y-6 lg:col-span-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-                Contact
+              <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                Environment 07 · Holographic Communication Station
               </p>
               <h2
                 id="contact-heading"
@@ -202,27 +263,33 @@ export function ContactSection() {
                 Let&apos;s Connect
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                Have an opportunity, collaboration or question? Let&apos;s connect.
+                Have an opportunity, collaboration or question? I&apos;d be happy to hear from you.
               </p>
             </div>
 
-            <div className="space-y-3 border-y border-[var(--border)] py-5">
+            <div className="holo-glass space-y-3.5 rounded-2xl p-5">
               <a
                 href={`mailto:${PORTFOLIO_PROFILE.email}`}
                 className="flex items-center gap-3 text-sm font-medium text-[var(--text)] transition hover:text-[var(--accent)]"
               >
-                <Mail className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg)]/80 text-[var(--accent)]">
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                </span>
                 {PORTFOLIO_PROFILE.email}
               </a>
               <a
                 href={`tel:${PORTFOLIO_PROFILE.phone.replace(/\s+/g, '')}`}
                 className="flex items-center gap-3 text-sm font-medium text-[var(--text)] transition hover:text-[var(--accent)]"
               >
-                <Phone className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg)]/80 text-[var(--accent)]">
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                </span>
                 {PORTFOLIO_PROFILE.phone}
               </a>
               <p className="flex items-center gap-3 text-sm text-[var(--text-secondary)]">
-                <MapPin className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg)]/80 text-[var(--accent)]">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                </span>
                 {PORTFOLIO_PROFILE.location} · {PORTFOLIO_PROFILE.relocation}
               </p>
             </div>
@@ -232,7 +299,7 @@ export function ContactSection() {
                 href={PORTFOLIO_PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/80 px-4 py-2 text-xs font-semibold text-[var(--text)] transition hover:border-[var(--accent)]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elev)]/80 px-4 py-2 text-xs font-semibold text-[var(--text)] transition hover:border-[var(--accent)]"
               >
                 <GitHubIcon className="h-3.5 w-3.5" />
                 GitHub
@@ -241,7 +308,7 @@ export function ContactSection() {
                 href={PORTFOLIO_PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/80 px-4 py-2 text-xs font-semibold text-[var(--text)] transition hover:border-[var(--accent)]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elev)]/80 px-4 py-2 text-xs font-semibold text-[var(--text)] transition hover:border-[var(--accent)]"
               >
                 <LinkedInIcon className="h-3.5 w-3.5" />
                 LinkedIn
@@ -257,21 +324,38 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Real Server-Backed Direct Inquiry Form */}
+          {/* Translucent Holographic Console Inquiry Terminal */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
               aria-label="Direct inquiry contact form"
-              className="space-y-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)]/85 p-6 backdrop-blur-sm sm:p-7"
+              className="holo-glass relative space-y-4 overflow-hidden rounded-2xl p-6 sm:p-7"
             >
-              <div>
-                <h3 className="font-display text-lg font-bold text-[var(--text)]">
-                  Send a Message
-                </h3>
-                <p className="mt-1 text-xs text-[var(--text-muted)]">
-                  Share details about a role, team, or engineering discussion below.
-                </p>
+              {/* Subtle Illuminated Holographic Top Scanline & Edge */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"
+              />
+              {!reducedMotion && (
+                <span
+                  aria-hidden="true"
+                  className="holo-scanline pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[var(--accent)]/5 to-transparent"
+                />
+              )}
+
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="font-display text-lg font-bold text-[var(--text)]">
+                    Direct Communication Terminal
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                    Send your message directly below—no external email client required.
+                  </p>
+                </div>
+                <span className="hidden rounded border border-[var(--border-strong)] px-2 py-0.5 font-mono-code text-[10px] text-[var(--accent)] sm:inline-block">
+                  SIGNAL_READY
+                </span>
               </div>
 
               {/* Hidden Spam Honeypot */}
@@ -304,7 +388,7 @@ export function ContactSection() {
                     onChange={(e) => updateField('fullName', e.target.value)}
                     placeholder="e.g., Priya Nair"
                     aria-invalid={Boolean(fieldErrors.fullName)}
-                    className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elev)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]/85 px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
                   />
                   {fieldErrors.fullName && (
                     <p className="mt-1 text-xs text-rose-400">{fieldErrors.fullName}</p>
@@ -326,7 +410,7 @@ export function ContactSection() {
                     onChange={(e) => updateField('email', e.target.value)}
                     placeholder="name@company.com"
                     aria-invalid={Boolean(fieldErrors.email)}
-                    className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elev)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]/85 px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
                   />
                   {fieldErrors.email && (
                     <p className="mt-1 text-xs text-rose-400">{fieldErrors.email}</p>
@@ -349,7 +433,7 @@ export function ContactSection() {
                     onChange={(e) => updateField('company', e.target.value)}
                     placeholder="Optional"
                     aria-invalid={Boolean(fieldErrors.company)}
-                    className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elev)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]/85 px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
                   />
                   {fieldErrors.company && (
                     <p className="mt-1 text-xs text-rose-400">{fieldErrors.company}</p>
@@ -370,7 +454,7 @@ export function ContactSection() {
                     onChange={(e) => updateField('subject', e.target.value)}
                     placeholder="e.g., AI/ML Engineer Opportunity"
                     aria-invalid={Boolean(fieldErrors.subject)}
-                    className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elev)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
+                    className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]/85 px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
                   />
                   {fieldErrors.subject && (
                     <p className="mt-1 text-xs text-rose-400">{fieldErrors.subject}</p>
@@ -378,7 +462,6 @@ export function ContactSection() {
                 </div>
               </div>
 
-              {/* Optional Subject Quick Categories */}
               <div className="flex flex-wrap gap-1.5" role="group" aria-label="Inquiry categories">
                 {SUBJECT_PRESETS.map((preset) => (
                   <button
@@ -388,7 +471,7 @@ export function ContactSection() {
                     className={`rounded-full px-3 py-1 text-[11px] font-medium transition ${
                       form.subject === preset
                         ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]'
-                        : 'border border-[var(--border)] bg-[var(--bg-elev)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text)]'
+                        : 'border border-[var(--border)] bg-[var(--bg)]/70 text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text)]'
                     }`}
                   >
                     {preset}
@@ -410,7 +493,7 @@ export function ContactSection() {
                   onChange={(e) => updateField('message', e.target.value)}
                   placeholder="Share role details, collaboration scope, or technical questions..."
                   aria-invalid={Boolean(fieldErrors.message)}
-                  className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elev)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
+                  className="mt-1.5 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)]/85 px-3.5 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
                 />
                 {fieldErrors.message && (
                   <p className="mt-1 text-xs text-rose-400">{fieldErrors.message}</p>
@@ -428,12 +511,15 @@ export function ContactSection() {
               )}
 
               {successMessage && (
-                <div
-                  role="status"
-                  className="flex items-start gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-300"
-                >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{successMessage}</span>
+                <div className="space-y-2">
+                  <TransmissionParticleStream active={!reducedMotion} />
+                  <div
+                    role="status"
+                    className="flex items-start gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-300"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{successMessage}</span>
+                  </div>
                 </div>
               )}
 
@@ -441,12 +527,12 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] px-6 py-2.5 text-sm font-semibold text-[var(--btn-primary-fg)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] px-6 py-2.5 text-sm font-semibold text-[var(--btn-primary-fg)] shadow-[0_0_20px_rgba(0,229,255,0.22)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      Sending...
+                      Transmitting...
                     </>
                   ) : (
                     <>
@@ -455,8 +541,8 @@ export function ContactSection() {
                     </>
                   )}
                 </button>
-                <span className="text-xs text-[var(--text-muted)]">
-                  Fields marked * are required
+                <span className="text-[11px] text-[var(--text-muted)]">
+                  Submitted details are used solely to respond to your inquiry.
                 </span>
               </div>
             </form>

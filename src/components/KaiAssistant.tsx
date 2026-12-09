@@ -95,16 +95,18 @@ export function KaiAssistant({ defaultOpen = false }: { defaultOpen?: boolean } 
 
       {open && (
         <aside
-          aria-label="KAI Portfolio Assistant"
-          className="fixed bottom-16 right-4 z-40 flex h-[min(560px,calc(100vh-110px))] w-[min(410px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-solid)] shadow-2xl sm:bottom-20 sm:right-6"
+          aria-label="KAI Holographic Intelligence Assistant"
+          className="holo-glass fixed bottom-16 right-4 z-40 flex h-[min(560px,calc(100vh-110px))] w-[min(410px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl shadow-2xl backdrop-blur-md sm:bottom-20 sm:right-6"
         >
-          <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-elev)] px-4 py-3">
-            <div className="flex items-center gap-2">
-              <Bot className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+          <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-elev)]/90 px-4 py-3">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] text-[var(--accent)]">
+                <Bot className="h-4 w-4" aria-hidden="true" />
+              </span>
               <div>
                 <h3 className="font-display text-sm font-bold text-[var(--text)]">Ask KAI</h3>
-                <p className="text-[10px] text-[var(--text-muted)]">
-                  Grounded Portfolio Intelligence · Zero Hallucination Mode
+                <p className="font-mono-code text-[10px] text-[var(--accent)]">
+                  Holographic Intelligence Assistant
                 </p>
               </div>
             </div>

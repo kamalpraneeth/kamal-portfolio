@@ -25,8 +25,8 @@ export function DeviceMockup3D({
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({
-      rx: Number((-py * 7).toFixed(2)),
-      ry: Number((px * 9).toFixed(2)),
+      rx: Number((-py * 6).toFixed(2)),
+      ry: Number((px * 8).toFixed(2)),
     });
   };
 
@@ -37,13 +37,13 @@ export function DeviceMockup3D({
         onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
         className="perspective-stage group relative"
       >
-        {/* Depth Shadow Plane */}
+        {/* Holographic Projection Pedestal Shadow Ring */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-3 -bottom-3 top-4 border border-[var(--border)] bg-[var(--accent)]/5 transition-transform duration-300 group-hover:translate-y-1.5"
+          className="pointer-events-none absolute -inset-x-3 -bottom-3 top-4 rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/5 transition-transform duration-300 group-hover:translate-y-1.5"
         />
 
-        {/* Spatial 3D Tilted Showcase Frame */}
+        {/* Suspended Holographic Glass Frame */}
         <div
           style={{
             transform: reducedMotion
@@ -51,22 +51,28 @@ export function DeviceMockup3D({
               : `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
             transition: 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
-          className="transform-style-3d relative overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-solid)] shadow-[var(--shadow-soft)]"
+          className="holo-glass transform-style-3d relative overflow-hidden rounded-xl"
         >
-          <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-elev)] px-3.5 py-2 text-xs">
+          {/* Illuminated Top Corner Bezel Accent */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"
+          />
+
+          <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-elev)]/85 px-3.5 py-2 text-xs">
             <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-2 w-2 rounded-full bg-rose-500/75" />
-              <span className="h-2 w-2 rounded-full bg-amber-400/75" />
-              <span className="h-2 w-2 rounded-full bg-emerald-400/75" />
+              <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--accent-blue)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--accent-violet)]" />
             </div>
-            <span className="truncate px-2 font-mono-code text-[11px] text-[var(--text-muted)]">
+            <span className="truncate px-2 font-mono-code text-[11px] text-[var(--accent-ice)]">
               {current.tag} · {projectTitle}
             </span>
             <button
               type="button"
               onClick={() => onInspectImage(current)}
               aria-label={`Zoom preview of ${current.title}`}
-              className="inline-flex items-center gap-1 border border-[var(--border)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="inline-flex items-center gap-1 rounded border border-[var(--border)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <Expand className="h-3 w-3" aria-hidden="true" />
               Zoom
@@ -89,12 +95,12 @@ export function DeviceMockup3D({
             />
           </button>
 
-          <div className="flex items-start justify-between gap-3 border-t border-[var(--border)] bg-[var(--bg-elev)] px-4 py-2.5">
+          <div className="flex items-start justify-between gap-3 border-t border-[var(--border)] bg-[var(--bg-elev)]/90 px-4 py-2.5">
             <div className="min-w-0">
               <p className="truncate text-xs font-semibold text-[var(--text)]">{current.title}</p>
               <p className="line-clamp-1 text-xs text-[var(--text-muted)]">{current.caption}</p>
             </div>
-            <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)]" aria-hidden="true" />
+            <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
           </div>
         </div>
       </div>
@@ -108,7 +114,7 @@ export function DeviceMockup3D({
               role="tab"
               aria-selected={idx === selectedIdx}
               onClick={() => setSelectedIdx(idx)}
-              className={`px-2.5 py-1 font-mono-code text-[11px] font-medium transition ${
+              className={`rounded-full px-2.5 py-1 font-mono-code text-[11px] font-medium transition ${
                 idx === selectedIdx
                   ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]'
                   : 'border border-[var(--border)] bg-[var(--surface)]/80 text-[var(--text-secondary)] hover:text-[var(--text)]'

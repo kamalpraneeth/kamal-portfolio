@@ -7,8 +7,8 @@ import { PORTFOLIO_PROFILE, PROJECTS } from '@/data/portfolio';
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#02050c' },
-    { media: '(prefers-color-scheme: light)', color: '#f4f7fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#030712' },
+    { media: '(prefers-color-scheme: light)', color: '#f1f6fb' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -32,10 +32,10 @@ export const metadata: Metadata = {
     description: 'Building intelligent systems and scalable software solutions.',
     images: [
       {
-        url: '/assets/projects/predictiq/01-executive-overview.webp',
-        width: 1280,
-        height: 720,
-        alt: 'Batchu Kamal Praneeth — PredictIQ & AI Engineering Portfolio',
+        url: '/assets/bkp-holographic-og.png',
+        width: 1200,
+        height: 630,
+        alt: 'BKP — Holographic Intelligence · Batchu Kamal Praneeth AI/ML & Software Engineer',
       },
     ],
   },
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: 'Batchu Kamal Praneeth — AI/ML & Software Engineer',
     description:
       'Building intelligent systems and scalable software solutions across PredictIQ, EKIA Hybrid RAG, ServiceNow AIOps, AI Support, and P2P Microservices.',
-    images: ['/assets/projects/predictiq/01-executive-overview.webp'],
+    images: ['/assets/bkp-holographic-og.png'],
   },
 };
 
