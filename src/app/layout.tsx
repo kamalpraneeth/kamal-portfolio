@@ -7,8 +7,8 @@ import { PORTFOLIO_PROFILE, PROJECTS } from '@/data/portfolio';
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#090a0f' },
-    { media: '(prefers-color-scheme: light)', color: '#f6f7fa' },
+    { media: '(prefers-color-scheme: dark)', color: '#06070a' },
+    { media: '(prefers-color-scheme: light)', color: '#f5f6f8' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -16,9 +16,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(PORTFOLIO_PROFILE.siteUrl),
-  title: 'Batchu Kamal Praneeth — AI/ML & Software Engineer | 3D Portfolio',
+  title: 'Batchu Kamal Praneeth — AI/ML & Software Engineer | Engineering Universe',
   description:
-    'Interactive 3D engineering portfolio of Batchu Kamal Praneeth, 2026 B.Tech CSE (AI & ML) graduate: PredictIQ, EKIA Hybrid RAG, ServiceNow AIOps, AI Customer Support, and P2P Spring Boot Microservices.',
+    'Interactive full-screen 3D engineering exhibition by Batchu Kamal Praneeth, 2026 B.Tech CSE (AI & ML) graduate: PredictIQ, EKIA Hybrid RAG, ServiceNow AIOps, AI Customer Support, and P2P Spring Boot Microservices.',
   alternates: {
     canonical: '/',
   },
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     url: PORTFOLIO_PROFILE.siteUrl,
     title: 'Batchu Kamal Praneeth — AI/ML & Software Engineer',
     description:
-      'AI/ML, Generative AI, Agentic AI, Full-Stack Software Engineering, Data Analytics, AWS Cloud, MLOps & ServiceNow Automation.',
+      'Engineering Universe: Interactive 3D spatial exhibition of AI/ML, Generative AI, Agentic AI, Software Engineering, Cloud Infrastructure, and Enterprise Automation.',
     images: [
       {
-        url: '/assets/kamal-portrait.webp',
-        width: 560,
+        url: '/assets/projects/predictiq/01-executive-overview.webp',
+        width: 1280,
         height: 720,
-        alt: 'Batchu Kamal Praneeth — AI/ML & Software Engineer',
+        alt: 'PredictIQ — Batchu Kamal Praneeth Engineering Portfolio',
       },
     ],
   },
@@ -44,8 +44,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Batchu Kamal Praneeth — AI/ML & Software Engineer',
     description:
-      'Interactive 3D engineering portfolio featuring PredictIQ, EKIA, ServiceNow AIOps, AI Support, and P2P Microservices.',
-    images: ['/assets/kamal-portrait.webp'],
+      'Interactive 3D engineering portfolio showcasing PredictIQ, EKIA Hybrid RAG, ServiceNow AIOps, AI Support, and P2P Microservices.',
+    images: ['/assets/projects/predictiq/01-executive-overview.webp'],
   },
 };
 
@@ -71,7 +71,6 @@ export default function RootLayout({
         jobTitle: PORTFOLIO_PROFILE.title,
         url: PORTFOLIO_PROFILE.siteUrl,
         email: PORTFOLIO_PROFILE.email,
-        image: `${PORTFOLIO_PROFILE.siteUrl}/assets/kamal-portrait.webp`,
         sameAs: [PORTFOLIO_PROFILE.github, PORTFOLIO_PROFILE.linkedin],
         alumniOf: {
           '@type': 'CollegeOrUniversity',
@@ -89,7 +88,7 @@ export default function RootLayout({
         '@type': 'WebSite',
         '@id': `${PORTFOLIO_PROFILE.siteUrl}/#website`,
         url: PORTFOLIO_PROFILE.siteUrl,
-        name: `${PORTFOLIO_PROFILE.name} Engineering Portfolio`,
+        name: `${PORTFOLIO_PROFILE.name} — Engineering Universe`,
       },
       ...PROJECTS.map((p) => ({
         '@type': 'SoftwareApplication',

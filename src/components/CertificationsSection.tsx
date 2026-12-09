@@ -16,23 +16,22 @@ export function CertificationsSection({
     <section
       id="certifications"
       aria-labelledby="certs-heading"
-      className="border-b border-[var(--border)] py-16 sm:py-24"
+      className="relative border-b border-[var(--border)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-2">
-          <p className="font-mono-code text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
+          <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
             Verified Credentials
           </p>
           <h2
             id="certs-heading"
             className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl"
           >
-            Certifications &amp; Internship Credentials
+            Certifications &amp; Internship Completion Records
           </h2>
           <p className="text-sm text-[var(--text-secondary)]">
-            Professional technical certifications are presented separately from internship
-            completion certificates. Credential numbers and issuing authorities match the original
-            uploaded certificates verbatim.
+            Professional technical certifications are organized separately from internship completion
+            certificates with verbatim IDs and dates.
           </p>
         </div>
 
@@ -43,21 +42,23 @@ export function CertificationsSection({
             Professional &amp; Academic Certifications ({professional.length})
           </h3>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {professional.map((cert) => (
               <article
                 key={cert.id}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-5"
+                className="flex flex-col justify-between gap-4 py-4 sm:flex-row sm:items-center"
               >
-                <div className="space-y-2.5">
-                  <span className="inline-block rounded-md border border-[var(--accent)]/35 bg-[var(--accent)]/10 px-2 py-0.5 font-mono-code text-[10px] font-semibold text-[var(--accent)]">
-                    {cert.badge}
-                  </span>
-                  <h4 className="font-display text-lg font-bold text-[var(--text)]">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="font-mono-code text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                      {cert.badge}
+                    </span>
+                    <span className="text-xs text-[var(--text-muted)]">· {cert.issuer}</span>
+                  </div>
+                  <h4 className="font-display text-base font-bold text-[var(--text)] sm:text-lg">
                     {cert.title}
                   </h4>
-                  <p className="text-xs font-semibold text-[var(--text-secondary)]">{cert.issuer}</p>
-                  <p className="font-mono-code text-[11px] text-[var(--text-muted)]">{cert.detail}</p>
+                  <p className="font-mono-code text-xs text-[var(--text-muted)]">{cert.detail}</p>
                 </div>
 
                 {cert.image && (
@@ -74,10 +75,10 @@ export function CertificationsSection({
                         'Verified Certificate'
                       )
                     }
-                    className="mt-4 inline-flex items-center gap-1.5 self-start rounded-lg border border-[var(--border)] bg-[var(--bg-elev)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:border-[var(--accent)]"
+                    className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/80 px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:border-[var(--accent)] sm:self-center"
                   >
                     <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-                    Inspect Certificate Scan
+                    Inspect Certificate
                   </button>
                 )}
               </article>
@@ -92,11 +93,11 @@ export function CertificationsSection({
             Internship Completion Certificates ({internships.length})
           </h3>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {internships.map((cert) => (
               <article
                 key={cert.id}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-4 py-4 sm:flex-row sm:items-center"
               >
                 <div className="space-y-1">
                   <span className="font-mono-code text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -124,7 +125,7 @@ export function CertificationsSection({
                         'Internship Credential'
                       )
                     }
-                    className="mt-3 inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elev)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)] sm:mt-0"
+                    className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)] sm:self-center"
                   >
                     <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                     Inspect Scan

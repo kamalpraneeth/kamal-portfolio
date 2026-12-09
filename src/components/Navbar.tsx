@@ -16,11 +16,11 @@ import { usePortfolioPrefs } from './ThemeProvider';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
+  { label: 'Domains', href: '#expertise' },
   { label: 'Projects', href: '#projects' },
   { label: 'Architecture', href: '#architecture' },
-  { label: 'Expertise', href: '#expertise' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Education', href: '#education' },
+  { label: 'Evidence', href: '#evidence' },
+  { label: 'Background', href: '#experience' },
   { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -43,19 +43,18 @@ export function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/95">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/90">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="#home"
-          className="flex items-center gap-2.5 font-display text-sm font-bold tracking-tight text-[var(--text)]"
+          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-sm font-bold tracking-tight text-[var(--text)]"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-solid)] font-mono-code text-xs text-[var(--accent)]">
             BK
           </span>
-          <span className="hidden sm:inline">Kamal Praneeth</span>
+          <span className="hidden whitespace-nowrap sm:inline">Engineering Universe</span>
         </a>
 
-        {/* Primary Desktop Links */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 xl:flex">
           {NAV_LINKS.map((item) => (
             <a
@@ -69,13 +68,12 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenResumeQuickView}
-            className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--accent)] transition hover:bg-[var(--surface-hover)]"
+            className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:bg-[var(--surface-hover)]"
           >
             Resume
           </button>
         </nav>
 
-        {/* Utility Controls */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -98,22 +96,22 @@ export function Navbar({
             onClick={() => setRecruiterMode(!recruiterMode)}
             aria-pressed={recruiterMode}
             title="Toggle fast recruiter summary view"
-            className={`hidden items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition sm:inline-flex ${
+            className={`hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-medium transition sm:inline-flex ${
               recruiterMode
                 ? 'border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)]'
                 : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text)]'
             }`}
           >
             <BriefcaseBusiness className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{recruiterMode ? 'Full Site' : 'Recruiter'}</span>
+            <span>{recruiterMode ? '3D Universe' : 'Recruiter'}</span>
           </button>
 
           <button
             type="button"
             onClick={toggleReducedMotion}
             aria-pressed={reducedMotion}
-            aria-label={reducedMotion ? 'Enable 3D & animations' : 'Reduce motion and pause 3D'}
-            title={reducedMotion ? 'Reduced motion ON (click to enable 3D)' : 'Pause 3D & reduce motion'}
+            aria-label={reducedMotion ? 'Enable 3D & motion' : 'Reduce motion and pause 3D'}
+            title={reducedMotion ? 'Reduced motion ON' : 'Pause 3D & motion'}
             className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)]"
           >
             {reducedMotion ? (
@@ -148,7 +146,6 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Responsive Mobile & Tablet Navigation Drawer */}
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"

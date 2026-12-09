@@ -25,27 +25,25 @@ export function DeviceMockup3D({
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({
-      rx: Number((-py * 6).toFixed(2)),
-      ry: Number((px * 8).toFixed(2)),
+      rx: Number((-py * 7).toFixed(2)),
+      ry: Number((px * 9).toFixed(2)),
     });
   };
-
-  const resetTilt = () => setTilt({ rx: 0, ry: 0 });
 
   return (
     <div className="space-y-3">
       <div
         onPointerMove={handlePointerMove}
-        onPointerLeave={resetTilt}
+        onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
         className="perspective-stage group relative"
       >
-        {/* Layered Depth Backing */}
+        {/* Depth Shadow Plane */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-2 -bottom-2 top-3 rounded-2xl border border-[var(--border)] bg-[var(--accent)]/5 transition-transform duration-300 group-hover:translate-y-1"
+          className="pointer-events-none absolute -inset-x-3 -bottom-3 top-4 border border-[var(--border)] bg-[var(--accent)]/5 transition-transform duration-300 group-hover:translate-y-1.5"
         />
 
-        {/* 3D Interactive Workstation Bezel */}
+        {/* Spatial 3D Tilted Showcase Frame */}
         <div
           style={{
             transform: reducedMotion
@@ -53,14 +51,13 @@ export function DeviceMockup3D({
               : `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
             transition: 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
-          className="transform-style-3d relative overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-solid)] shadow-[var(--shadow-soft)]"
+          className="transform-style-3d relative overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-solid)] shadow-[var(--shadow-soft)]"
         >
-          {/* Browser Chrome Header */}
           <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-elev)] px-3.5 py-2 text-xs">
             <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-rose-500/70" />
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+              <span className="h-2 w-2 rounded-full bg-rose-500/75" />
+              <span className="h-2 w-2 rounded-full bg-amber-400/75" />
+              <span className="h-2 w-2 rounded-full bg-emerald-400/75" />
             </div>
             <span className="truncate px-2 font-mono-code text-[11px] text-[var(--text-muted)]">
               {current.tag} · {projectTitle}
@@ -69,7 +66,7 @@ export function DeviceMockup3D({
               type="button"
               onClick={() => onInspectImage(current)}
               aria-label={`Zoom preview of ${current.title}`}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="inline-flex items-center gap-1 border border-[var(--border)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <Expand className="h-3 w-3" aria-hidden="true" />
               Zoom
@@ -79,11 +76,11 @@ export function DeviceMockup3D({
           <button
             type="button"
             onClick={() => onInspectImage(current)}
-            className="block w-full cursor-zoom-in overflow-hidden bg-black/40 text-left focus:outline-none"
+            className="block w-full cursor-zoom-in overflow-hidden bg-black/50 text-left focus:outline-none"
           >
             <img
               src={current.src}
-              alt={`${projectTitle} screenshot: ${current.title}`}
+              alt={`${projectTitle} interface: ${current.title}`}
               width={1280}
               height={720}
               loading="lazy"
@@ -102,9 +99,8 @@ export function DeviceMockup3D({
         </div>
       </div>
 
-      {/* Interactive Screenshot Selector */}
       {screenshots.length > 1 && (
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={`${projectTitle} screenshots`}>
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={`${projectTitle} views`}>
           {screenshots.map((shot, idx) => (
             <button
               key={shot.src}
@@ -112,10 +108,10 @@ export function DeviceMockup3D({
               role="tab"
               aria-selected={idx === selectedIdx}
               onClick={() => setSelectedIdx(idx)}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
+              className={`px-2.5 py-1 font-mono-code text-[11px] font-medium transition ${
                 idx === selectedIdx
                   ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]'
-                  : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text)]'
+                  : 'border border-[var(--border)] bg-[var(--surface)]/80 text-[var(--text-secondary)] hover:text-[var(--text)]'
               }`}
             >
               {shot.tag}

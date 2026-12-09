@@ -1,7 +1,7 @@
 'use client';
 
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { Box, Network } from 'lucide-react';
+import { Box, Network, RotateCcw } from 'lucide-react';
 import { ARCHITECTURES, type ArchitectureGraph } from '@/data/portfolio';
 import { useWebGLSupport } from '@/lib/webgl';
 import { usePortfolioPrefs } from './ThemeProvider';
@@ -21,11 +21,11 @@ function Simplified2DDiagram({
   const nodeMap = new Map(graph.nodes.map((n) => [n.id, n]));
 
   return (
-    <div className="flex h-full w-full items-center justify-center overflow-x-auto p-3">
+    <div className="flex h-full w-full items-center justify-center overflow-x-auto p-4">
       <svg
         viewBox="0 0 840 240"
         role="img"
-        aria-label={`${graph.title} architecture diagram`}
+        aria-label={`${graph.title} architecture schematic`}
         className="h-auto min-w-[640px] max-w-full"
       >
         {graph.edges.map(([fromId, toId]) => {
@@ -59,9 +59,9 @@ function Simplified2DDiagram({
               <rect
                 x={x}
                 y={y - 28}
-                width={152}
+                width={154}
                 height={56}
-                rx={12}
+                rx={8}
                 fill="var(--surface-solid)"
                 stroke={isSelected ? node.color : 'var(--border-strong)'}
                 strokeWidth={isSelected ? 2.2 : 1.2}
@@ -100,6 +100,7 @@ export function ArchitectureExplorer({
 }) {
   const { theme, reducedMotion } = usePortfolioPrefs();
   const [viewMode, setViewMode] = useState<'3d' | '2d'>('3d');
+  const [zoomResetSignal, setZoomResetSignal] = useState(0);
   const webglReady = useWebGLSupport();
   const [inViewport, setInViewport] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
@@ -118,7 +119,7 @@ export function ArchitectureExplorer({
         setInViewport(visible);
         if (visible) setHasEntered(true);
       },
-      { rootMargin: '240px 0px', threshold: 0.02 }
+      { rootMargin: '220px 0px', threshold: 0.02 }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -135,61 +136,61 @@ export function ArchitectureExplorer({
       id="architecture"
       ref={sectionRef}
       aria-labelledby="architecture-heading"
-      className="border-b border-[var(--border)] py-16 sm:py-24"
+      className="relative border-b border-[var(--border)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-3xl space-y-2">
-            <p className="font-mono-code text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
-              Interactive System Architecture
+            <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+              Chapter 04 · Inside the Architecture
             </p>
             <h2
               id="architecture-heading"
-              className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl"
+              className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
             >
-              Inspect Data Flows, Boundaries &amp; Cloud Topologies
+              Interactive System Topologies &amp; Data Flow
             </h2>
-            <p className="text-sm text-[var(--text-secondary)]">
-              Explore spatial 3D component graphs with drag/orbit controls or switch instantaneously
-              to a simplified 2D diagram. Every node reflects verified repository code.
+            <p className="text-sm text-[var(--text-secondary)] sm:text-base">
+              Click 3D service, database, AI model, or infrastructure nodes directly—or toggle to a
+              clean 2D schematic view anytime.
             </p>
           </div>
 
           <div
             role="group"
             aria-label="Architecture visualization mode"
-            className="inline-flex shrink-0 items-center rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-1"
+            className="inline-flex shrink-0 items-center border border-[var(--border-strong)] bg-[var(--surface-solid)] p-1"
           >
             <button
               type="button"
               onClick={() => setViewMode('3d')}
               aria-pressed={viewMode === '3d'}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition ${
                 viewMode === '3d'
                   ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
               }`}
             >
               <Box className="h-3.5 w-3.5" aria-hidden="true" />
-              3D Spatial
+              3D Topology
             </button>
             <button
               type="button"
               onClick={() => setViewMode('2d')}
               aria-pressed={viewMode === '2d'}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition ${
                 viewMode === '2d'
                   ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
               }`}
             >
               <Network className="h-3.5 w-3.5" aria-hidden="true" />
-              2D Diagram
+              2D Schematic
             </button>
           </div>
         </div>
 
-        {/* Architecture System Selector */}
+        {/* Architecture View Tabs */}
         <div
           role="tablist"
           aria-label="Select system architecture"
@@ -202,10 +203,10 @@ export function ArchitectureExplorer({
               role="tab"
               aria-selected={arch.id === activeGraph.id}
               onClick={() => onSelectArchId(arch.id)}
-              className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+              className={`px-4 py-2 font-mono-code text-xs font-semibold transition ${
                 arch.id === activeGraph.id
                   ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]'
-                  : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
+                  : 'border border-[var(--border)] bg-[var(--surface)]/80 text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
               }`}
             >
               {arch.tabLabel}
@@ -213,22 +214,49 @@ export function ArchitectureExplorer({
           ))}
         </div>
 
-        {/* Main Interactive Panel */}
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-4 lg:col-span-8">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+        <div className="mt-6 grid grid-cols-1 gap-8 border-t border-[var(--border-strong)] pt-6 lg:grid-cols-12">
+          {/* 3D / 2D Canvas */}
+          <div className="space-y-3 lg:col-span-8">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h3 className="font-display text-base font-bold text-[var(--text)] sm:text-lg">
+                <h3 className="font-display text-lg font-bold text-[var(--text)] sm:text-xl">
                   {activeGraph.title}
                 </h3>
                 <p className="text-xs text-[var(--text-muted)]">{activeGraph.subtitle}</p>
               </div>
-              <span className="rounded border border-[var(--border)] px-2 py-0.5 font-mono-code text-[11px] text-[var(--accent)]">
-                {render3D ? 'Drag to Orbit · Click Node' : '2D Interactive View'}
+              {render3D && (
+                <button
+                  type="button"
+                  onClick={() => setZoomResetSignal((s) => s + 1)}
+                  className="inline-flex items-center gap-1.5 border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono-code text-[11px] text-[var(--text-secondary)] hover:text-[var(--text)]"
+                >
+                  <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                  Reset Camera
+                </button>
+              )}
+            </div>
+
+            {/* Node Type Legend */}
+            <div className="flex flex-wrap items-center gap-4 font-mono-code text-[11px] text-[var(--text-muted)]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rotate-45 bg-[#38bdf8]" aria-hidden="true" />
+                Service / UI (Octahedron)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#34d399]" aria-hidden="true" />
+                Database / Store (Cylinder)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 bg-[#818cf8]" aria-hidden="true" />
+                AI / LLM Model (Icosahedron)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 bg-[#fb923c]" aria-hidden="true" />
+                Infra / Governance (Hex Prism)
               </span>
             </div>
 
-            <div className="h-[320px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] sm:h-[380px]">
+            <div className="h-[340px] w-full border border-[var(--border-strong)] bg-[var(--bg)]/85 sm:h-[400px]">
               <WebGLErrorBoundary
                 fallback={
                   <Simplified2DDiagram
@@ -254,6 +282,7 @@ export function ArchitectureExplorer({
                       onSelectNode={setSelectedNodeId}
                       theme={theme}
                       active={inViewport && !reducedMotion}
+                      zoomResetSignal={zoomResetSignal}
                     />
                   </Suspense>
                 ) : (
@@ -266,22 +295,22 @@ export function ArchitectureExplorer({
               </WebGLErrorBoundary>
             </div>
 
-            <p className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--bg-elev)] px-3 py-2 font-mono-code text-[11px] text-[var(--text-secondary)]">
+            <p className="border-l-2 border-[var(--accent)] pl-3 font-mono-code text-[11px] text-[var(--text-secondary)]">
               Flow: {activeGraph.flow}
             </p>
           </div>
 
-          {/* Node Inspector & Keyboard Component List */}
-          <aside className="flex flex-col justify-between rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-5 lg:col-span-4">
+          {/* Right Node Details Panel */}
+          <aside className="flex flex-col justify-between border-t border-[var(--border)] pt-4 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <div className="space-y-4">
               <div>
                 <span className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--accent)]">
-                  {selectedNode.layer} Node
+                  {selectedNode.layer}
                 </span>
-                <h4 className="mt-1 font-display text-xl font-bold text-[var(--text)]">
+                <h4 className="mt-1 font-display text-2xl font-bold text-[var(--text)]">
                   {selectedNode.label}
                 </h4>
-                <p className="text-xs font-medium text-[var(--text-muted)]">{selectedNode.sub}</p>
+                <p className="font-mono-code text-xs text-[var(--text-muted)]">{selectedNode.sub}</p>
               </div>
 
               <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -290,13 +319,13 @@ export function ArchitectureExplorer({
 
               <div>
                 <p className="font-mono-code text-[11px] uppercase text-[var(--text-muted)]">
-                  Verified Technologies
+                  Verified Component Stack
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {selectedNode.tech.map((t) => (
                     <span
                       key={t}
-                      className="rounded-md border border-[var(--border)] bg-[var(--bg-elev)] px-2.5 py-1 font-mono-code text-[11px] text-[var(--text-secondary)]"
+                      className="border border-[var(--border)] bg-[var(--bg-elev)] px-2.5 py-1 font-mono-code text-[11px] text-[var(--text-secondary)]"
                     >
                       {t}
                     </span>
@@ -306,8 +335,8 @@ export function ArchitectureExplorer({
             </div>
 
             <div className="mt-6 border-t border-[var(--border)] pt-4">
-              <p className="mb-2 font-mono-code text-[11px] uppercase text-[var(--text-muted)]">
-                Pipeline Nodes
+              <p className="mb-2.5 font-mono-code text-[11px] uppercase text-[var(--text-muted)]">
+                Select Pipeline Component
               </p>
               <div className="grid grid-cols-2 gap-1.5">
                 {activeGraph.nodes.map((node) => (
@@ -315,7 +344,7 @@ export function ArchitectureExplorer({
                     key={node.id}
                     type="button"
                     onClick={() => setSelectedNodeId(node.id)}
-                    className={`truncate rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition ${
+                    className={`truncate px-2.5 py-1.5 text-left font-mono-code text-[11px] font-medium transition ${
                       node.id === selectedNode.id
                         ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]'
                         : 'border border-[var(--border)] bg-[var(--bg-elev)] text-[var(--text-secondary)] hover:text-[var(--text)]'

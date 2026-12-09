@@ -12,8 +12,8 @@ interface ChatMessage {
   links?: KaiLinkAction[];
 }
 
-export function KaiAssistant() {
-  const [open, setOpen] = useState(false);
+export function KaiAssistant({ defaultOpen = false }: { defaultOpen?: boolean } = {}) {
+  const [open, setOpen] = useState(defaultOpen);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const seqRef = useRef(0);

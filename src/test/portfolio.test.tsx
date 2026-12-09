@@ -4,6 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { answerPortfolioQuestion, isPromptInjectionAttempt } from '@/lib/kai';
 import {
   ARCHITECTURES,
+  CHAPTERS,
   EXPERTISE_CATEGORIES,
   PORTFOLIO_PROFILE,
   PROJECTS,
@@ -30,9 +31,20 @@ describe('Portfolio verified data integrity', () => {
     expect(ekia?.tags.join(' ')).not.toMatch(/Terraform/i);
   });
 
-  it('covers all 8 expertise categories without arbitrary percentage claims', () => {
+  it('covers all 8 expertise categories and 7 narrative chapters without percentage bars', () => {
     expect(EXPERTISE_CATEGORIES).toHaveLength(8);
+    expect(CHAPTERS).toHaveLength(7);
     expect(ARCHITECTURES.length).toBeGreaterThanOrEqual(3);
+    ARCHITECTURES.forEach((arch) => {
+      arch.nodes.forEach((n) => {
+        expect(['service', 'database', 'ai', 'infra']).toContain(n.kind);
+      });
+    });
+  });
+
+  it('contains no personal portrait, walking video, or human avatar references', () => {
+    expect('portraitUrl' in PORTFOLIO_PROFILE).toBe(false);
+    expect(JSON.stringify(PORTFOLIO_PROFILE)).not.toMatch(/kamal-portrait|hero-walk/i);
   });
 
   it('uses exact finalized resume PDF filename and path', () => {
@@ -69,7 +81,7 @@ describe('Ask KAI grounded responses & prompt injection security', () => {
 });
 
 describe('Recruiter Mode & Command Palette UI behavior', () => {
-  it('renders Recruiter View with resume download and exit toggle', () => {
+  it('renders Recruiter View without portrait image and supports exit toggle', () => {
     let exited = false;
     render(
       <PortfolioPrefsProvider>
@@ -78,7 +90,8 @@ describe('Recruiter Mode & Command Palette UI behavior', () => {
     );
     expect(screen.getByText(PORTFOLIO_PROFILE.name)).toBeInTheDocument();
     expect(screen.getByText(/Five Verified Personal Projects/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Return to Full 3D Portfolio/i }));
+    expect(document.querySelectorAll('img')).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: /Return to Engineering Universe/i }));
     expect(exited).toBe(true);
   });
 

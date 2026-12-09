@@ -13,62 +13,61 @@ export function EvidenceSection({
     <section
       id="evidence"
       aria-labelledby="evidence-heading"
-      className="border-b border-[var(--border)] py-16 sm:py-24"
+      className="relative border-b border-[var(--border)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl space-y-2">
-          <p className="font-mono-code text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
-            Engineering Proof &amp; Scope Transparency
+        <div className="max-w-3xl space-y-3">
+          <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+            Chapter 05 · Engineering Evidence
           </p>
           <h2
             id="evidence-heading"
-            className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl"
+            className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
           >
-            Engineering Evidence Center
+            Audited Benchmarks, Test Coverage &amp; Cloud Provenance
           </h2>
-          <p className="text-sm text-[var(--text-secondary)]">
-            Every test count, coverage figure, benchmark metric, and infrastructure check is tied to
-            a verifiable repository artifact and explicitly labeled with its evaluation scope.
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            Every test count, benchmark score, and infrastructure claim includes its exact source
+            file and evaluation scope—distinguishing ephemeral AWS verification from free-tier live
+            deployments.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-12 divide-y divide-[var(--border)] border-y border-[var(--border)]">
           {ENGINEERING_EVIDENCE.map((ev) => (
             <article
               key={ev.id}
-              className="flex flex-col justify-between rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-6"
+              className="grid grid-cols-1 items-start gap-6 py-8 lg:grid-cols-12"
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono-code text-xs uppercase tracking-wider text-[var(--accent)]">
-                    {ev.category}
-                  </span>
-                  <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+              <div className="space-y-2 lg:col-span-4">
+                <div className="flex items-center gap-2 font-mono-code text-xs uppercase tracking-wider text-[var(--accent)]">
+                  <CheckCircle2
+                    className="h-4 w-4 text-emerald-700 dark:text-emerald-400"
+                    aria-hidden="true"
+                  />
+                  {ev.category}
                 </div>
-
-                <h3 className="font-display text-xl font-bold text-[var(--text)]">
+                <h3 className="font-display text-2xl font-bold text-[var(--text)]">
                   {ev.headline}
                 </h3>
-                <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+              </div>
+
+              <div className="space-y-3 lg:col-span-5">
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                   {ev.detail}
                 </p>
-
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-elev)] p-3 text-[11px] text-[var(--text-muted)]">
-                  <div>
-                    <strong className="text-[var(--text-secondary)]">Source:</strong> {ev.source}
-                  </div>
-                  <div className="mt-0.5">
-                    <strong className="text-[var(--text-secondary)]">Scope:</strong> {ev.sampleScope}
-                  </div>
+                <div className="space-y-1 border-l-2 border-[var(--border-strong)] pl-3 font-mono-code text-[11px] text-[var(--text-muted)]">
+                  <div>Source: {ev.source}</div>
+                  <div>Scope: {ev.sampleScope}</div>
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
-                <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-col items-start gap-3 lg:col-span-3 lg:items-end">
+                <div className="flex flex-wrap gap-1.5 lg:justify-end">
                   {ev.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-[var(--border)] bg-[var(--bg-elev)] px-2 py-0.5 font-mono-code text-[10px] text-[var(--text-secondary)]"
+                      className="border border-[var(--border)] bg-[var(--surface)]/80 px-2 py-0.5 font-mono-code text-[10px] text-[var(--text-secondary)]"
                     >
                       {tag}
                     </span>
@@ -89,7 +88,7 @@ export function EvidenceSection({
                         ev.category
                       )
                     }
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:border-[var(--accent)]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/80 px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:border-[var(--accent)]"
                   >
                     <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                     {ev.proofLabel || 'Inspect Evidence'}

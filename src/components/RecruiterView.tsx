@@ -12,12 +12,12 @@ export function RecruiterView({
   return (
     <section
       aria-label="Recruiter Executive Summary Mode"
-      className="mx-auto max-w-5xl px-4 pb-20 pt-24 sm:px-6 lg:px-8"
+      className="relative z-10 mx-auto max-w-5xl px-4 pb-20 pt-24 sm:px-6 lg:px-8"
     >
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-4 py-3">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-4 py-3">
         <div className="text-xs font-medium text-[var(--text)]">
-          <strong>Recruiter Mode Active</strong> — High-signal, low-motion executive summary generated
-          from verified portfolio records.
+          <strong>Recruiter Mode Active</strong> — Concise, high-signal overview derived from
+          verified portfolio records.
         </div>
         <button
           type="button"
@@ -25,21 +25,17 @@ export function RecruiterView({
           className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--btn-primary-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--btn-primary-fg)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Return to Full 3D Portfolio
+          Return to Engineering Universe
         </button>
       </div>
 
-      {/* Candidate Header */}
-      <div className="rounded-3xl border border-[var(--border-strong)] bg-[var(--surface)] p-6 sm:p-8">
+      {/* Candidate Header (Typography & Monogram — No Personal Image) */}
+      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div className="flex items-center gap-4">
-            <img
-              src={PORTFOLIO_PROFILE.portraitUrl}
-              alt={PORTFOLIO_PROFILE.name}
-              width={88}
-              height={110}
-              className="h-24 w-20 rounded-xl border border-[var(--border-strong)] object-cover object-top"
-            />
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elev)] font-mono-code text-lg font-bold text-[var(--accent)]">
+              {PORTFOLIO_PROFILE.shortName}
+            </div>
             <div>
               <span className="font-mono-code text-[11px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 {PORTFOLIO_PROFILE.availability} · {PORTFOLIO_PROFILE.relocation}
@@ -81,14 +77,14 @@ export function RecruiterView({
         <h2 className="font-display text-xl font-bold text-[var(--text)]">
           Five Verified Personal Projects
         </h2>
-        <div className="space-y-3">
+        <div className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
           {PROJECTS.map((p) => (
             <div
               key={p.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center"
             >
               <div className="space-y-1">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-display text-base font-bold text-[var(--text)]">
                     {p.name}
                   </span>
