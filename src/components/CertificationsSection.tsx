@@ -18,9 +18,9 @@ export function CertificationsSection({
       aria-labelledby="certs-heading"
       className="relative border-b border-[var(--border)] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-3xl space-y-2">
-          <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
             Verified Credentials
           </p>
           <h2

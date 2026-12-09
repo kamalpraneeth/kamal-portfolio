@@ -16,29 +16,29 @@ export function ExpertiseSection() {
       aria-labelledby="expertise-heading"
       className="relative border-b border-[var(--border)] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-3xl space-y-3">
-          <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-            Chapter 02 · Engineering Domains
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+            Destination 02 · Engineering Galaxy
           </p>
           <h2
             id="expertise-heading"
             className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
           >
-            Connected Systems Across Eight Engineering Disciplines
+            Interconnected Engineering Capabilities
           </h2>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Every technical capability links directly to shipped repositories and verified
-            engineering artifacts—without arbitrary proficiency scores or decorative filler.
+            Every technical domain links directly to shipped repositories and verified benchmarks,
+            connecting machine learning, generative AI, software engineering, analytics, and cloud
+            automation.
           </p>
         </div>
 
-        {/* Two-Pane Editorial Domain Explorer + Spatial Conduit Diagram */}
+        {/* Constellation Selector + Orbital Relationship Map */}
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Left Interactive Domain Index */}
           <div
             role="tablist"
-            aria-label="Engineering domains index"
+            aria-label="Engineering domains constellation"
             className="divide-y divide-[var(--border)] border-y border-[var(--border)] lg:col-span-5"
           >
             {EXPERTISE_CATEGORIES.map((cat) => {
@@ -57,33 +57,30 @@ export function ExpertiseSection() {
                   }`}
                 >
                   <div className="flex items-center gap-3.5">
-                    <span className="font-mono-code text-xs font-semibold text-[var(--accent)]">
-                      {cat.code}
-                    </span>
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: cat.color }}
+                      aria-hidden="true"
+                    />
                     <span className="font-display text-sm font-bold sm:text-base">
                       {cat.title}
                     </span>
                   </div>
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{
-                      backgroundColor: isSelected ? cat.color : 'var(--border-strong)',
-                    }}
-                    aria-hidden="true"
-                  />
+                  <span className="text-xs text-[var(--text-muted)]">
+                    {cat.projects.length} system{cat.projects.length > 1 ? 's' : ''}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          {/* Right Spatial Relationship Map & Proof */}
           <div className="space-y-6 lg:col-span-7">
-            <div className="border-t border-[var(--border-strong)] bg-[var(--surface)]/80 p-5 sm:p-7">
+            <div className="border-t border-[var(--border-strong)] bg-[var(--surface)]/78 p-5 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono-code text-xs uppercase tracking-wider text-[var(--accent)]">
-                  Domain {selected.code} · Active Focus
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  Active Constellation Node
                 </span>
-                <span className="font-mono-code text-xs text-[var(--text-muted)]">
+                <span className="text-xs text-[var(--text-muted)]">
                   Applied across {selected.projects.length} project
                   {selected.projects.length > 1 ? 's' : ''}
                 </span>
@@ -96,24 +93,23 @@ export function ExpertiseSection() {
                 {selected.summary}
               </p>
 
-              {/* Spatial SVG Conduit Visualization */}
+              {/* Cosmic SVG Constellation Conduit */}
               <div className="my-6 overflow-hidden border-y border-[var(--border)] py-3">
                 <svg
                   viewBox="0 0 680 185"
                   role="img"
-                  aria-label={`${selected.title} relationships to capabilities and projects`}
+                  aria-label={`${selected.title} connections to peer disciplines and projects`}
                   className="h-auto w-full"
                 >
-                  {/* Project targets (Right) */}
                   {selected.projects.slice(0, 4).map((proj, idx) => {
                     const y = 30 + idx * 42;
                     return (
                       <g key={proj}>
                         <path
-                          d={`M 340 92 C 430 92, 445 ${y}, 500 ${y}`}
+                          d={`M 340 92 C 430 92, 445 ${y}, 492 ${y}`}
                           fill="none"
                           stroke={selected.color}
-                          strokeOpacity="0.45"
+                          strokeOpacity="0.55"
                           strokeWidth="1.5"
                         />
                         <rect
@@ -121,7 +117,7 @@ export function ExpertiseSection() {
                           y={y - 14}
                           width={180}
                           height={28}
-                          rx={6}
+                          rx={14}
                           fill="var(--bg-elev)"
                           stroke="var(--border-strong)"
                         />
@@ -141,7 +137,6 @@ export function ExpertiseSection() {
                     );
                   })}
 
-                  {/* Connected peer domains (Left) */}
                   {related.map((rel, idx) => {
                     const y = 26 + idx * 44;
                     return (
@@ -162,7 +157,7 @@ export function ExpertiseSection() {
                           y={y - 14}
                           width={168}
                           height={28}
-                          rx={6}
+                          rx={14}
                           fill="var(--bg-elev)"
                           stroke="var(--border)"
                         />
@@ -180,14 +175,13 @@ export function ExpertiseSection() {
                     );
                   })}
 
-                  {/* Central Active Domain Node */}
                   <rect
                     x={252}
                     y={66}
                     width={136}
                     height={52}
-                    rx={10}
-                    fill="var(--surface-solid)"
+                    rx={26}
+                    fill="var(--bg-elev)"
                     stroke={selected.color}
                     strokeWidth="2"
                   />
@@ -196,7 +190,7 @@ export function ExpertiseSection() {
                     y={96}
                     textAnchor="middle"
                     fill="var(--text)"
-                    fontSize="11.5"
+                    fontSize="12"
                     fontWeight="700"
                   >
                     {selected.shortTitle}
@@ -204,26 +198,25 @@ export function ExpertiseSection() {
                 </svg>
               </div>
 
-              {/* Verified Proof & Technologies */}
               <div className="space-y-4">
                 <div>
-                  <p className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                     Repository Evidence
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {selected.proof}
                   </p>
                 </div>
 
                 <div>
-                  <p className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                    Verified Stack
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                    Verified Technologies
                   </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {selected.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="border border-[var(--border)] bg-[var(--bg-elev)] px-2.5 py-1 font-mono-code text-[11px] text-[var(--text)]"
+                        className="rounded-full border border-[var(--border)] bg-[var(--bg-elev)] px-3 py-1 text-xs font-medium text-[var(--text)]"
                       >
                         {skill}
                       </span>

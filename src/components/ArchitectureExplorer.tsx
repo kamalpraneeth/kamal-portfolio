@@ -40,7 +40,7 @@ function Simplified2DDiagram({
               y1={from.pos2d[1]}
               x2={to.pos2d[0]}
               y2={to.pos2d[1]}
-              stroke={highlighted ? '#38bdf8' : 'var(--border-strong)'}
+              stroke={highlighted ? '#e9a85d' : 'var(--border-strong)'}
               strokeWidth={highlighted ? 2.4 : 1.3}
               strokeDasharray={highlighted ? undefined : '4 3'}
             />
@@ -138,11 +138,11 @@ export function ArchitectureExplorer({
       aria-labelledby="architecture-heading"
       className="relative border-b border-[var(--border)] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-3xl space-y-2">
-            <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-              Chapter 04 · Inside the Architecture
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+              Destination 04 · Inside the Systems
             </p>
             <h2
               id="architecture-heading"
@@ -237,9 +237,9 @@ export function ArchitectureExplorer({
             </div>
 
             {/* Node Type Legend */}
-            <div className="flex flex-wrap items-center gap-4 font-mono-code text-[11px] text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center gap-4 text-[11px] text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rotate-45 bg-[#38bdf8]" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 rotate-45 bg-[#e9a85d]" aria-hidden="true" />
                 Service / UI (Octahedron)
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -247,7 +247,7 @@ export function ArchitectureExplorer({
                 Database / Store (Cylinder)
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 bg-[#818cf8]" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 bg-[#7952c7]" aria-hidden="true" />
                 AI / LLM Model (Icosahedron)
               </span>
               <span className="inline-flex items-center gap-1.5">

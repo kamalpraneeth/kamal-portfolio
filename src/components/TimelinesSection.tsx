@@ -11,30 +11,34 @@ export function TimelinesSection() {
       aria-labelledby="experience-heading"
       className="relative border-b border-[var(--border)] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-3xl space-y-2">
-          <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-            Chapter 06 · Professional Background
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+            Destination 06 · Professional Journey
           </p>
           <h2
             id="experience-heading"
             className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
           >
-            Internships, Academic Foundation &amp; Role Readiness
+            Orbital Timeline of Internships &amp; Education
           </h2>
         </div>
 
+        {/* Orbital Timeline Split */}
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Internships */}
           <div className="space-y-6 lg:col-span-6">
-            <h3 className="inline-flex items-center gap-2 font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+            <h3 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
               <Briefcase className="h-4 w-4" aria-hidden="true" />
               Practical Internships
             </h3>
 
-            <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+            <div className="relative space-y-8 border-l-2 border-[var(--border-strong)] pl-6">
               {PORTFOLIO_PROFILE.experiences.map((exp) => (
-                <article key={exp.id} className="space-y-3 py-5">
+                <article key={exp.id} className="relative space-y-3">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-[var(--accent)] bg-[var(--bg)]"
+                  />
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <h4 className="font-display text-lg font-bold text-[var(--text)]">
@@ -44,7 +48,7 @@ export function TimelinesSection() {
                         {exp.org} · {exp.location}
                       </p>
                     </div>
-                    <span className="font-mono-code text-xs text-[var(--text-muted)]">
+                    <span className="text-xs font-medium text-[var(--text-muted)]">
                       {exp.period}
                     </span>
                   </div>
@@ -59,7 +63,7 @@ export function TimelinesSection() {
                     {exp.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="border border-[var(--border)] bg-[var(--surface)]/80 px-2 py-0.5 font-mono-code text-[10px] text-[var(--text-muted)]"
+                        className="rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-2.5 py-0.5 text-[11px] text-[var(--text-muted)]"
                       >
                         {tag}
                       </span>
@@ -70,19 +74,22 @@ export function TimelinesSection() {
             </div>
           </div>
 
-          {/* Education */}
           <div id="education" className="space-y-6 lg:col-span-6">
-            <h3 className="inline-flex items-center gap-2 font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+            <h3 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
               <GraduationCap className="h-4 w-4" aria-hidden="true" />
               Academic Credentials
             </h3>
 
-            <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+            <div className="relative space-y-7 border-l-2 border-[var(--accent-violet)]/50 pl-6">
               {PORTFOLIO_PROFILE.education.map((edu) => (
-                <article key={edu.id} className="space-y-2 py-5">
+                <article key={edu.id} className="relative space-y-2">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-[var(--accent-violet)] bg-[var(--bg)]"
+                  />
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <span className="font-mono-code text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                         {edu.level}
                       </span>
                       <h4 className="mt-0.5 font-display text-lg font-bold text-[var(--text)]">
@@ -92,7 +99,7 @@ export function TimelinesSection() {
                         {edu.institution}
                       </p>
                     </div>
-                    <div className="text-right font-mono-code text-xs">
+                    <div className="text-right text-xs">
                       <span className="block font-semibold text-[var(--text)]">{edu.grade}</span>
                       <span className="mt-0.5 block text-[11px] text-[var(--text-muted)]">
                         {edu.period}
@@ -110,9 +117,9 @@ export function TimelinesSection() {
 
         {/* Role Alignment */}
         <div className="mt-14 border-t border-[var(--border-strong)] pt-8">
-          <div className="flex items-center gap-2 font-mono-code text-xs uppercase tracking-wider text-[var(--accent)]">
-            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            Target Entry-Level Engineering Roles
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+            <Compass className="h-4 w-4" aria-hidden="true" />
+            Engineering Capabilities &amp; Domain Readiness
           </div>
           <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
             {TARGET_ROLES.map((item) => (

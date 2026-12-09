@@ -4,7 +4,7 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Sparkles } from 'lucide-react';
 import { CHAPTERS, PORTFOLIO_PROFILE, type ProjectScreenshot } from '@/data/portfolio';
-import { EngineeringUniverseCanvas } from './EngineeringUniverseCanvas';
+import { CosmicCanvas } from './CosmicCanvas';
 import { HeroSection } from './HeroSection';
 import { Navbar } from './Navbar';
 import { usePortfolioPrefs } from './ThemeProvider';
@@ -43,17 +43,17 @@ const ResumeQuickViewModal = lazy(() =>
 const LightboxModal = lazy(() =>
   import('./LightboxModal').then((m) => ({ default: m.LightboxModal }))
 );
-const RecruiterView = lazy(() =>
-  import('./RecruiterView').then((m) => ({ default: m.RecruiterView }))
+const QuickOverview = lazy(() =>
+  import('./QuickOverview').then((m) => ({ default: m.QuickOverview }))
 );
 
 export function PortfolioApp() {
-  const { theme, reducedMotion, recruiterMode, setRecruiterMode } = usePortfolioPrefs();
+  const { theme, reducedMotion, quickOverview, setQuickOverview } = usePortfolioPrefs();
   const [cmdkOpen, setCmdkOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [kaiMounted, setKaiMounted] = useState(false);
   const [selectedArchId, setSelectedArchId] = useState('predictiq-platform');
-  const [activeChapter, setActiveChapter] = useState<string>('01');
+  const [activeDestination, setActiveDestination] = useState<string>('01');
   const [lightboxState, setLightboxState] = useState<{
     shot: ProjectScreenshot | null;
     context: string;
@@ -70,9 +70,9 @@ export function PortfolioApp() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Chapter Synchronization: lightweight native observer initially + GSAP ScrollTrigger on first scroll/interaction
+  // Destination Synchronization: lightweight native observer initially + GSAP ScrollTrigger on first scroll/interaction
   useEffect(() => {
-    if (recruiterMode) return;
+    if (quickOverview) return;
     let cancelled = false;
     let ctxRevert: (() => void) | undefined;
     let gsapLoaded = false;
@@ -82,7 +82,7 @@ export function PortfolioApp() {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             const found = CHAPTERS.find((ch) => ch.id === entry.target.id);
-            if (found) setActiveChapter(found.code);
+            if (found) setActiveDestination(found.code);
           }
         }
       },
@@ -109,8 +109,8 @@ export function PortfolioApp() {
               trigger: el,
               start: 'top 55%',
               end: 'bottom 55%',
-              onEnter: () => setActiveChapter(ch.code),
-              onEnterBack: () => setActiveChapter(ch.code),
+              onEnter: () => setActiveDestination(ch.code),
+              onEnterBack: () => setActiveDestination(ch.code),
             });
             triggers.push(st);
           });
@@ -130,10 +130,10 @@ export function PortfolioApp() {
       window.removeEventListener('pointerdown', bootGsap);
       ctxRevert?.();
     };
-  }, [recruiterMode]);
+  }, [quickOverview]);
 
   const handleInspectArchitecture = (archId: string) => {
-    setRecruiterMode(false);
+    setQuickOverview(false);
     setSelectedArchId(archId);
     setTimeout(() => {
       document.getElementById('architecture')?.scrollIntoView({ behavior: 'smooth' });
@@ -142,11 +142,11 @@ export function PortfolioApp() {
 
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      {/* Persistent Full-Screen Shared Engineering Universe WebGL Environment */}
-      <EngineeringUniverseCanvas
+      {/* Persistent Full-Screen Cosmic Deep-Space Horizon WebGL Environment */}
+      <CosmicCanvas
         theme={theme}
         reducedMotion={reducedMotion}
-        active={!recruiterMode}
+        active={!quickOverview}
       />
 
       <a href="#main-content" className="skip-link">
@@ -158,34 +158,34 @@ export function PortfolioApp() {
         onOpenResumeQuickView={() => setResumeOpen(true)}
       />
 
-      {/* Chapter Progress Telemetry Rail (Desktop xl+) */}
-      {!recruiterMode && (
+      {/* Orbital Destination Progress Indicator (Wide Desktop 2xl+) */}
+      {!quickOverview && (
         <aside
-          aria-label="Chapter progress indicator"
-          className="fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-2.5 2xl:flex"
+          aria-label="Cosmic destination indicator"
+          className="fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3 2xl:flex"
         >
           {CHAPTERS.map((ch) => (
             <a
               key={ch.id}
               href={`#${ch.id}`}
-              aria-label={`Jump to Chapter ${ch.code}: ${ch.label}`}
-              className="group flex items-center gap-2 font-mono-code text-[10px]"
+              aria-label={`Jump to ${ch.label}`}
+              className="group flex items-center gap-2 text-[11px]"
             >
               <span
                 className={`h-2 w-2 rounded-full transition ${
-                  activeChapter === ch.code
-                    ? 'scale-125 bg-[var(--accent)]'
+                  activeDestination === ch.code
+                    ? 'scale-125 bg-[var(--accent)] shadow-[0_0_8px_rgba(233,168,93,0.7)]'
                     : 'bg-[var(--border-strong)] group-hover:bg-[var(--text)]'
                 }`}
               />
               <span
                 className={`transition ${
-                  activeChapter === ch.code
+                  activeDestination === ch.code
                     ? 'font-semibold text-[var(--accent)]'
                     : 'text-[var(--text-muted)] opacity-0 group-hover:opacity-100'
                 }`}
               >
-                {ch.code}
+                {ch.label}
               </span>
             </a>
           ))}
@@ -193,9 +193,13 @@ export function PortfolioApp() {
       )}
 
       <main id="main-content" tabIndex={-1} className="relative z-10">
-        {recruiterMode ? (
-          <Suspense fallback={<div className="mx-auto max-w-5xl px-6 pt-28 text-sm">Loading Recruiter View...</div>}>
-            <RecruiterView onExit={() => setRecruiterMode(false)} />
+        {quickOverview ? (
+          <Suspense
+            fallback={
+              <div className="mx-auto max-w-5xl px-6 pt-28 text-sm">Loading Quick Overview...</div>
+            }
+          >
+            <QuickOverview onExit={() => setQuickOverview(false)} />
           </Suspense>
         ) : (
           <>
@@ -222,18 +226,18 @@ export function PortfolioApp() {
       </main>
 
       <footer className="relative z-10 border-t border-[var(--border)] bg-[var(--bg-elev)]/95 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 pr-32 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:px-8 sm:pr-40 lg:px-10">
           <div>
             <p className="font-semibold text-[var(--text-secondary)]">
               {PORTFOLIO_PROFILE.name} — {PORTFOLIO_PROFILE.title}
             </p>
             <p className="mt-0.5">
-              Engineering Universe · Next.js, TypeScript, Three.js, GLSL, GSAP &amp; Tailwind CSS · ₹0 Cost Stack
+              Beyond the Horizon · Built with Next.js, TypeScript, Three.js GLSL shaders &amp; Tailwind CSS
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
             <a href="#home" className="hover:text-[var(--text)]">
-              Top
+              Home
             </a>
             <a href="#projects" className="hover:text-[var(--text)]">
               Work

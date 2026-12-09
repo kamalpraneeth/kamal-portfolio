@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import {
-  BriefcaseBusiness,
   Command,
+  LayoutList,
   Menu,
   Moon,
   PauseCircle,
@@ -14,15 +14,18 @@ import {
 import { PORTFOLIO_PROFILE } from '@/data/portfolio';
 import { usePortfolioPrefs } from './ThemeProvider';
 
-const NAV_LINKS = [
+const PRIMARY_NAV = [
   { label: 'Home', href: '#home' },
-  { label: 'Domains', href: '#expertise' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Architecture', href: '#architecture' },
-  { label: 'Evidence', href: '#evidence' },
-  { label: 'Background', href: '#experience' },
-  { label: 'Certifications', href: '#certifications' },
+  { label: 'Work', href: '#projects' },
+  { label: 'Expertise', href: '#expertise' },
+  { label: 'About', href: '#experience' },
   { label: 'Contact', href: '#contact' },
+];
+
+const SECONDARY_NAV = [
+  { label: 'Inside the Systems (3D)', href: '#architecture' },
+  { label: 'Engineering Evidence', href: '#evidence' },
+  { label: 'Verified Certifications', href: '#certifications' },
 ];
 
 export function Navbar({
@@ -37,151 +40,185 @@ export function Navbar({
     toggleTheme,
     reducedMotion,
     toggleReducedMotion,
-    recruiterMode,
-    setRecruiterMode,
+    quickOverview,
+    setQuickOverview,
   } = usePortfolioPrefs();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/90">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/94">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+        {/* Personal Monogram & Name Brand */}
         <a
           href="#home"
           className="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-sm font-bold tracking-tight text-[var(--text)]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-solid)] font-mono-code text-xs text-[var(--accent)]">
-            BK
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-solid)] text-xs font-bold text-[var(--accent)]">
+            {PORTFOLIO_PROFILE.shortName}
           </span>
-          <span className="hidden whitespace-nowrap sm:inline">Engineering Universe</span>
+          <span className="hidden whitespace-nowrap sm:inline">{PORTFOLIO_PROFILE.name}</span>
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 xl:flex">
-          {NAV_LINKS.map((item) => (
+        {/* Minimal Primary Navigation */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          {PRIMARY_NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-hover)] hover:text-[var(--text)]"
+              className="rounded-full px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:text-[var(--accent)]"
             >
               {item.label}
             </a>
           ))}
-          <button
-            type="button"
-            onClick={onOpenResumeQuickView}
-            className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:bg-[var(--surface-hover)]"
+          <a
+            href={PORTFOLIO_PROFILE.resumeUrl}
+            download={PORTFOLIO_PROFILE.resumeFile}
+            className="ml-1 rounded-full border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-[var(--btn-primary-fg)]"
           >
             Resume
-          </button>
+          </a>
         </nav>
 
+        {/* Clean Action Utilities & Expandable Space Drawer */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onOpenCmdk}
-            title="Search portfolio (Ctrl+K)"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+            aria-label="Open command search"
+            title="Search destinations, systems, or stack (Ctrl+K)"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-3 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)]"
           >
             <Command className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="sr-only md:not-sr-only">Search</span>
-            <kbd
-              aria-hidden="true"
-              className="hidden rounded border border-[var(--border)] px-1 font-mono-code text-[10px] sm:inline"
-            >
-              Ctrl+K
-            </kbd>
+            <span className="hidden sm:inline">Search</span>
           </button>
 
           <button
             type="button"
-            onClick={() => setRecruiterMode(!recruiterMode)}
-            aria-pressed={recruiterMode}
-            title="Toggle fast recruiter summary view"
-            className={`hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-medium transition sm:inline-flex ${
-              recruiterMode
-                ? 'border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)]'
-                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text)]'
-            }`}
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-3 text-xs font-medium text-[var(--text)] transition hover:border-[var(--border-strong)]"
           >
-            <BriefcaseBusiness className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{recruiterMode ? '3D Universe' : 'Recruiter'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleReducedMotion}
-            aria-pressed={reducedMotion}
-            aria-label={reducedMotion ? 'Enable 3D & motion' : 'Reduce motion and pause 3D'}
-            title={reducedMotion ? 'Reduced motion ON' : 'Pause 3D & motion'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)]"
-          >
-            {reducedMotion ? (
-              <PlayCircle className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+            {menuOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <PauseCircle className="h-4 w-4" aria-hidden="true" />
+              <Menu className="h-4 w-4" aria-hidden="true" />
             )}
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)]"
-          >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Moon className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] xl:hidden"
-          >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            <span className="hidden sm:inline">Menu</span>
           </button>
         </div>
       </div>
 
-      {mobileOpen && (
-        <nav
-          aria-label="Mobile navigation"
-          className="border-t border-[var(--border)] bg-[var(--bg)] px-4 py-4 xl:hidden"
-        >
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)]"
-              >
-                {item.label}
-              </a>
-            ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenResumeQuickView();
-              }}
-              className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-left text-xs font-semibold text-[var(--accent)]"
-            >
-              Resume Quick View
-            </button>
-            <a
-              href={PORTFOLIO_PROFILE.resumeUrl}
-              download={PORTFOLIO_PROFILE.resumeFile}
-              onClick={() => setMobileOpen(false)}
-              className="rounded-lg bg-[var(--btn-primary-bg)] px-3 py-2 text-center text-xs font-semibold text-[var(--btn-primary-fg)]"
-            >
-              Download PDF
-            </a>
+      {/* Refined Expandable Drawer for Secondary Navigation & Preferences */}
+      {menuOpen && (
+        <div className="border-t border-[var(--border)] bg-[var(--bg-elev)]/98">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-5 py-6 sm:grid-cols-3 sm:px-8 lg:px-10">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                Primary Destinations
+              </p>
+              <nav aria-label="Expandable primary destinations" className="mt-3 flex flex-col gap-1.5">
+                {PRIMARY_NAV.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="py-1 text-sm font-medium text-[var(--text)] hover:text-[var(--accent)]"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onOpenResumeQuickView();
+                  }}
+                  className="py-1 text-left text-sm font-semibold text-[var(--accent)]"
+                >
+                  Resume Quick View &amp; PDF
+                </button>
+              </nav>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                Deep Dive Views
+              </p>
+              <nav aria-label="Secondary destinations" className="mt-3 flex flex-col gap-1.5">
+                {SECONDARY_NAV.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="py-1 text-sm text-[var(--text-secondary)] hover:text-[var(--accent)]"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                Experience Controls
+              </p>
+              <div className="mt-3 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuickOverview(!quickOverview);
+                    setMenuOpen(false);
+                  }}
+                  aria-pressed={quickOverview}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)]"
+                >
+                  <LayoutList className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                  {quickOverview ? 'Return to Cosmic View' : 'Quick Overview Mode'}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)]"
+                >
+                  {theme === 'dark' ? (
+                    <>
+                      <Sun className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                      Light Starlight Theme
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                      Deep Space Theme
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={toggleReducedMotion}
+                  aria-pressed={reducedMotion}
+                  aria-label={reducedMotion ? 'Enable 3D & motion' : 'Reduce motion and pause 3D'}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)]"
+                >
+                  {reducedMotion ? (
+                    <>
+                      <PlayCircle className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                      Enable 3D &amp; Motion
+                    </>
+                  ) : (
+                    <>
+                      <PauseCircle className="h-4 w-4" aria-hidden="true" />
+                      Reduce Motion / Pause 3D
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
           </div>
-        </nav>
+        </div>
       )}
     </header>
   );

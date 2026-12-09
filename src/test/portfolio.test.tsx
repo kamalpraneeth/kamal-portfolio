@@ -10,7 +10,7 @@ import {
   PROJECTS,
 } from '@/data/portfolio';
 import { PortfolioPrefsProvider } from '@/components/ThemeProvider';
-import { RecruiterView } from '@/components/RecruiterView';
+import { QuickOverview } from '@/components/QuickOverview';
 import { CommandPalette } from '@/components/CommandPalette';
 
 describe('Portfolio verified data integrity', () => {
@@ -21,6 +21,7 @@ describe('Portfolio verified data integrity', () => {
       expect(proj.githubUrl).toMatch(/^https:\/\/github\.com\/kamalpraneeth\//);
       expect(proj.liveDemoUrl).toMatch(/^https:\/\//);
       expect(proj.screenshots.length).toBeGreaterThanOrEqual(1);
+      expect(proj.planet.colorA).toMatch(/^#/);
     });
   });
 
@@ -31,7 +32,7 @@ describe('Portfolio verified data integrity', () => {
     expect(ekia?.tags.join(' ')).not.toMatch(/Terraform/i);
   });
 
-  it('covers all 8 expertise categories and 7 narrative chapters without percentage bars', () => {
+  it('covers all 8 expertise categories and 7 cosmic destinations', () => {
     expect(EXPERTISE_CATEGORIES).toHaveLength(8);
     expect(CHAPTERS).toHaveLength(7);
     expect(ARCHITECTURES.length).toBeGreaterThanOrEqual(3);
@@ -42,9 +43,10 @@ describe('Portfolio verified data integrity', () => {
     });
   });
 
-  it('contains no personal portrait, walking video, or human avatar references', () => {
+  it('contains zero personal portrait, walking video, or restricted branding terms', () => {
     expect('portraitUrl' in PORTFOLIO_PROFILE).toBe(false);
     expect(JSON.stringify(PORTFOLIO_PROFILE)).not.toMatch(/kamal-portrait|hero-walk/i);
+    expect(JSON.stringify(PORTFOLIO_PROFILE)).not.toMatch(/\brecruiter/i);
   });
 
   it('uses exact finalized resume PDF filename and path', () => {
@@ -80,18 +82,18 @@ describe('Ask KAI grounded responses & prompt injection security', () => {
   });
 });
 
-describe('Recruiter Mode & Command Palette UI behavior', () => {
-  it('renders Recruiter View without portrait image and supports exit toggle', () => {
+describe('Quick Overview & Command Palette UI behavior', () => {
+  it('renders Quick Overview without portrait image and supports exit toggle', () => {
     let exited = false;
     render(
       <PortfolioPrefsProvider>
-        <RecruiterView onExit={() => { exited = true; }} />
+        <QuickOverview onExit={() => { exited = true; }} />
       </PortfolioPrefsProvider>
     );
     expect(screen.getByText(PORTFOLIO_PROFILE.name)).toBeInTheDocument();
     expect(screen.getByText(/Five Verified Personal Projects/i)).toBeInTheDocument();
     expect(document.querySelectorAll('img')).toHaveLength(0);
-    fireEvent.click(screen.getByRole('button', { name: /Return to Engineering Universe/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Return to Cosmic Experience/i }));
     expect(exited).toBe(true);
   });
 

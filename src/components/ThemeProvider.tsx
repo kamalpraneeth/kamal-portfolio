@@ -9,8 +9,8 @@ interface PortfolioPrefsContextValue {
   toggleTheme: () => void;
   reducedMotion: boolean;
   toggleReducedMotion: () => void;
-  recruiterMode: boolean;
-  setRecruiterMode: (val: boolean) => void;
+  quickOverview: boolean;
+  setQuickOverview: (val: boolean) => void;
 }
 
 const PortfolioPrefsContext = createContext<PortfolioPrefsContextValue | null>(null);
@@ -40,7 +40,7 @@ function getInitialReducedMotion(): boolean {
 export function PortfolioPrefsProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [reducedMotion, setReducedMotion] = useState<boolean>(getInitialReducedMotion);
-  const [recruiterMode, setRecruiterMode] = useState(false);
+  const [quickOverview, setQuickOverview] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -81,8 +81,8 @@ export function PortfolioPrefsProvider({ children }: { children: React.ReactNode
         toggleTheme,
         reducedMotion,
         toggleReducedMotion,
-        recruiterMode,
-        setRecruiterMode,
+        quickOverview,
+        setQuickOverview,
       }}
     >
       {children}

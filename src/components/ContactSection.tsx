@@ -45,18 +45,18 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
       className="relative py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-6">
             <div>
-              <p className="font-mono-code text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
-                Chapter 07 · Contact
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                Destination 07 · Final Horizon
               </p>
               <h2
                 id="contact-heading"
                 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
               >
-                Ready for 2026 Engineering Teams
+                Exploring What&rsquo;s Next Together
               </h2>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                 Open to full-time roles across AI/ML Engineering, Generative AI, Full-Stack Software
@@ -193,7 +193,7 @@ export function ContactSection() {
                 maxLength={100}
                 value={senderName}
                 onChange={(e) => setSenderName(e.target.value)}
-                placeholder="Recruiter or Hiring Manager"
+                placeholder="Your name or organization"
                 className="mt-1.5 w-full border border-[var(--border)] bg-[var(--bg-elev)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)]"
               />
             </div>
