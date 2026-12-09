@@ -4,7 +4,7 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Sparkles } from 'lucide-react';
 import { CHAPTERS, PORTFOLIO_PROFILE, type ProjectScreenshot } from '@/data/portfolio';
-import { CosmicCanvas } from './CosmicCanvas';
+import { InfinityCanvas } from './InfinityCanvas';
 import { HeroSection } from './HeroSection';
 import { Navbar } from './Navbar';
 import { usePortfolioPrefs } from './ThemeProvider';
@@ -142,8 +142,8 @@ export function PortfolioApp() {
 
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      {/* Persistent Full-Screen Cosmic Deep-Space Horizon WebGL Environment */}
-      <CosmicCanvas
+      {/* Persistent Full-Screen Project Infinity Kinetic WebGL Environment */}
+      <InfinityCanvas
         theme={theme}
         reducedMotion={reducedMotion}
         active={!quickOverview}
@@ -158,10 +158,10 @@ export function PortfolioApp() {
         onOpenResumeQuickView={() => setResumeOpen(true)}
       />
 
-      {/* Orbital Destination Progress Indicator (Wide Desktop 2xl+) */}
+      {/* Spatial Chapter Progress Indicator (Wide Desktop 2xl+) */}
       {!quickOverview && (
         <aside
-          aria-label="Cosmic destination indicator"
+          aria-label="Section progression indicator"
           className="fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3 2xl:flex"
         >
           {CHAPTERS.map((ch) => (
@@ -232,7 +232,7 @@ export function PortfolioApp() {
               {PORTFOLIO_PROFILE.name} — {PORTFOLIO_PROFILE.title}
             </p>
             <p className="mt-0.5">
-              Next.js · TypeScript · Three.js Astronomical WebGL &amp; Tailwind CSS
+              Next.js · TypeScript · Three.js Interactive WebGL &amp; Tailwind CSS
             </p>
           </div>
           <div className="flex flex-wrap gap-4">

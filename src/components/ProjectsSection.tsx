@@ -1,7 +1,6 @@
 'use client';
 
 import React, { Suspense, lazy, useState } from 'react';
-import dynamic from 'next/dynamic';
 import {
   BookOpenCheck,
   ExternalLink,
@@ -15,12 +14,6 @@ import {
   type ProjectScreenshot,
 } from '@/data/portfolio';
 import { DeviceMockup3D } from './DeviceMockup3D';
-import { usePortfolioPrefs } from './ThemeProvider';
-
-const ProjectSolarSystem = dynamic(
-  () => import('./ProjectSolarSystem').then((m) => ({ default: m.ProjectSolarSystem })),
-  { ssr: false }
-);
 
 const CaseStudyModal = lazy(() =>
   import('./CaseStudyModal').then((m) => ({ default: m.CaseStudyModal }))
@@ -33,12 +26,11 @@ export function ProjectsSection({
   onInspectArchitecture: (archId: string) => void;
   onOpenLightbox: (shot: ProjectScreenshot, projectName: string) => void;
 }) {
-  const { theme, reducedMotion } = usePortfolioPrefs();
-  const [selectedPlanetId, setSelectedPlanetId] = useState(PROJECTS[0].id);
+  const [selectedProjectId, setSelectedProjectId] = useState(PROJECTS[0].id);
   const [activeCaseStudy, setActiveCaseStudy] = useState<PortfolioProject | null>(null);
 
-  const handlePlanetSelect = (id: string) => {
-    setSelectedPlanetId(id);
+  const handleProjectSelect = (id: string) => {
+    setSelectedProjectId(id);
     const el = document.getElementById(`project-${id}`);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -60,54 +52,54 @@ export function ProjectsSection({
             id="projects-heading"
             className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
           >
-            Five Planetary Systems of Engineering Work
+            Five Engineered Platforms &amp; Systems
           </h2>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Select any planetary system below to inspect its capabilities, real application
-            screenshots, live deployment, source repository, and full engineering case study.
+            Select any system below to explore its real application screenshots, architecture,
+            live deployment, source repository, and complete engineering case study.
           </p>
         </div>
 
-        {/* Interactive 3D Five-Planet Solar System Explorer */}
-        <div className="mt-10 overflow-hidden border-y border-[var(--border-strong)] bg-[var(--bg-elev)]/60">
-          <ProjectSolarSystem
-            selectedProjectId={selectedPlanetId}
-            onSelectProject={handlePlanetSelect}
-            theme={theme}
-            reducedMotion={reducedMotion}
-          />
-
-          {/* Conventional Accessible Planetary Navigation Strip */}
-          <div
-            role="tablist"
-            aria-label="Select a project planet"
-            className="flex flex-wrap justify-center gap-2 border-t border-[var(--border)] px-4 py-3.5"
-          >
-            {PROJECTS.map((p) => {
-              const isSelected = p.id === selectedPlanetId;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => handlePlanetSelect(p.id)}
-                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                    isSelected
-                      ? 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]'
-                      : 'border border-[var(--border)] bg-[var(--surface)]/80 text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text)]'
-                  }`}
-                >
+        {/* Interactive Exhibition System Index Strip */}
+        <div
+          role="tablist"
+          aria-label="Jump to engineered system"
+          className="mt-10 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5"
+        >
+          {PROJECTS.map((p, idx) => {
+            const isSelected = p.id === selectedProjectId;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => handleProjectSelect(p.id)}
+                className={`group flex flex-col justify-between rounded-xl border p-3.5 text-left transition ${
+                  isSelected
+                    ? 'border-[var(--accent)] bg-[var(--surface-solid)] shadow-lg'
+                    : 'border-[var(--border)] bg-[var(--surface)]/65 hover:border-[var(--border-strong)] hover:bg-[var(--surface)]'
+                }`}
+              >
+                <div className="flex w-full items-center justify-between gap-2">
+                  <span className="font-mono-code text-[11px] font-semibold text-[var(--text-muted)]">
+                    0{idx + 1}
+                  </span>
                   <span
-                    className="h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: p.planet.tint }}
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: p.exhibition.accent }}
                     aria-hidden="true"
                   />
+                </div>
+                <span className="mt-2 font-display text-sm font-bold text-[var(--text)]">
                   {p.shortName}
-                </button>
-              );
-            })}
-          </div>
+                </span>
+                <span className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                  {p.exhibition.disciplineLabel}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Full-Width Spatial Exhibitions for All Five Systems */}
@@ -115,7 +107,7 @@ export function ProjectsSection({
           {PROJECTS.map((project, index) => {
             const isFlagship = project.tier === 'flagship';
             const reverseDesktop = index % 2 === 1;
-            const isHighlighted = project.id === selectedPlanetId;
+            const isHighlighted = project.id === selectedProjectId;
 
             return (
               <article
@@ -135,10 +127,12 @@ export function ProjectsSection({
                     <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
                       <span
                         className="h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: project.planet.tint }}
+                        style={{ backgroundColor: project.exhibition.accent }}
                         aria-hidden="true"
                       />
-                      <span className="text-[var(--accent)]">{project.planet.planetLabel}</span>
+                      <span className="text-[var(--accent)]">
+                        {project.exhibition.disciplineLabel}
+                      </span>
                       <span aria-hidden="true" className="text-[var(--border-strong)]">
                         ·
                       </span>

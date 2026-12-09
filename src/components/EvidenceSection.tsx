@@ -28,7 +28,7 @@ export function EvidenceSection({
           </h2>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             Every test count, benchmark score, and infrastructure claim includes its exact source
-            file and evaluation scope—distinguishing ephemeral AWS verification from free-tier live
+            file and evaluation scope—distinguishing ephemeral AWS verification from managed live
             deployments.
           </p>
         </div>

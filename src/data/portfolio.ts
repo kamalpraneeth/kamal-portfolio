@@ -55,14 +55,9 @@ export interface CaseStudyDetail {
   evalScope: string;
 }
 
-export interface PlanetVisualSpec {
-  textureKind: 'earth' | 'moon';
-  tint: string;
-  atmosphere: string;
-  hasRing: boolean;
-  ringColor: string;
-  orbitRadius: number;
-  planetLabel: string;
+export interface ExhibitionSpec {
+  accent: string;
+  disciplineLabel: string;
 }
 
 export interface PortfolioProject {
@@ -86,7 +81,7 @@ export interface PortfolioProject {
   screenshots: readonly ProjectScreenshot[];
   caseStudy: CaseStudyDetail;
   architectureKey: string;
-  planet: PlanetVisualSpec;
+  exhibition: ExhibitionSpec;
 }
 
 export type ArchNodeKind = 'service' | 'database' | 'ai' | 'infra';
@@ -133,13 +128,13 @@ export interface TargetRoleItem {
 }
 
 export const CHAPTERS = [
-  { id: 'home', code: '01', label: 'Cosmic Horizon' },
-  { id: 'expertise', code: '02', label: 'Engineering Galaxy' },
-  { id: 'projects', code: '03', label: 'Project Solar System' },
-  { id: 'architecture', code: '04', label: 'Inside the Systems' },
+  { id: 'home', code: '01', label: 'Infinity Horizon' },
+  { id: 'expertise', code: '02', label: 'Engineering Systems' },
+  { id: 'projects', code: '03', label: 'Selected Work' },
+  { id: 'architecture', code: '04', label: 'System Architecture' },
   { id: 'evidence', code: '05', label: 'Engineering Evidence' },
-  { id: 'experience', code: '06', label: 'Professional Journey' },
-  { id: 'contact', code: '07', label: 'Final Horizon' },
+  { id: 'experience', code: '06', label: 'Experience & Education' },
+  { id: 'contact', code: '07', label: 'Direct Connect' },
 ] as const;
 
 export const PORTFOLIO_PROFILE = {
@@ -362,10 +357,10 @@ export const EXPERTISE_CATEGORIES: readonly ExpertiseCategory[] = [
     title: 'Cloud & DevOps',
     shortTitle: 'Cloud & DevOps',
     summary:
-      'Terraform IaC cloud provisioning, Docker containerization, Kubernetes kind/Helm validation, CI/CD gates, and free-tier cloud operations.',
+      'Terraform IaC cloud provisioning, Docker containerization, Kubernetes kind/Helm validation, CI/CD gates, and managed cloud operations.',
     spotlight: 'AWS (Terraform 39 Resources) · Docker · Kubernetes (kind/Helm) · GitHub Actions · LocalStack 3.8',
     proof:
-      'Provisioned & ephemerally verified 39 Terraform 1.11.2 AWS resources across 10 services in PredictIQ (11/11 checks, cleanly destroyed with 0 orphans) + LocalStack 3.8 CI + $0/mo Render/Vercel/Neon production hosting.',
+      'Provisioned & ephemerally verified 39 Terraform 1.11.2 AWS resources across 10 services in PredictIQ (11/11 checks, cleanly destroyed with 0 orphans) + LocalStack 3.8 CI + cloud Render/Vercel/Neon production hosting.',
     projects: ['PredictIQ', 'EKIA', 'P2P & Payroll Platform'],
     skills: ['Terraform 1.11.2', 'AWS (VPC/EC2/RDS/S3/ECR/Lambda)', 'LocalStack 3.8', 'Docker', 'Kubernetes & Helm', 'GitHub Actions'],
     color: '#cbd5e1',
@@ -434,12 +429,12 @@ export const PROJECTS: readonly PortfolioProject[] = [
       'Multi-tenant user-owned dataset workspaces isolated cleanly from [SYNTHETIC DEMO] and public benchmark suites (IBM Telco, UCI Retail, WDBC).',
       'Four ML pipelines with SHAP TreeExplainer/LinearExplainer: Churn Classification (XGBoost 0.8391 test ROC-AUC), 5-Model TimeSeriesSplit Sales Forecasting, RFM K-Means Segmentation, and Isolation Forest Anomaly Detection (0.9318 WDBC ROC-AUC).',
       'Compiled Power BI Desktop (.pbix + .pbip TMDL) semantic model featuring 11 VertiPaq tables, 8 star relationships, 62 DAX measures, and 5 report pages.',
-      'Terraform 1.11.2 AWS stack (39 resources across 10 AWS services) ephemerally provisioned and destroyed cleanly to 0 orphans, paired with LocalStack 3.8 & kind/Calico/Helm CI and $0/mo Render + Neon live deployment.',
+      'Terraform 1.11.2 AWS stack (39 resources across 10 AWS services) ephemerally provisioned and destroyed cleanly to 0 orphans, paired with LocalStack 3.8 & kind/Calico/Helm CI and managed Render + Neon live hosting.',
     ],
     githubUrl: 'https://github.com/kamalpraneeth/predictiq-cloud-analytics-mlops',
     liveDemoUrl: 'https://predictiq-cloud-analytics.onrender.com',
     liveDemoNote:
-      'Live demo hosted on Render Free + Neon PG16 (~30–50s initial wake on cold start). Verified /api/v1/health & /api/v1/auth/demo active.',
+      'Cloud-hosted live demo on Render + Neon PG16 (~30–50s initial container wake on cold start). Verified /api/v1/health & /api/v1/auth/demo active.',
     apiDocsUrl: 'https://predictiq-cloud-analytics.onrender.com/docs',
     tags: [
       'Python 3.12',
@@ -527,19 +522,14 @@ export const PROJECTS: readonly PortfolioProject[] = [
       testingStrategy:
         '52 backend Pytest functions across ML, MLOps, RAG, ETL/SQL, Power BI artifacts, and enterprise security; 5 frontend Vitest unit tests; LocalStack 3.8 + kind/Calico/Helm verification workflows in GitHub Actions.',
       deploymentArchitecture:
-        'Public live app deployed on Render Free + Neon PostgreSQL 16 (zero monthly cost). AWS infrastructure (VPC, EC2 t3.micro, RDS PG16, ECR, S3, Lambda, CloudWatch, Budgets) defined in Terraform 1.11.2, verified ephemerally, and destroyed completely.',
+        'Public live app hosted on Render + Neon PostgreSQL 16. AWS infrastructure (VPC, EC2 t3.micro, RDS PG16, ECR, S3, Lambda, CloudWatch, Budgets) defined in Terraform 1.11.2, verified ephemerally, and destroyed completely.',
       evalScope:
         'IBM Telco (7,043 rows): XGBoost 0.8391 test ROC-AUC, RandomForest 0.8405; WDBC (397 rows): Isolation Forest 0.9318 ROC-AUC; Live Groq NL-to-SQL check passed across 5 business domains (0.9778 grounded score). All public benchmarks kept strictly separate from synthetic demo data.',
     },
     architectureKey: 'predictiq-platform',
-    planet: {
-      textureKind: 'earth',
-      tint: '#dceafe',
-      atmosphere: '#a7c7e7',
-      hasRing: true,
-      ringColor: '#cbd5e1',
-      orbitRadius: 2.3,
-      planetLabel: 'PredictIQ',
+    exhibition: {
+      accent: '#dceafe',
+      disciplineLabel: 'Predictive ML · Cloud & BI',
     },
   },
   {
@@ -565,7 +555,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     githubUrl: 'https://github.com/kamalpraneeth/enterprise-knowledge-intelligence-assistant',
     liveDemoUrl: 'https://enterprise-knowledge-intelligence-a.vercel.app',
     liveDemoNote:
-      'Instant no-sign-up Demo Session hosted on Vercel Hobby + Render Free + Neon PG16 (~30–50s Render wake on cold start). Zero AWS / zero Terraform.',
+      'Instant no-sign-up Demo Session hosted on Vercel + Render + Neon PG16 (~30–50s container wake on cold start). Zero AWS / zero Terraform.',
     apiDocsUrl: 'https://ekia-backend.onrender.com/docs',
     tags: [
       'Python 3.12',
@@ -620,7 +610,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
       },
       {
         src: '/assets/projects/ekia/06-settings-quotas.webp',
-        title: 'RBAC Clearance & Free-Tier Quota Guardrails',
+        title: 'RBAC Clearance & Daily Quota Guardrails',
         caption: 'Demo clearance enforcement (PUBLIC) and persistent UTC daily token/request budgets in Neon Postgres.',
         tag: 'Security',
       },
@@ -634,7 +624,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
         'Configured automatic HTTP 429 provider failover from openai/gpt-oss-120b to qwen/qwen3.8-27b paired with Neon-persisted daily token budgets.',
       ],
       technicalChallenges: [
-        'Preventing free-tier Render memory OOM (512 MB cap) while running heavy PyTorch/transformer sentence libs: solved by delegating neural embeddings to Gemini API and slimming runtime to 150.07 MB peak RSS.',
+        'Preventing container memory OOM (512 MB cap) while running heavy PyTorch/transformer sentence libs: solved by delegating neural embeddings to Gemini API and slimming runtime to 150.07 MB peak RSS.',
         'Keeping strict honesty on lexical groundedness (~81.8% substring recall) because semantic paraphrases are accurate even when exact surface strings differ.',
       ],
       securityImplementation:
@@ -642,19 +632,14 @@ export const PROJECTS: readonly PortfolioProject[] = [
       testingStrategy:
         '83 Pytest tests (88% coverage) using isolated sqlite+aiosqlite mocks separate from real pgvector Postgres 16 Alembic/retrieval CI checks and 15-question independent v3_unseen live benchmark + 9 Playwright E2E journeys.',
       deploymentArchitecture:
-        '100% $0/month architecture: Next.js frontend on Vercel Hobby, FastAPI + LangGraph API on Render Free, Neon PostgreSQL 16 + pgvector, Groq Cloud Free Tier LLM, Google Gemini API Free Tier embeddings. Explicitly uses zero AWS or Terraform.',
+        'Next.js frontend on Vercel, FastAPI + LangGraph API on Render, Neon PostgreSQL 16 + pgvector, Groq Cloud LLM, and Google Gemini neural embeddings. Explicitly uses zero AWS or Terraform.',
       evalScope:
         'Evaluated on v3_unseen (15 questions: 11 answerable QA + 4 adversarial/ACL refusals across 5 company policy documents): 15/15 pass, 100% retrieval hit rate, 100% citation validity, 4/4 refusal defense. Not a general-domain LLM accuracy benchmark.',
     },
     architectureKey: 'ekia-rag',
-    planet: {
-      textureKind: 'moon',
-      tint: '#8ab4e8',
-      atmosphere: '#60a5fa',
-      hasRing: true,
-      ringColor: '#a7c7e7',
-      orbitRadius: 3.6,
-      planetLabel: 'EKIA',
+    exhibition: {
+      accent: '#8ab4e8',
+      disciplineLabel: 'Generative & Agentic AI',
     },
   },
   {
@@ -722,14 +707,9 @@ export const PROJECTS: readonly PortfolioProject[] = [
       evalScope: '9/9 FastAPI gateway unit & integration tests passed; live /api/v1/tickets/intake verified HTTP 200 in production.',
     },
     architectureKey: 'servicenow-aiops',
-    planet: {
-      textureKind: 'earth',
-      tint: '#6ee7b7',
-      atmosphere: '#34d399',
-      hasRing: false,
-      ringColor: '#34d399',
-      orbitRadius: 4.9,
-      planetLabel: 'ServiceNow AIOps',
+    exhibition: {
+      accent: '#6ee7b7',
+      disciplineLabel: 'Enterprise Automation',
     },
   },
   {
@@ -754,7 +734,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     ],
     githubUrl: 'https://github.com/kamalpraneeth/ai-support-platform',
     liveDemoUrl: 'https://ai-support-platform-2xnp.onrender.com',
-    liveDemoNote: 'Live interactive ticket intake UI & REST API running on Render Free (/health & POST /ticket verified HTTP 200).',
+    liveDemoNote: 'Live interactive ticket intake UI & REST API running on Render (/health & POST /ticket verified HTTP 200).',
     tags: [
       'Python 3.11+',
       'FastAPI',
@@ -799,18 +779,13 @@ export const PROJECTS: readonly PortfolioProject[] = [
       testingStrategy:
         'Recorded suite executed 192 passing Pytest cases (2 skipped when local KB directory absent) covering classifier, DistilBERT fine-tuning hooks, evaluation, RAG, Responsible AI, and API endpoints; CI runs flake8 & pytest.',
       deploymentArchitecture:
-        'Containerized via Dockerfile (PyTorch/OpenCV compatible) and hosted live on Render Free with SQLite persistence.',
+        'Containerized via Dockerfile (PyTorch/OpenCV compatible) and hosted live on Render with SQLite persistence.',
       evalScope: '192 passed, 2 skipped in pytest_output.txt. Heuristic evaluation explicitly documented as safety guardrails rather than semantic hallucination proof.',
     },
     architectureKey: 'predictiq-ml',
-    planet: {
-      textureKind: 'moon',
-      tint: '#d8dee9',
-      atmosphere: '#cbd5e1',
-      hasRing: false,
-      ringColor: '#a7c7e7',
-      orbitRadius: 6.2,
-      planetLabel: 'AI Support Platform',
+    exhibition: {
+      accent: '#d8dee9',
+      disciplineLabel: 'Applied Multimodal AI',
     },
   },
   {
@@ -836,7 +811,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
     githubUrl: 'https://github.com/kamalpraneeth/p2p-payroll-platform',
     liveDemoUrl: 'https://p2p-payroll-platform.vercel.app',
     liveDemoNote:
-      'Live Ledger Console UI on Vercel. Procurement (/api/purchase-orders), Invoice (/api/invoices), and Employees (/api/employees) return HTTP 200 when awake (Render Free sleeps idle services; unmapped GET /api/payroll & /actuator/health return 500 because Spring Boot Actuator is omitted and PayrollController maps POST /api/payroll/run & GET /api/payroll/{id}/payslips).',
+      'Live Ledger Console UI on Vercel. Procurement (/api/purchase-orders), Invoice (/api/invoices), and Employees (/api/employees) return HTTP 200 when awake (idle Render containers sleep briefly; GET /api/payroll is omitted because PayrollController maps POST /api/payroll/run & GET /api/payroll/{id}/payslips).',
     tags: [
       'Java 17',
       'Spring Boot 3.x',
@@ -876,18 +851,13 @@ export const PROJECTS: readonly PortfolioProject[] = [
       testingStrategy:
         '48 Maven unit and Spring Boot integration tests (16 per microservice) verified via GitHub Actions matrix CI alongside React frontend TypeScript/Vite build gates.',
       deploymentArchitecture:
-        'Ledger Console on Vercel; three Spring Boot Docker containers on Render Free (sleep after inactivity) plus Swagger UI (/swagger-ui.html) and local Docker Compose orchestration.',
+        'Ledger Console on Vercel; three Spring Boot Docker containers on Render (sleep after inactivity) plus Swagger UI (/swagger-ui.html) and local Docker Compose orchestration.',
       evalScope: '48 backend tests defined (16 per service) + frontend Vite production build verified in GitHub Actions.',
     },
     architectureKey: 'fullstack-microservices',
-    planet: {
-      textureKind: 'moon',
-      tint: '#94a3b8',
-      atmosphere: '#a7c7e7',
-      hasRing: true,
-      ringColor: '#a7c7e7',
-      orbitRadius: 7.5,
-      planetLabel: 'P2P & Payroll',
+    exhibition: {
+      accent: '#94a3b8',
+      disciplineLabel: 'Distributed Java Services',
     },
   },
 ];
@@ -922,10 +892,10 @@ export const ARCHITECTURES: readonly ArchitectureGraph[] = [
     id: 'ekia-rag',
     tabLabel: 'EKIA (Hybrid RAG)',
     title: 'EKIA — Permission-Aware Hybrid RAG & 6-Node LangGraph Architecture',
-    subtitle: '100% $0/mo Vercel Hobby + Render Free + Neon PG16 stack (zero AWS / zero Terraform).',
+    subtitle: 'Cloud deployment on Vercel + Render + Neon PG16 (zero AWS / zero Terraform).',
     flow: 'Next.js 16.5 SSE → PyJWT & 4-Tier ACL → LangGraph Router + HITL → Gemini 768d Embeddings → pgvector HNSW + GIN RRF → Groq LLM → Citation Guardrail',
     nodes: [
-      { id: 'query', label: 'Next.js 16.5 SSE', sub: 'Vercel Hobby Client', layer: 'Service · UI', kind: 'service', desc: 'Streaming Q&A workspace, demo clearance badge, and clickable [Source N] citation drawers.', tech: ['Next.js 16.5', 'TypeScript', 'SSE'], pos3d: [-4.6, 0.2, 0.8], pos2d: [40, 110], color: '#a7c7e7' },
+      { id: 'query', label: 'Next.js 16.5 SSE', sub: 'Vercel Edge Client', layer: 'Service · UI', kind: 'service', desc: 'Streaming Q&A workspace, demo clearance badge, and clickable [Source N] citation drawers.', tech: ['Next.js 16.5', 'TypeScript', 'SSE'], pos3d: [-4.6, 0.2, 0.8], pos2d: [40, 110], color: '#a7c7e7' },
       { id: 'auth', label: 'PyJWT + 4-Tier ACL', sub: 'SQL Pre-Filtering', layer: 'Infrastructure · Security', kind: 'infra', desc: 'Enforces clearance (public..restricted) and Neon-backed UTC daily request/token quota limits.', tech: ['PyJWT', '4-Tier ACL', 'Quota Guard'], pos3d: [-2.6, 0.9, 0.1], pos2d: [200, 110], color: '#94a3b8' },
       { id: 'router', label: 'LangGraph Router', sub: '6-Node + HITL', layer: 'AI Model · Orchestration', kind: 'ai', desc: 'Detects prompt injection, routes retrieval vs tools, and supports Human-in-the-Loop approvals.', tech: ['LangGraph', 'HITL', 'Injection Guard'], pos3d: [-0.8, 0.1, -0.7], pos2d: [365, 110], color: '#60a5fa' },
       { id: 'emb', label: 'Gemini 768d Emb', sub: 'gemini-embedding-001', layer: 'AI Model · Embeddings', kind: 'ai', desc: 'Task-typed dense query/document embeddings lifting paraphrase similarity by +384%.', tech: ['Gemini 768d', 'LRU Cache'], pos3d: [1.0, 1.4, 0.6], pos2d: [535, 42], color: '#60a5fa' },
@@ -1029,11 +999,11 @@ export const ENGINEERING_EVIDENCE: readonly EvidenceCard[] = [
   {
     id: 'cloud-honesty',
     category: 'Cloud & Kubernetes Honesty',
-    headline: '39 AWS Resources (Torn Down) + $0 Live',
+    headline: '39 AWS Resources Verified & Cleaned',
     detail:
-      'PredictIQ provisioned 39 Terraform 1.11.2 AWS resources across 10 services, passed 11/11 live health checks & 32/32 load checks, then executed terraform destroy (0 orphans). Public demos run at $0/mo on Render Free, Vercel Hobby & Neon PG16.',
+      'PredictIQ provisioned 39 Terraform 1.11.2 AWS resources across 10 services, passed 11/11 live health checks & 32/32 load checks, then executed terraform destroy (0 orphans). Live public demos run cleanly on Render, Vercel & Neon PG16.',
     source: 'PredictIQ AWS_VERIFICATION.md & EKIA_FINAL_COMPLETION_REPORT.md',
-    sampleScope: 'Ephemeral AWS proof vs CI LocalStack 3.8 + kind K8s vs live $0 hosting',
+    sampleScope: 'Ephemeral AWS proof vs CI LocalStack 3.8 + kind K8s vs live cloud hosting',
     proofImg: '/assets/projects/predictiq/08-ci-k8s-terraform.webp',
     proofLabel: 'Inspect K8s & LocalStack CI',
     tags: ['Terraform AWS (39 Res)', 'LocalStack 3.8', 'kind + Helm + Prometheus'],

@@ -9,9 +9,12 @@ import {
   PauseCircle,
   PlayCircle,
   Sun,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import { PORTFOLIO_PROFILE } from '@/data/portfolio';
+import { toggleAmbientAudio } from '@/lib/ambientAudio';
 import { usePortfolioPrefs } from './ThemeProvider';
 
 const PRIMARY_NAV = [
@@ -44,6 +47,13 @@ export function Navbar({
     setQuickOverview,
   } = usePortfolioPrefs();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [audioEnabled, setAudioEnabled] = useState(false);
+
+  const handleToggleAudio = () => {
+    const next = !audioEnabled;
+    const active = toggleAmbientAudio(next);
+    setAudioEnabled(active);
+  };
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/94">
@@ -174,7 +184,7 @@ export function Navbar({
                   className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)]"
                 >
                   <LayoutList className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                  {quickOverview ? 'Return to Cosmic View' : 'Quick Overview Mode'}
+                  {quickOverview ? 'Return to 3D View' : 'Quick Overview Mode'}
                 </button>
 
                 <button
@@ -186,12 +196,12 @@ export function Navbar({
                   {theme === 'dark' ? (
                     <>
                       <Sun className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                      Light Starlight Theme
+                      Light Slate Theme
                     </>
                   ) : (
                     <>
                       <Moon className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                      Deep Space Theme
+                      Obsidian Night Theme
                     </>
                   )}
                 </button>
@@ -212,6 +222,26 @@ export function Navbar({
                     <>
                       <PauseCircle className="h-4 w-4" aria-hidden="true" />
                       Reduce Motion / Pause 3D
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleToggleAudio}
+                  aria-pressed={audioEnabled}
+                  aria-label={audioEnabled ? 'Mute ambient soundscape' : 'Enable subtle ambient soundscape'}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)]"
+                >
+                  {audioEnabled ? (
+                    <>
+                      <Volume2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                      Ambient Audio: On
+                    </>
+                  ) : (
+                    <>
+                      <VolumeX className="h-4 w-4" aria-hidden="true" />
+                      Ambient Audio: Muted
                     </>
                   )}
                 </button>
