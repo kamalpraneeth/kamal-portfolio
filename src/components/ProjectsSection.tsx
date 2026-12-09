@@ -15,7 +15,11 @@ import {
   type ProjectScreenshot,
 } from '@/data/portfolio';
 import { DeviceMockup3D } from './DeviceMockup3D';
+import { useWebGLSupport } from '@/lib/webgl';
+import { usePortfolioPrefs } from './ThemeProvider';
+import { WebGLErrorBoundary } from './WebGLErrorBoundary';
 
+const ProjectShowroom3D = lazy(() => import('./ProjectShowroom3D'));
 const CaseStudyModal = lazy(() =>
   import('./CaseStudyModal').then((m) => ({ default: m.CaseStudyModal }))
 );
@@ -27,6 +31,8 @@ export function ProjectsSection({
   onInspectArchitecture: (archId: string) => void;
   onOpenLightbox: (shot: ProjectScreenshot, projectName: string) => void;
 }) {
+  const { theme, reducedMotion } = usePortfolioPrefs();
+  const webglReady = useWebGLSupport();
   const [selectedProjectId, setSelectedProjectId] = useState(PROJECTS[0].id);
   const [viewAll, setViewAll] = useState(false);
   const [activeCaseStudy, setActiveCaseStudy] = useState<PortfolioProject | null>(null);
@@ -75,6 +81,28 @@ export function ProjectsSection({
             )}
           </button>
         </div>
+
+        {/* 3D Suspended Project Exhibition Showroom Floor & Displays (Reference Image 2 Bottom) */}
+        {webglReady && !reducedMotion && (
+          <div className="holo-glass mt-8 overflow-hidden rounded-2xl">
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2 font-mono-code text-[11px] text-[var(--accent)]">
+              <span>EXHIBITION_SHOWROOM // CLICK ANY FLOATING DISPLAY OR TAB TO FOCUS</span>
+              <span>{selectedProject.shortName.toUpperCase()}</span>
+            </div>
+            <WebGLErrorBoundary fallback={null}>
+              <Suspense fallback={null}>
+                <ProjectShowroom3D
+                  selectedProjectId={selectedProjectId}
+                  onSelectProject={(id) => {
+                    setSelectedProjectId(id);
+                    setViewAll(false);
+                  }}
+                  theme={theme}
+                />
+              </Suspense>
+            </WebGLErrorBoundary>
+          </div>
+        )}
 
         {/* Floating Holographic Pedestal Selector Strip (Interactive Perspective Exhibition) */}
         <div

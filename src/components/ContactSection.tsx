@@ -324,19 +324,61 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Translucent Holographic Console Inquiry Terminal */}
-          <div className="lg:col-span-7">
+          {/* Translucent Holographic Console Inquiry Terminal (Matches Reference 4 Bottom-Center) */}
+          <div className="relative lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
               aria-label="Direct inquiry contact form"
-              className="holo-glass relative space-y-4 overflow-hidden rounded-2xl p-6 sm:p-7"
+              className="holo-glass relative space-y-4 overflow-hidden rounded-2xl border border-[var(--border-strong)] p-6 shadow-[0_0_38px_rgba(0,229,255,0.12)] sm:p-7"
             >
-              {/* Subtle Illuminated Holographic Top Scanline & Edge */}
+              {/* Subtle Illuminated Holographic Top Scanline, Corner Brackets & Orbital Reticle */}
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent"
               />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3 top-3 h-4 w-4 border-l-2 border-t-2 border-[var(--accent)]/60"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-3 top-3 h-4 w-4 border-r-2 border-t-2 border-[var(--accent)]/60"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b-2 border-l-2 border-[var(--accent)]/45"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b-2 border-r-2 border-[var(--accent)]/45"
+              />
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 180 180"
+                className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 opacity-20"
+              >
+                <circle
+                  cx="90"
+                  cy="90"
+                  r="66"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeDasharray="8 6"
+                  className="text-[var(--accent)]"
+                />
+                <circle
+                  cx="90"
+                  cy="90"
+                  r="48"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  strokeDasharray="14 8"
+                  className="text-[var(--accent-ice)]"
+                />
+              </svg>
               {!reducedMotion && (
                 <span
                   aria-hidden="true"
@@ -344,7 +386,7 @@ export function ContactSection() {
                 />
               )}
 
-              <div className="flex items-center justify-between gap-2">
+              <div className="relative flex items-center justify-between gap-2">
                 <div>
                   <h3 className="font-display text-lg font-bold text-[var(--text)]">
                     Direct Communication Terminal
@@ -353,7 +395,8 @@ export function ContactSection() {
                     Send your message directly below—no external email client required.
                   </p>
                 </div>
-                <span className="hidden rounded border border-[var(--border-strong)] px-2 py-0.5 font-mono-code text-[10px] text-[var(--accent)] sm:inline-block">
+                <span className="hidden items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--bg)]/70 px-2.5 py-1 font-mono-code text-[10px] text-[var(--accent)] sm:inline-flex">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   SIGNAL_READY
                 </span>
               </div>
@@ -515,7 +558,7 @@ export function ContactSection() {
                   <TransmissionParticleStream active={!reducedMotion} />
                   <div
                     role="status"
-                    className="flex items-start gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-300"
+                    className="flex items-start gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-[var(--accent-emerald)]"
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{successMessage}</span>

@@ -4,12 +4,46 @@ import React, { useEffect, useRef } from 'react';
 import type * as ThreeNS from 'three';
 import { AI_PROCESSOR_LAYERS } from '@/data/portfolio';
 import type { ThemeMode } from './ThemeProvider';
-import { createHoloGlassShaderMaterial, createHoloStudioEnv } from '@/lib/hologramMaterials';
+
+function createWingHudTexture(THREE: typeof ThreeNS, side: 'left' | 'right', activeLayerName: string) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 320;
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = 'rgba(6, 18, 34, 0.88)';
+  ctx.fillRect(0, 0, 256, 320);
+
+  ctx.strokeStyle = 'rgba(0, 229, 255, 0.45)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(4, 4, 248, 312);
+
+  ctx.fillStyle = '#00e5ff';
+  ctx.font = '700 13px ui-monospace, monospace';
+  ctx.fillText(side === 'left' ? 'NEURAL_MATRIX // IN' : 'EVAL_STREAM // OUT', 16, 30);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 16px system-ui, sans-serif';
+  ctx.fillText(activeLayerName.slice(0, 22), 16, 62);
+
+  // Subtle horizontal signal bars (architectural telemetry)
+  for (let i = 0; i < 6; i++) {
+    const y = 92 + i * 32;
+    ctx.fillStyle = 'rgba(120, 232, 255, 0.14)';
+    ctx.fillRect(16, y, 224, 14);
+    ctx.fillStyle = i % 2 === 0 ? '#00e5ff' : '#8b5cf6';
+    ctx.fillRect(16, y, 65 + ((i * 37) % 145), 14);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
 
 /**
- * Environment 02 Three.js Canvas — Exploded Layered Holographic AI Processor & Projection Pedestal
- * Recreates Reference Image 2 (left + center): hexagonal graphite laboratory deck,
- * upward cyan projection beam, 6 suspended holographic processor wafers, and rising data pulses.
+ * Environment 02 Three.js Canvas — Holographic AI Intelligence Laboratory
+ * Uses Blender ai-lab.glb beveled projection pedestal, emitter collar,
+ * 6 stacked beveled crystal-silicon processor wafers, and flanking curved transparent HUD wings.
  */
 export default function AiProcessor3D({
   activeLayerIdx,
@@ -41,217 +75,284 @@ export default function AiProcessor3D({
     const bootWebGL = () => {
       if (booted || disposed) return;
       booted = true;
-      import('three').then((THREE) => {
-      if (disposed || !hostRef.current) return;
-      const w = container.clientWidth || 560;
-      const h = container.clientHeight || 420;
-      const isDark = theme === 'dark';
+      Promise.all([
+        import('three'),
+        import('three/examples/jsm/loaders/GLTFLoader.js'),
+        import('three/examples/jsm/environments/RoomEnvironment.js'),
+      ]).then(([THREE, { GLTFLoader }, { RoomEnvironment }]) => {
+        if (disposed || !hostRef.current) return;
+        const w = container.clientWidth || 560;
+        const h = container.clientHeight || 420;
+        const isDark = theme === 'dark';
 
-      let renderer: ThreeNS.WebGLRenderer;
-      try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-      } catch {
-        return;
-      }
+        let renderer: ThreeNS.WebGLRenderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            antialias: true,
+            alpha: true,
+            powerPreference: 'high-performance',
+          });
+        } catch {
+          return;
+        }
 
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
-      renderer.setSize(w, h);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      container.innerHTML = '';
-      container.appendChild(renderer.domElement);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+        renderer.setSize(w, h);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        container.innerHTML = '';
+        container.appendChild(renderer.domElement);
 
-      const scene = new THREE.Scene();
-      const envTex = createHoloStudioEnv(THREE, isDark);
-      scene.environment = envTex;
+        const scene = new THREE.Scene();
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const roomEnv = pmrem.fromScene(new RoomEnvironment(), 0.04);
+        scene.environment = roomEnv.texture;
+        scene.environmentIntensity = isDark ? 0.75 : 0.6;
 
-      const camera = new THREE.PerspectiveCamera(44, w / Math.max(1, h), 0.1, 60);
-      camera.position.set(0.3, 1.65, 6.8);
-      camera.lookAt(0, 0.25, 0);
+        const camera = new THREE.PerspectiveCamera(44, w / Math.max(1, h), 0.1, 60);
+        camera.position.set(0.25, 1.55, 7.6);
+        camera.lookAt(0, 0.2, 0);
 
-      scene.add(new THREE.DirectionalLight(0xffffff, isDark ? 2.0 : 1.5).translateX(4).translateY(6).translateZ(5));
-      const beamLight = new THREE.PointLight(0x00e5ff, isDark ? 5.2 : 2.2, 14);
-      beamLight.position.set(0, -1.2, 0.8);
-      scene.add(beamLight);
-
-      const lab = new THREE.Group();
-      scene.add(lab);
-
-      // Laboratory Hexagonal Graphite Projection Deck
-      const deckGeo = new THREE.CylinderGeometry(2.05, 2.35, 0.26, 6);
-      const deckMat = new THREE.MeshStandardMaterial({
-        color: isDark ? 0x101820 : 0x1e293b,
-        metalness: 0.9,
-        roughness: 0.24,
-      });
-      const deck = new THREE.Mesh(deckGeo, deckMat);
-      deck.position.y = -1.85;
-      lab.add(deck);
-
-      const emitterMat = new THREE.MeshBasicMaterial({
-        color: isDark ? 0x00e5ff : 0x0284c7,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.85,
-      });
-      const emitterRing = new THREE.Mesh(new THREE.RingGeometry(1.12, 1.48, 48), emitterMat);
-      emitterRing.rotation.x = -Math.PI / 2;
-      emitterRing.position.y = -1.7;
-      lab.add(emitterRing);
-
-      // Upward Projection Beam Cone
-      const beamMat = new THREE.MeshBasicMaterial({
-        color: isDark ? 0x00e5ff : 0x0284c7,
-        transparent: true,
-        opacity: isDark ? 0.085 : 0.06,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      });
-      const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.15, 1.3, 3.85, 32, 1, true), beamMat);
-      beam.position.y = 0.22;
-      lab.add(beam);
-
-      // 6 Suspended Layered Holographic Circuit Wafers
-      const wafers: Array<{
-        group: ThreeNS.Group;
-        mat: ReturnType<typeof createHoloGlassShaderMaterial>;
-        edgeMat: ThreeNS.LineBasicMaterial;
-      }> = [];
-      const layerCount = AI_PROCESSOR_LAYERS.length;
-
-      AI_PROCESSOR_LAYERS.forEach((layer, idx) => {
-        const wg = new THREE.Group();
-        wg.rotation.y = Math.PI / 4;
-        const size = 2.06 - idx * 0.09;
-        const colorHex = new THREE.Color(layer.color).getHex();
-
-        const wMat = createHoloGlassShaderMaterial(THREE, {
-          primaryColor: isDark ? 0x071526 : 0xe2edf8,
-          edgeColor: colorHex,
-          opacity: isDark ? 0.34 : 0.28,
-          scanIntensity: 0.22,
-        });
-        const slab = new THREE.Mesh(new THREE.BoxGeometry(size, 0.06, size), wMat);
-        wg.add(slab);
-
-        const edgeMat = new THREE.LineBasicMaterial({
-          color: colorHex,
-          transparent: true,
-          opacity: 0.88,
-        });
-        wg.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(size, 0.06, size)), edgeMat));
-
-        // Inner micro-core dot on wafer
-        const core = new THREE.Mesh(
-          new THREE.BoxGeometry(size * 0.32, 0.08, size * 0.32),
-          new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.38 })
+        scene.add(
+          new THREE.DirectionalLight(0xffffff, 1.8).translateX(4).translateY(6).translateZ(5)
         );
-        wg.add(core);
+        const beamLight = new THREE.PointLight(0x00e5ff, 5.2, 16);
+        beamLight.position.set(0, -1.0, 1.2);
+        scene.add(beamLight);
 
-        lab.add(wg);
-        wafers.push({ group: wg, mat: wMat, edgeMat });
-      });
+        const lab = new THREE.Group();
+        scene.add(lab);
 
-      // Rising Neural Data Stream Particles
-      const ptCount = 160;
-      const ptPositions = new Float32Array(ptCount * 3);
-      for (let i = 0; i < ptCount; i++) {
-        ptPositions[i * 3] = (Math.random() - 0.5) * 1.9;
-        ptPositions[i * 3 + 1] = -1.6 + Math.random() * 4.0;
-        ptPositions[i * 3 + 2] = (Math.random() - 0.5) * 1.9;
-      }
-      const ptGeo = new THREE.BufferGeometry();
-      ptGeo.setAttribute('position', new THREE.BufferAttribute(ptPositions, 3));
-      const ptMat = new THREE.PointsMaterial({
-        color: isDark ? 0x78e8ff : 0x0369a1,
-        size: 0.048,
-        transparent: true,
-        opacity: 0.82,
-      });
-      const cloud = new THREE.Points(ptGeo, ptMat);
-      lab.add(cloud);
+        const loader = new GLTFLoader();
+        const disposables: Array<{ dispose: () => void }> = [];
+        const wafers: Array<{
+          group: ThreeNS.Group;
+          mat: ThreeNS.MeshPhysicalMaterial;
+          edgeMat: ThreeNS.LineBasicMaterial;
+        }> = [];
+        let emitterRing: ThreeNS.Mesh | undefined;
 
-      const ro = new ResizeObserver(() => {
-        if (!hostRef.current) return;
-        const nw = hostRef.current.clientWidth || 560;
-        const nh = hostRef.current.clientHeight || 420;
-        camera.aspect = nw / Math.max(1, nh);
-        camera.updateProjectionMatrix();
-        renderer.setSize(nw, nh);
-      });
-      ro.observe(container);
+        loader.load('/models/ai-lab.glb', (gltf) => {
+          if (disposed) return;
 
-      let elapsed = 0;
-      let lastMs = performance.now();
-      const targetYs = new Float32Array(layerCount);
+          const pickGeo = (name: string) => {
+            const o = gltf.scene.getObjectByName(name) as ThreeNS.Mesh | undefined;
+            return o?.geometry ? o.geometry.clone() : undefined;
+          };
 
-      const render = () => {
-        if (disposed) return;
-        rafId = requestAnimationFrame(render);
-        const now = performance.now();
-        const dt = Math.min(0.05, (now - lastMs) * 0.001);
-        lastMs = now;
-        if (!inView) return;
+          const deckGeo = pickGeo('LabBaseDeck') ?? new THREE.CylinderGeometry(2.3, 2.3, 0.22, 6);
+          const collarGeo = pickGeo('LabEmitterCollar') ?? new THREE.RingGeometry(1.1, 1.5, 32);
+          const waferGeo = pickGeo('LabProcessorWafer') ?? new THREE.BoxGeometry(2.1, 0.07, 2.1);
+          const wingGeo = pickGeo('LabHudWing') ?? new THREE.BoxGeometry(1.65, 2.0, 0.06);
+          const wingRimGeo = pickGeo('LabHudWingRim');
 
-        const st = stateRef.current;
-        if (!st.paused) {
-          elapsed += dt;
-        }
+          // Architectural Graphite Projection Table
+          const deck = new THREE.Mesh(
+            deckGeo,
+            new THREE.MeshStandardMaterial({
+              color: isDark ? 0x101820 : 0x1e293b,
+              metalness: 0.9,
+              roughness: 0.25,
+            })
+          );
+          deck.position.y = -1.95;
+          lab.add(deck);
 
-        const spacing = st.expanded ? 0.58 : 0.21;
-        const baseY = st.expanded ? -1.15 : -0.45;
+          emitterRing = new THREE.Mesh(
+            collarGeo,
+            new THREE.MeshStandardMaterial({
+              color: 0x00e5ff,
+              emissive: 0x00e5ff,
+              emissiveIntensity: 1.5,
+              metalness: 0.4,
+              roughness: 0.2,
+            })
+          );
+          emitterRing.position.y = -1.78;
+          lab.add(emitterRing);
 
-        wafers.forEach((wItem, idx) => {
-          const isHighlighted = idx === st.activeLayerIdx;
-          const hoverBob = st.paused ? 0 : Math.sin(elapsed * 1.5 + idx * 0.7) * 0.045;
-          const ty = baseY + idx * spacing + hoverBob;
-          targetYs[idx] += (ty - targetYs[idx]) * 0.1;
+          // Volumetric Upward Projection Beam Cone
+          const beamMat = new THREE.MeshBasicMaterial({
+            color: 0x00e5ff,
+            transparent: true,
+            opacity: 0.08,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+          });
+          const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.25, 1.35, 3.9, 32, 1, true), beamMat);
+          beam.position.y = 0.15;
+          lab.add(beam);
 
-          wItem.group.position.y = targetYs[idx];
-          wItem.group.rotation.y = Math.PI / 4 + Math.sin(elapsed * 0.35 + idx * 0.15) * 0.18;
-          const s = isHighlighted ? 1.1 : 1.0;
-          wItem.group.scale.set(s, 1, s);
+          // 6 Stacked Beveled Processor Wafers (Blender Geometry + Physical Glass)
+          AI_PROCESSOR_LAYERS.forEach((layer, idx) => {
+            const wg = new THREE.Group();
+            wg.rotation.y = Math.PI / 4;
+            const scaleXZ = 1.0 - idx * 0.045;
+            wg.scale.set(scaleXZ, 1, scaleXZ);
+            const colorHex = new THREE.Color(layer.color).getHex();
 
-          wItem.mat.uniforms.uTime.value = elapsed;
-          wItem.mat.uniforms.uOpacity.value = isHighlighted ? 0.58 : 0.25;
-          wItem.edgeMat.opacity = isHighlighted ? 1.0 : 0.45;
+            const wMat = new THREE.MeshPhysicalMaterial({
+              color: isDark ? 0x071526 : 0xe2edf8,
+              emissive: colorHex,
+              emissiveIntensity: 0.24,
+              roughness: 0.14,
+              metalness: 0.12,
+              transmission: 0.62,
+              thickness: 0.4,
+              clearcoat: 0.9,
+              transparent: true,
+              opacity: 0.85,
+            });
+            wg.add(new THREE.Mesh(waferGeo, wMat));
+
+            const edgeMat = new THREE.LineBasicMaterial({
+              color: colorHex,
+              transparent: true,
+              opacity: 0.9,
+            });
+            wg.add(new THREE.LineSegments(new THREE.EdgesGeometry(waferGeo), edgeMat));
+            lab.add(wg);
+            wafers.push({ group: wg, mat: wMat, edgeMat });
+          });
+
+          // Flanking Curved Holographic HUD Wing Screens (Reference Image 2 Top-Left!)
+          (['left', 'right'] as const).forEach((side, i) => {
+            const wingG = new THREE.Group();
+            wingG.position.set(side === 'left' ? -2.75 : 2.75, 0.25, -0.35);
+            wingG.rotation.y = side === 'left' ? 0.42 : -0.42;
+
+            wingG.add(
+              new THREE.Mesh(
+                wingGeo,
+                new THREE.MeshPhysicalMaterial({
+                  color: 0x071526,
+                  roughness: 0.18,
+                  transmission: 0.55,
+                  thickness: 0.3,
+                  transparent: true,
+                  opacity: 0.8,
+                })
+              )
+            );
+            if (wingRimGeo) {
+              wingG.add(
+                new THREE.Mesh(
+                  wingRimGeo,
+                  new THREE.MeshBasicMaterial({ color: i === 0 ? 0x00e5ff : 0x8b5cf6 })
+                )
+              );
+            }
+            const hudTex = createWingHudTexture(
+              THREE,
+              side,
+              AI_PROCESSOR_LAYERS[stateRef.current.activeLayerIdx]?.label ?? 'Model Inference'
+            );
+            disposables.push(hudTex);
+            const face = new THREE.Mesh(
+              new THREE.PlaneGeometry(1.52, 1.85),
+              new THREE.MeshBasicMaterial({ map: hudTex, transparent: true, opacity: 0.92 })
+            );
+            face.position.z = 0.04;
+            wingG.add(face);
+            lab.add(wingG);
+          });
         });
 
-        // Animate rising data particles upward through processor stack
-        if (!st.paused) {
-          const posArr = ptGeo.attributes.position as ThreeNS.BufferAttribute;
-          for (let i = 0; i < ptCount; i++) {
-            let y = posArr.getY(i) + dt * 0.85;
-            if (y > 2.35) y = -1.6;
-            posArr.setY(i, y);
+        // Rising Holographic Data Particles
+        const ptCount = 150;
+        const ptPositions = new Float32Array(ptCount * 3);
+        for (let i = 0; i < ptCount; i++) {
+          ptPositions[i * 3] = (Math.random() - 0.5) * 1.9;
+          ptPositions[i * 3 + 1] = -1.7 + Math.random() * 4.1;
+          ptPositions[i * 3 + 2] = (Math.random() - 0.5) * 1.9;
+        }
+        const ptGeo = new THREE.BufferGeometry();
+        ptGeo.setAttribute('position', new THREE.BufferAttribute(ptPositions, 3));
+        const ptMat = new THREE.PointsMaterial({
+          color: 0x78e8ff,
+          size: 0.048,
+          transparent: true,
+          opacity: 0.85,
+        });
+        const cloud = new THREE.Points(ptGeo, ptMat);
+        lab.add(cloud);
+
+        const ro = new ResizeObserver(() => {
+          if (!hostRef.current) return;
+          const nw = hostRef.current.clientWidth || 560;
+          const nh = hostRef.current.clientHeight || 420;
+          camera.aspect = nw / Math.max(1, nh);
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, nh);
+        });
+        ro.observe(container);
+
+        let elapsed = 0;
+        let lastMs = performance.now();
+        const targetYs = new Float32Array(AI_PROCESSOR_LAYERS.length);
+
+        const render = () => {
+          if (disposed) return;
+          rafId = requestAnimationFrame(render);
+          const now = performance.now();
+          const dt = Math.min(0.05, (now - lastMs) * 0.001);
+          lastMs = now;
+          if (!inView) return;
+
+          const st = stateRef.current;
+          if (!st.paused) {
+            elapsed += dt;
           }
-          posArr.needsUpdate = true;
-          cloud.rotation.y = elapsed * 0.22;
-        }
 
-        emitterRing.rotation.z = elapsed * 0.2;
-        renderer.render(scene, camera);
-      };
+          const spacing = st.expanded ? 0.55 : 0.2;
+          const baseY = st.expanded ? -1.15 : -0.45;
 
-      render();
+          wafers.forEach((wItem, idx) => {
+            const isHighlighted = idx === st.activeLayerIdx;
+            const hoverBob = st.paused ? 0 : Math.sin(elapsed * 1.5 + idx * 0.7) * 0.04;
+            const ty = baseY + idx * spacing + hoverBob;
+            targetYs[idx] += (ty - targetYs[idx]) * 0.1;
 
-      cleanup = () => {
-        cancelAnimationFrame(rafId);
-        io.disconnect();
-        ro.disconnect();
-        wafers.forEach((item) => item.mat.dispose());
-        ptGeo.dispose();
-        ptMat.dispose();
-        deckGeo.dispose();
-        deckMat.dispose();
-        emitterMat.dispose();
-        beamMat.dispose();
-        envTex.dispose();
-        renderer.dispose();
-        if (renderer.domElement.parentNode) {
-          renderer.domElement.parentNode.removeChild(renderer.domElement);
-        }
-      };
-    });
+            wItem.group.position.y = targetYs[idx];
+            wItem.group.rotation.y = Math.PI / 4 + Math.sin(elapsed * 0.35 + idx * 0.15) * 0.16;
+            const s = (1.0 - idx * 0.045) * (isHighlighted ? 1.12 : 1.0);
+            wItem.group.scale.set(s, 1, s);
+
+            wItem.mat.emissiveIntensity = isHighlighted ? 0.65 : 0.18;
+            wItem.mat.opacity = isHighlighted ? 0.94 : 0.68;
+            wItem.edgeMat.opacity = isHighlighted ? 1.0 : 0.45;
+          });
+
+          if (!st.paused) {
+            const posArr = ptGeo.attributes.position as ThreeNS.BufferAttribute;
+            for (let i = 0; i < ptCount; i++) {
+              let y = posArr.getY(i) + dt * 0.85;
+              if (y > 2.35) y = -1.7;
+              posArr.setY(i, y);
+            }
+            posArr.needsUpdate = true;
+            cloud.rotation.y = elapsed * 0.22;
+            if (emitterRing) emitterRing.rotation.y = elapsed * 0.2;
+          }
+
+          renderer.render(scene, camera);
+        };
+
+        render();
+
+        cleanup = () => {
+          cancelAnimationFrame(rafId);
+          ro.disconnect();
+          disposables.forEach((d) => d.dispose());
+          ptGeo.dispose();
+          ptMat.dispose();
+          roomEnv.dispose();
+          pmrem.dispose();
+          renderer.dispose();
+          if (renderer.domElement.parentNode) {
+            renderer.domElement.parentNode.removeChild(renderer.domElement);
+          }
+        };
+      });
     };
 
     const io = new IntersectionObserver(

@@ -1,20 +1,22 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { Grid, Network } from 'lucide-react';
 import { SKILL_NETWORK_DOMAINS } from '@/data/portfolio';
+import { useWebGLSupport } from '@/lib/webgl';
+import { usePortfolioPrefs } from './ThemeProvider';
+import { WebGLErrorBoundary } from './WebGLErrorBoundary';
+
+const SkillsNetwork3D = lazy(() => import('./SkillsNetwork3D'));
 
 export function ExpertiseSection() {
+  const { theme, reducedMotion } = usePortfolioPrefs();
+  const webglReady = useWebGLSupport();
   const [selectedId, setSelectedId] = useState(SKILL_NETWORK_DOMAINS[0].id);
   const [viewMode, setViewMode] = useState<'network' | 'matrix'>('network');
 
   const selected =
     SKILL_NETWORK_DOMAINS.find((d) => d.id === selectedId) ?? SKILL_NETWORK_DOMAINS[0];
-
-  const centerX = 340;
-  const centerY = 175;
-  const radiusX = 235;
-  const radiusY = 128;
 
   return (
     <section
@@ -100,114 +102,28 @@ export function ExpertiseSection() {
           </div>
         ) : (
           <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-            {/* Radial Holographic Knowledge Graph Frame (Reference Image 3 Top) */}
+            {/* 3D Interactive Holographic Knowledge Network Console (Reference Image 3 Top) */}
             <div className="holo-glass relative overflow-hidden rounded-2xl p-4 sm:p-6 lg:col-span-7">
               <div className="flex items-center justify-between border-b border-[var(--border)] pb-3 font-mono-code text-[11px] text-[var(--accent)]">
-                <span>KNOWLEDGE_NETWORK // 9 VERIFIED DOMAINS</span>
+                <span>KNOWLEDGE_NETWORK_3D // 9 VERIFIED DOMAINS</span>
                 <span>{selected.skills.length} TECHNOLOGIES LINKED</span>
               </div>
 
-              <svg
-                viewBox="0 0 680 350"
-                aria-hidden="true"
-                className="mt-3 h-auto w-full select-none"
-              >
-                <defs>
-                  <radialGradient id="holoNodeGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.32" />
-                    <stop offset="100%" stopColor="#00e5ff" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-
-                {/* Central Glow */}
-                <circle cx={centerX} cy={centerY} r={120} fill="url(#holoNodeGlow)" />
-
-                {/* Radial Branch Conduits */}
-                {SKILL_NETWORK_DOMAINS.map((dom, idx) => {
-                  const angle = (idx / SKILL_NETWORK_DOMAINS.length) * Math.PI * 2 - Math.PI / 2;
-                  const nx = centerX + Math.cos(angle) * radiusX;
-                  const ny = centerY + Math.sin(angle) * radiusY;
-                  const isActive = dom.id === selected.id;
-                  return (
-                    <g key={dom.id}>
-                      <line
-                        x1={centerX}
-                        y1={centerY}
-                        x2={nx}
-                        y2={ny}
-                        stroke={isActive ? dom.color : 'rgba(0, 229, 255, 0.22)'}
-                        strokeWidth={isActive ? 2.6 : 1.2}
-                        strokeDasharray={isActive ? undefined : '4 4'}
-                      />
-                    </g>
-                  );
-                })}
-
-                {/* Central BKP Core Node */}
-                <circle
-                  cx={centerX}
-                  cy={centerY}
-                  r={38}
-                  fill="var(--bg-elev)"
-                  stroke="var(--accent)"
-                  strokeWidth="2"
-                />
-                <text
-                  x={centerX}
-                  y={centerY - 3}
-                  fill="var(--accent)"
-                  fontSize="12"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
-                  BKP
-                </text>
-                <text
-                  x={centerX}
-                  y={centerY + 13}
-                  fill="var(--text-secondary)"
-                  fontSize="9.5"
-                  textAnchor="middle"
-                >
-                  CORE
-                </text>
-
-                {/* Domain Outer Branch Nodes */}
-                {SKILL_NETWORK_DOMAINS.map((dom, idx) => {
-                  const angle = (idx / SKILL_NETWORK_DOMAINS.length) * Math.PI * 2 - Math.PI / 2;
-                  const nx = centerX + Math.cos(angle) * radiusX;
-                  const ny = centerY + Math.sin(angle) * radiusY;
-                  const isActive = dom.id === selected.id;
-                  return (
-                    <g
-                      key={dom.id}
-                      onClick={() => setSelectedId(dom.id)}
-                      className="cursor-pointer"
-                    >
-                      <rect
-                        x={nx - 68}
-                        y={ny - 20}
-                        width={136}
-                        height={40}
-                        rx={8}
-                        fill={isActive ? 'var(--bg-elev)' : 'var(--surface-solid)'}
-                        stroke={isActive ? dom.color : 'rgba(0, 229, 255, 0.3)'}
-                        strokeWidth={isActive ? 2.4 : 1.2}
-                      />
-                      <text
-                        x={nx}
-                        y={ny + 4}
-                        fill="var(--text)"
-                        fontSize="10.5"
-                        fontWeight={isActive ? '700' : '600'}
-                        textAnchor="middle"
-                      >
-                        {dom.name.length > 19 ? `${dom.name.slice(0, 17)}..` : dom.name}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
+              {webglReady && !reducedMotion ? (
+                <WebGLErrorBoundary fallback={null}>
+                  <Suspense fallback={null}>
+                    <SkillsNetwork3D
+                      selectedDomainId={selected.id}
+                      onSelectDomain={setSelectedId}
+                      theme={theme}
+                    />
+                  </Suspense>
+                </WebGLErrorBoundary>
+              ) : (
+                <div className="py-6 text-xs text-[var(--text-muted)]">
+                  Select a domain below to inspect verified technologies and project links.
+                </div>
+              )}
 
               {/* Accessible Strip Selector for Touch & Keyboard Navigation */}
               <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-3">
