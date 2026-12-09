@@ -133,18 +133,15 @@ export function ArchitectureExplorer({
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-3xl space-y-3">
-          <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-            Architecture
-          </p>
           <h2
             id="architecture-heading"
             className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
           >
-            Exploded 3D Systems &amp; Data Flow Topologies
+            System Architecture
           </h2>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Inspect the multi-tier holographic platforms across all 5 projects. Explode or
-            reassemble layers, trace end-to-end data pulses, or switch to a 2D schematic anytime.
+            Explore layered 3D architecture views and data flows across all five personal projects, or
+            switch to a 2D schematic view anytime.
           </p>
         </div>
 

@@ -40,18 +40,15 @@ export function ExpertiseSection() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-3xl space-y-3">
-            <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-              Technical Skills
-            </p>
             <h2
               id="skills-heading"
               className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
             >
-              Interactive Technology Knowledge Network
+              Technical Skills
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Select any technical domain or individual technology node to explore where it is
-              applied across shipped personal projects and verified engineering credentials.
+              Select a domain node or technology pill to inspect where it is used across personal
+              projects and verified certifications.
             </p>
           </div>
 

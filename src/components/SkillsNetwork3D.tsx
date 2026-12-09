@@ -3,7 +3,8 @@
 import React, { useEffect, useRef } from 'react';
 import type * as ThreeNS from 'three';
 import { SKILL_NETWORK_DOMAINS } from '@/data/portfolio';
-import type { ThemeMode } from './ThemeProvider';
+import { disposeRendererSafely, getQualityPreset } from '@/lib/webgl';
+import { usePortfolioPrefs, type ThemeMode } from './ThemeProvider';
 
 function makeNodeLabelTexture(THREE: typeof ThreeNS, label: string, selected: boolean) {
   const canvas = document.createElement('canvas');
@@ -46,6 +47,7 @@ export default function SkillsNetwork3D({
   theme: ThemeMode;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const { resolvedQuality } = usePortfolioPrefs();
   const selectedRef = useRef(selectedDomainId);
   const onSelectRef = useRef(onSelectDomain);
 
@@ -64,7 +66,9 @@ export default function SkillsNetwork3D({
     let rafId = 0;
     let inView = false;
     let booted = false;
+    let teardownTimer: ReturnType<typeof setTimeout> | undefined;
     let cleanup: (() => void) | undefined;
+    const preset = getQualityPreset(resolvedQuality);
 
     const bootWebGL = () => {
       if (booted || disposed) return;
@@ -77,12 +81,12 @@ export default function SkillsNetwork3D({
 
         let renderer: ThreeNS.WebGLRenderer;
         try {
-          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+          renderer = new THREE.WebGLRenderer({ antialias: preset.antialias, alpha: true, powerPreference: 'high-performance' });
         } catch {
           return;
         }
 
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.55));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, preset.dprCap));
         renderer.setSize(w, h);
         container.innerHTML = '';
         container.appendChild(renderer.domElement);
@@ -240,12 +244,15 @@ export default function SkillsNetwork3D({
         ro.observe(container);
 
         const startMs = performance.now();
+        let lastFrameMs = 0;
         const animate = () => {
-          if (disposed) return;
+          if (disposed || !booted) return;
           rafId = requestAnimationFrame(animate);
-          if (!inView) return;
+          const now = performance.now();
+          if (!inView || now - lastFrameMs < preset.frameIntervalMs) return;
+          lastFrameMs = now;
 
-          const t = (performance.now() - startMs) * 0.001;
+          const t = (now - startMs) * 0.001;
           coreMesh.rotation.y = t * 0.55;
           netGroup.rotation.y = Math.sin(t * 0.16) * 0.11;
 
@@ -270,10 +277,7 @@ export default function SkillsNetwork3D({
           renderer.domElement.removeEventListener('click', handleClick);
           textures.forEach((tx) => tx.dispose());
           pulseGeo.dispose();
-          renderer.dispose();
-          if (renderer.domElement.parentNode) {
-            renderer.domElement.parentNode.removeChild(renderer.domElement);
-          }
+          disposeRendererSafely(renderer);
         };
       });
     };
@@ -282,19 +286,32 @@ export default function SkillsNetwork3D({
       ([entry]) => {
         inView = entry.isIntersecting;
         if (entry.isIntersecting) {
+          if (teardownTimer) {
+            clearTimeout(teardownTimer);
+            teardownTimer = undefined;
+          }
           bootWebGL();
+        } else if (booted) {
+          teardownTimer = setTimeout(() => {
+            if (!inView && !disposed) {
+              cleanup?.();
+              cleanup = undefined;
+              booted = false;
+            }
+          }, 600);
         }
       },
-      { rootMargin: '220px' }
+      { rootMargin: '140px' }
     );
     io.observe(container);
 
     return () => {
       disposed = true;
+      if (teardownTimer) clearTimeout(teardownTimer);
       io.disconnect();
       cleanup?.();
     };
-  }, [theme]);
+  }, [theme, resolvedQuality]);
 
   return (
     <div

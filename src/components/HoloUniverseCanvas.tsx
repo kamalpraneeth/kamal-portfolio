@@ -2,8 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import type * as ThreeNS from 'three';
-import type { ThemeMode } from './ThemeProvider';
-import { useWebGLSupport } from '@/lib/webgl';
+import { usePortfolioPrefs, type ThemeMode } from './ThemeProvider';
+import { disposeRendererSafely, getQualityPreset, useWebGLSupport } from '@/lib/webgl';
 
 /**
  * Custom GLSL Vertical Holographic Light Curtain Shader:
@@ -55,48 +55,85 @@ export function HoloUniverseCanvas({
 }) {
   const glHostRef = useRef<HTMLDivElement>(null);
   const bgLayerRef = useRef<HTMLDivElement>(null);
+  const { resolvedQuality, reportSlowFrame } = usePortfolioPrefs();
   const webglSupported = useWebGLSupport();
-  const canRender = active && !reducedMotion && webglSupported;
+  const [heroVisible, setHeroVisible] = useState(true);
+  const canRender = active && heroVisible && !reducedMotion && webglSupported;
   const [webglFailed, setWebglFailed] = useState(false);
   const webglReady = canRender && !webglFailed;
   const isDark = theme === 'dark';
 
-  // Pointer parallax & scroll isolation for architectural laboratory backdrop
+  // Pause and dispose hero WebGL beams when scrolled cleanly past Hero
+  useEffect(() => {
+    if (!active) return;
+    let lastVisible = true;
+    let settleTimer: number | undefined;
+    const onScrollThreshold = () => {
+      const inHero = window.scrollY < Math.max(480, window.innerHeight * 0.95);
+      if (inHero === lastVisible) return;
+      lastVisible = inHero;
+      clearTimeout(settleTimer);
+      if (inHero) {
+        setHeroVisible(true);
+      } else {
+        settleTimer = window.setTimeout(() => {
+          setHeroVisible(false);
+        }, 400);
+      }
+    };
+    window.addEventListener('scroll', onScrollThreshold, { passive: true });
+    return () => {
+      clearTimeout(settleTimer);
+      window.removeEventListener('scroll', onScrollThreshold);
+    };
+  }, [active]);
+
+  // Smooth rAF pointer parallax & passive scroll fade (zero CSS var cascades)
   useEffect(() => {
     if (!active) return;
     let disposed = false;
+    let px = 0;
+    let py = 0;
+    let pRaf = 0;
 
-    const updateScrollAndParallax = (px = 0, py = 0) => {
+    const applyBgTransform = () => {
+      pRaf = 0;
       if (disposed || !bgLayerRef.current) return;
       const scrollRatio = Math.min(1, window.scrollY / Math.max(1, window.innerHeight * 0.72));
       bgLayerRef.current.style.opacity = String(Math.max(0, 1 - scrollRatio * 1.25));
       if (!reducedMotion) {
-        bgLayerRef.current.style.transform = `translate3d(${-px * 10}px, ${-py * 6}px, 0) scale(1.03)`;
+        bgLayerRef.current.style.transform = `translate3d(${(-px * 8).toFixed(1)}px, ${(-py * 5).toFixed(1)}px, 0)`;
       }
     };
 
     const onPointer = (e: PointerEvent) => {
-      const px = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      const py = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-      updateScrollAndParallax(px, py);
+      if (e.pointerType !== 'mouse' || window.scrollY > window.innerHeight * 0.7) return;
+      px = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      py = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      if (!pRaf) pRaf = requestAnimationFrame(applyBgTransform);
     };
 
-    const onScroll = () => updateScrollAndParallax(0, 0);
+    const onScroll = () => {
+      if (!pRaf) pRaf = requestAnimationFrame(applyBgTransform);
+    };
+
     window.addEventListener('pointermove', onPointer, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       disposed = true;
+      if (pRaf) cancelAnimationFrame(pRaf);
       window.removeEventListener('pointermove', onPointer);
       window.removeEventListener('scroll', onScroll);
     };
   }, [active, reducedMotion]);
 
-  // Real-time Three.js Custom GLSL Projection Curtains + Floating Emitter Rings + Photons
+  // Real-time Three.js Custom GLSL Projection Curtains + Optical Emitter Rings + Photons
   useEffect(() => {
     if (!canRender || !glHostRef.current) return;
     let disposed = false;
     let rafId = 0;
     let cleanup: (() => void) | undefined;
+    const preset = getQualityPreset(resolvedQuality);
 
     const launchGL = () => {
       if (disposed || !glHostRef.current) return;
@@ -111,7 +148,7 @@ export function HoloUniverseCanvas({
         let renderer: ThreeNS.WebGLRenderer;
         try {
           renderer = new THREE.WebGLRenderer({
-            antialias: !isMobile,
+            antialias: preset.antialias && !isMobile,
             alpha: true,
             powerPreference: 'high-performance',
           });
@@ -120,7 +157,7 @@ export function HoloUniverseCanvas({
           return;
         }
 
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.15 : 1.5));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, preset.dprCap));
         renderer.setSize(w, h);
         renderer.domElement.style.display = 'block';
         renderer.domElement.style.width = '100%';
@@ -189,8 +226,8 @@ export function HoloUniverseCanvas({
         ring2.position.set(0, -2.35, 0.2);
         holoStage.add(ring2);
 
-        // 3. Rising Optical Projection Particles inside Upward Cone (NO sky/space stars)
-        const pCount = isMobile ? 42 : 76;
+        // 3. Rising Optical Projection Particles scaled cleanly by Adaptive Graphics Quality
+        const pCount = Math.max(18, Math.round((isMobile ? 42 : 76) * preset.particleFactor));
         const pPositions = new Float32Array(pCount * 3);
         const pSpeeds = new Float32Array(pCount);
         for (let i = 0; i < pCount; i++) {
@@ -233,9 +270,15 @@ export function HoloUniverseCanvas({
           camera.aspect = nw / Math.max(1, nh);
           camera.position.z = mob ? 16.5 : 11.8;
           camera.updateProjectionMatrix();
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mob ? 1.15 : 1.5));
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, preset.dprCap));
           renderer.setSize(nw, nh);
         };
+
+        let lastScrollMs = 0;
+        const onScrollPause = () => {
+          lastScrollMs = performance.now();
+        };
+        window.addEventListener('scroll', onScrollPause, { passive: true });
 
         const onVis = () => {
           visible = !document.hidden;
@@ -258,36 +301,39 @@ export function HoloUniverseCanvas({
           if (!visible) return;
 
           const now = performance.now();
-          if (now - lastRenderMs < 40) return;
+          if (now - lastRenderMs < preset.frameIntervalMs) return;
+          // Yield compositor frames momentarily during active fast page scrolling
+          if (now - lastScrollMs < 75) return;
           lastRenderMs = now;
 
-          const heroOut = Math.min(1, window.scrollY / Math.max(1, window.innerHeight * 0.7));
+          const heroOut = Math.min(1, window.scrollY / Math.max(1, window.innerHeight * 0.72));
           holoStage.visible = heroOut < 0.98;
+          if (!holoStage.visible) return;
 
-          if (holoStage.visible) {
-            const t = (now - start) * 0.001;
-            beamUniforms.uTime.value = t;
-            sX += (pX - sX) * 0.06;
-            sY += (pY - sY) * 0.06;
+          const fStart = performance.now();
+          const t = (now - start) * 0.001;
+          beamUniforms.uTime.value = t;
+          sX += (pX - sX) * 0.06;
+          sY += (pY - sY) * 0.06;
 
-            camera.position.x = sX * 0.35;
-            camera.position.y = 0.25 - sY * 0.16 - heroOut * 0.5;
-            camera.lookAt(0, -0.35, 0);
+          camera.position.x = sX * 0.35;
+          camera.position.y = 0.25 - sY * 0.16 - heroOut * 0.5;
+          camera.lookAt(0, -0.35, 0);
 
-            ring1.rotation.z = t * 0.25;
-            ring2.rotation.z = -t * 0.35;
-            outerBeam.rotation.y = t * 0.08;
+          ring1.rotation.z = t * 0.25;
+          ring2.rotation.z = -t * 0.35;
+          outerBeam.rotation.y = t * 0.08;
 
-            const attr = pGeo.attributes.position as ThreeNS.BufferAttribute;
-            for (let i = 0; i < pCount; i++) {
-              let py = attr.getY(i) + pSpeeds[i];
-              if (py > 1.15) py = -2.85;
-              attr.setY(i, py);
-            }
-            attr.needsUpdate = true;
+          const attr = pGeo.attributes.position as ThreeNS.BufferAttribute;
+          for (let i = 0; i < pCount; i++) {
+            let py = attr.getY(i) + pSpeeds[i];
+            if (py > 1.15) py = -2.85;
+            attr.setY(i, py);
           }
+          attr.needsUpdate = true;
 
           renderer.render(scene, camera);
+          reportSlowFrame(performance.now() - fStart);
         };
         animate();
 
@@ -295,6 +341,7 @@ export function HoloUniverseCanvas({
           cancelAnimationFrame(rafId);
           window.removeEventListener('pointermove', onPointer);
           window.removeEventListener('resize', onResize);
+          window.removeEventListener('scroll', onScrollPause);
           document.removeEventListener('visibilitychange', onVis);
           renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
           outerBeamGeo.dispose();
@@ -306,23 +353,21 @@ export function HoloUniverseCanvas({
           ringMat1.dispose();
           ringMat2.dispose();
           pMat.dispose();
-          renderer.dispose();
-          if (renderer.domElement.parentNode) {
-            renderer.domElement.parentNode.removeChild(renderer.domElement);
-          }
+          disposeRendererSafely(renderer);
         };
       });
     };
 
-    // Defer Three.js WebGL shader + photon overlay past initial LCP/TBT hydration window while CSS light beams render at t=0ms
-    const timeoutId = globalThis.setTimeout(launchGL, 1800);
+    // Defer secondary WebGL beam overlay cleanly past initial LCP paint & mobile hydration window
+    const delayMs = resolvedQuality === 'performance' || resolvedQuality === 'balanced' ? 1600 : 850;
+    const timeoutId = globalThis.setTimeout(launchGL, delayMs);
 
     return () => {
       disposed = true;
       clearTimeout(timeoutId);
       cleanup?.();
     };
-  }, [canRender, isDark]);
+  }, [canRender, isDark, resolvedQuality, reportSlowFrame]);
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">

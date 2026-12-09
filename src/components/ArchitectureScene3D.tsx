@@ -3,7 +3,8 @@
 import React, { useEffect, useRef } from 'react';
 import type * as ThreeNS from 'three';
 import type { ArchNodeKind, ArchitectureGraph } from '@/data/portfolio';
-import type { ThemeMode } from './ThemeProvider';
+import { disposeRendererSafely, getQualityPreset } from '@/lib/webgl';
+import { usePortfolioPrefs, type ThemeMode } from './ThemeProvider';
 
 function createLabelSpriteTexture(
   THREE: typeof ThreeNS,
@@ -94,6 +95,7 @@ export default function ArchitectureScene3D({
   zoomResetSignal: number;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const { resolvedQuality } = usePortfolioPrefs();
   const selectedRef = useRef(selectedNodeId);
   const stateRef = useRef({ active, exploded, paused });
   const onSelectRef = useRef(onSelectNode);
@@ -118,7 +120,9 @@ export default function ArchitectureScene3D({
     let rafId = 0;
     let inView = false;
     let booted = false;
+    let teardownTimer: ReturnType<typeof setTimeout> | undefined;
     let cleanup: (() => void) | null = null;
+    const preset = getQualityPreset(resolvedQuality);
 
     const bootWebGL = () => {
       if (booted || disposed) return;
@@ -127,8 +131,7 @@ export default function ArchitectureScene3D({
         import('three'),
         import('three/examples/jsm/controls/OrbitControls.js'),
         import('three/examples/jsm/loaders/GLTFLoader.js'),
-        import('three/examples/jsm/environments/RoomEnvironment.js'),
-      ]).then(([THREE, { OrbitControls }, { GLTFLoader }, { RoomEnvironment }]) => {
+      ]).then(([THREE, { OrbitControls }, { GLTFLoader }]) => {
         if (disposed || !containerRef.current) return;
 
         const width = container.clientWidth || 640;
@@ -138,7 +141,7 @@ export default function ArchitectureScene3D({
         let renderer: ThreeNS.WebGLRenderer;
         try {
           renderer = new THREE.WebGLRenderer({
-            antialias: true,
+            antialias: preset.antialias,
             alpha: true,
             powerPreference: 'high-performance',
           });
@@ -146,17 +149,14 @@ export default function ArchitectureScene3D({
           return;
         }
 
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, preset.dprCap));
         renderer.setSize(width, height);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         container.innerHTML = '';
         container.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        const roomEnv = pmrem.fromScene(new RoomEnvironment(), 0.04);
-        scene.environment = roomEnv.texture;
-        scene.environmentIntensity = isDark ? 0.72 : 0.55;
+        scene.add(new THREE.HemisphereLight(0x78e8ff, 0x071526, isDark ? 1.15 : 0.95));
 
         const camera = new THREE.PerspectiveCamera(44, width / Math.max(1, height), 0.1, 70);
         camera.position.set(1.2, 2.9, 10.2);
@@ -371,14 +371,16 @@ export default function ArchitectureScene3D({
 
         let elapsed = 0;
         let lastMs = performance.now();
+        let lastFrameMs = 0;
 
         const animate = () => {
-          if (disposed) return;
+          if (disposed || !booted) return;
           rafId = requestAnimationFrame(animate);
           const now = performance.now();
+          if ((!inView && !stateRef.current.active) || now - lastFrameMs < preset.frameIntervalMs) return;
+          lastFrameMs = now;
           const dt = Math.min(0.05, (now - lastMs) * 0.001);
           lastMs = now;
-          if (!inView && !stateRef.current.active) return;
 
           const st = stateRef.current;
           if (st.active && !st.paused) elapsed += dt;
@@ -436,12 +438,7 @@ export default function ArchitectureScene3D({
           pulseGeo.dispose();
           pulseMat.dispose();
           texturesToDispose.forEach((tx) => tx.dispose());
-          roomEnv.dispose();
-          pmrem.dispose();
-          renderer.dispose();
-          if (renderer.domElement.parentNode) {
-            renderer.domElement.parentNode.removeChild(renderer.domElement);
-          }
+          disposeRendererSafely(renderer);
         };
       });
     };
@@ -449,18 +446,33 @@ export default function ArchitectureScene3D({
     const io = new IntersectionObserver(
       ([entry]) => {
         inView = entry.isIntersecting;
-        if (entry.isIntersecting) bootWebGL();
+        if (entry.isIntersecting) {
+          if (teardownTimer) {
+            clearTimeout(teardownTimer);
+            teardownTimer = undefined;
+          }
+          bootWebGL();
+        } else if (booted) {
+          teardownTimer = setTimeout(() => {
+            if (!inView && !disposed) {
+              cleanup?.();
+              cleanup = null;
+              booted = false;
+            }
+          }, 600);
+        }
       },
-      { rootMargin: '220px' }
+      { rootMargin: '140px' }
     );
     io.observe(container);
 
     return () => {
       disposed = true;
+      if (teardownTimer) clearTimeout(teardownTimer);
       io.disconnect();
       cleanup?.();
     };
-  }, [graph, theme, zoomResetSignal]);
+  }, [graph, theme, zoomResetSignal, resolvedQuality]);
 
   return (
     <div

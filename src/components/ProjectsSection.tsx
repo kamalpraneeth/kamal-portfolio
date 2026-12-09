@@ -51,18 +51,15 @@ export function ProjectsSection({
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-3xl space-y-3">
-            <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-              Projects
-            </p>
             <h2
               id="projects-heading"
               className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
             >
-              Featured Engineering Exhibition
+              Projects
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Select any holographic exhibit pedestal below to bring its live interface, verified
-              benchmarks, architecture layers, source repository, and case study into focus.
+              Personal projects exploring artificial intelligence, software development, data
+              analytics, cloud computing and enterprise automation.
             </p>
           </div>
 
@@ -74,10 +71,10 @@ export function ProjectsSection({
             {viewAll ? (
               <>
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                Return to Focused Showroom
+                Single Project View
               </>
             ) : (
-              'Show All 5 Exhibits Simultaneously'
+              'View All 5 Projects'
             )}
           </button>
         </div>
@@ -178,6 +175,7 @@ export function ProjectsSection({
               <article
                 key={project.id}
                 id={`project-${project.id}`}
+                data-cursor="project"
                 className="holo-glass relative overflow-hidden rounded-2xl p-6 sm:p-10 scroll-mt-24"
               >
                 {/* Animated Top Projection Line */}
@@ -297,7 +295,7 @@ export function ProjectsSection({
                         className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/70 px-4 py-2 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                       >
                         <BookOpenCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                        Case Study
+                        View Project
                       </button>
                       <button
                         type="button"
@@ -305,7 +303,7 @@ export function ProjectsSection({
                         className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-semibold text-[var(--accent)] transition hover:underline"
                       >
                         <Layers3 className="h-3.5 w-3.5" aria-hidden="true" />
-                        Architecture
+                        View Architecture
                       </button>
                       {project.apiDocsUrl && (
                         <a

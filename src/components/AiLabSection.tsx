@@ -27,18 +27,14 @@ export function AiLabSection() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-3xl space-y-3">
-          <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-            AI &amp; ML Processor Overview
-          </p>
           <h2
             id="ai-lab-heading"
             className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
           >
-            Layered AI Intelligence Processor &amp; Applied Domains
+            AI &amp; Machine Learning Capabilities
           </h2>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Select an engineering domain below to illuminate its execution tier inside the
-            layered holographic processor and trace verified personal projects.
+            Select a domain below to see its role across processing layers and personal AI projects.
           </p>
         </div>
 

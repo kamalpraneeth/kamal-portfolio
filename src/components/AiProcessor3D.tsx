@@ -3,7 +3,8 @@
 import React, { useEffect, useRef } from 'react';
 import type * as ThreeNS from 'three';
 import { AI_PROCESSOR_LAYERS } from '@/data/portfolio';
-import type { ThemeMode } from './ThemeProvider';
+import { disposeRendererSafely, getQualityPreset } from '@/lib/webgl';
+import { usePortfolioPrefs, type ThemeMode } from './ThemeProvider';
 
 function createWingHudTexture(THREE: typeof ThreeNS, side: 'left' | 'right', activeLayerName: string) {
   const canvas = document.createElement('canvas');
@@ -57,6 +58,7 @@ export default function AiProcessor3D({
   theme: ThemeMode;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const { resolvedQuality } = usePortfolioPrefs();
   const stateRef = useRef({ activeLayerIdx, expanded, paused });
 
   useEffect(() => {
@@ -70,7 +72,9 @@ export default function AiProcessor3D({
     let rafId = 0;
     let inView = false;
     let booted = false;
+    let teardownTimer: ReturnType<typeof setTimeout> | undefined;
     let cleanup: (() => void) | undefined;
+    const preset = getQualityPreset(resolvedQuality);
 
     const bootWebGL = () => {
       if (booted || disposed) return;
@@ -78,8 +82,7 @@ export default function AiProcessor3D({
       Promise.all([
         import('three'),
         import('three/examples/jsm/loaders/GLTFLoader.js'),
-        import('three/examples/jsm/environments/RoomEnvironment.js'),
-      ]).then(([THREE, { GLTFLoader }, { RoomEnvironment }]) => {
+      ]).then(([THREE, { GLTFLoader }]) => {
         if (disposed || !hostRef.current) return;
         const w = container.clientWidth || 560;
         const h = container.clientHeight || 420;
@@ -88,7 +91,7 @@ export default function AiProcessor3D({
         let renderer: ThreeNS.WebGLRenderer;
         try {
           renderer = new THREE.WebGLRenderer({
-            antialias: true,
+            antialias: preset.antialias,
             alpha: true,
             powerPreference: 'high-performance',
           });
@@ -96,17 +99,14 @@ export default function AiProcessor3D({
           return;
         }
 
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, preset.dprCap));
         renderer.setSize(w, h);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         container.innerHTML = '';
         container.appendChild(renderer.domElement);
 
         const scene = new THREE.Scene();
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        const roomEnv = pmrem.fromScene(new RoomEnvironment(), 0.04);
-        scene.environment = roomEnv.texture;
-        scene.environmentIntensity = isDark ? 0.75 : 0.6;
+        scene.add(new THREE.HemisphereLight(0x78e8ff, 0x071526, isDark ? 1.25 : 1.0));
 
         const camera = new THREE.PerspectiveCamera(44, w / Math.max(1, h), 0.1, 60);
         camera.position.set(0.25, 1.55, 7.6);
@@ -257,8 +257,8 @@ export default function AiProcessor3D({
           });
         });
 
-        // Rising Holographic Data Particles
-        const ptCount = 150;
+        // Rising Holographic Data Particles scaled by graphics quality
+        const ptCount = Math.max(36, Math.round(140 * preset.particleFactor));
         const ptPositions = new Float32Array(ptCount * 3);
         for (let i = 0; i < ptCount; i++) {
           ptPositions[i * 3] = (Math.random() - 0.5) * 1.9;
@@ -288,15 +288,17 @@ export default function AiProcessor3D({
 
         let elapsed = 0;
         let lastMs = performance.now();
+        let lastFrameMs = 0;
         const targetYs = new Float32Array(AI_PROCESSOR_LAYERS.length);
 
         const render = () => {
-          if (disposed) return;
+          if (disposed || !booted) return;
           rafId = requestAnimationFrame(render);
           const now = performance.now();
+          if (!inView || now - lastFrameMs < preset.frameIntervalMs) return;
+          lastFrameMs = now;
           const dt = Math.min(0.05, (now - lastMs) * 0.001);
           lastMs = now;
-          if (!inView) return;
 
           const st = stateRef.current;
           if (!st.paused) {
@@ -345,12 +347,7 @@ export default function AiProcessor3D({
           disposables.forEach((d) => d.dispose());
           ptGeo.dispose();
           ptMat.dispose();
-          roomEnv.dispose();
-          pmrem.dispose();
-          renderer.dispose();
-          if (renderer.domElement.parentNode) {
-            renderer.domElement.parentNode.removeChild(renderer.domElement);
-          }
+          disposeRendererSafely(renderer);
         };
       });
     };
@@ -359,19 +356,32 @@ export default function AiProcessor3D({
       ([entry]) => {
         inView = entry.isIntersecting;
         if (entry.isIntersecting) {
+          if (teardownTimer) {
+            clearTimeout(teardownTimer);
+            teardownTimer = undefined;
+          }
           bootWebGL();
+        } else if (booted) {
+          teardownTimer = setTimeout(() => {
+            if (!inView && !disposed) {
+              cleanup?.();
+              cleanup = undefined;
+              booted = false;
+            }
+          }, 600);
         }
       },
-      { rootMargin: '220px' }
+      { rootMargin: '140px' }
     );
     io.observe(container);
 
     return () => {
       disposed = true;
+      if (teardownTimer) clearTimeout(teardownTimer);
       io.disconnect();
       cleanup?.();
     };
-  }, [theme]);
+  }, [theme, resolvedQuality]);
 
   return (
     <div

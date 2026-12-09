@@ -17,18 +17,15 @@ export function EvidenceSection({
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-3xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-            Engineering Evidence
-          </p>
           <h2
             id="evidence-heading"
             className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
           >
-            Audited Benchmarks, Test Coverage &amp; Cloud Provenance
+            Project Verification &amp; Testing Results
           </h2>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Every test count, benchmark score, and infrastructure claim includes its exact source
-            file and evaluation scope—distinguishing ephemeral AWS verification from managed live
+            Measured test counts, evaluation results, and infrastructure checks recorded from
+            personal project repositories—distinguishing temporary AWS Terraform tests from live
             deployments.
           </p>
         </div>

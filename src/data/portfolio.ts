@@ -131,7 +131,7 @@ export const CHAPTERS = [
   { id: 'home', code: '01', label: 'Home' },
   { id: 'projects', code: '02', label: 'Projects' },
   { id: 'skills', code: '03', label: 'Technical Skills' },
-  { id: 'architecture', code: '04', label: 'Architecture' },
+  { id: 'architecture', code: '04', label: 'System Architecture' },
   { id: 'internships', code: '05', label: 'Internships' },
   { id: 'education', code: '06', label: 'Education' },
   { id: 'certifications', code: '07', label: 'Certifications' },
@@ -200,27 +200,25 @@ export const PORTFOLIO_PROFILE = {
   experiences: [
     {
       id: 'excelr',
-      role: 'AI/ML Virtual Intern',
-      org: 'EXCELR (APSCHE)',
-      location: 'Virtual, India',
-      period: 'Jun 2024 – Aug 2024',
+      role: 'AI/ML Intern — ExcelR (APSCHE)',
+      org: 'Virtual Internship',
+      location: 'APSCHE',
+      period: 'June 2024 – August 2024',
       points: [
-        'Engineered vectorized NumPy and Pandas data preprocessing pipelines and ran cross-validation hyperparameter tuning across classical ML models in an Agile/Scrum workflow.',
-        'Authored Linux environment configuration scripts, implemented pytest unit testing routines, and documented reproducible ML evaluation baselines.',
+        'Applied Python to data preprocessing, machine learning model training, cross-validation and performance evaluation during internship training.',
       ],
-      tags: ['Python', 'NumPy', 'Pandas', 'Scikit-learn', 'Pytest', 'Linux', 'Agile'],
+      tags: ['Python', 'Data Preprocessing', 'Machine Learning', 'Cross-Validation', 'Model Evaluation'],
     },
     {
       id: 'csedge',
-      role: 'Web Development Intern',
-      org: 'CSEDGE (AICTE / MSME)',
-      location: 'Virtual, India',
-      period: 'May 2024 – Jun 2024',
+      role: 'Web Development Intern — CSEDGE',
+      org: 'Virtual Internship',
+      location: 'AICTE / MSME',
+      period: 'May 2024 – June 2024',
       points: [
-        'Implemented RESTful API endpoints and Express.js microservices with JWT authentication logic, backend input validation, and database connectivity.',
-        'Collaborated via Git feature branching, pull request reviews, and sprint defect resolution.',
+        'Developed web application components and practiced REST API development during internship training.',
       ],
-      tags: ['Node.js', 'Express.js', 'JWT', 'REST APIs', 'Git'],
+      tags: ['Web Development', 'REST APIs', 'Frontend & Backend Components'],
     },
   ] satisfies readonly ExperienceItem[],
   certifications: [
@@ -512,7 +510,7 @@ export const PROJECTS: readonly PortfolioProject[] = [
       engineeringDecisions: [
         'Explicitly separated [SYNTHETIC DEMO] workspaces from isolated public benchmarks (IBM Telco, UCI Online Retail, WDBC) to avoid inflated demo accuracy claims.',
         'Included SHA-256 content fingerprinting and Pandera contract checks before warehouse loading to make ETL uploads idempotent and auditable.',
-        'Separated AWS Terraform verification (39 resources ephemerally applied, tested across 11 checks, and torn down to 0 orphans) from zero-cost public Render + Neon hosting.',
+        'Separated temporary AWS Terraform validation (39 resources validated across 11 checks and torn down cleanly with 0 orphans) from public Render + Neon hosting.',
       ],
       technicalChallenges: [
         'Preventing forecast leakage across time-series horizons: solved via TimeSeriesSplit cross-validation and transparent reporting where SeasonalNaive outperformed complex models on UCI Retail test splits.',

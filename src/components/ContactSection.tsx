@@ -253,17 +253,15 @@ export function ContactSection() {
           {/* Holographic Coordinates Panel */}
           <div className="space-y-6 lg:col-span-5">
             <div>
-              <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                Contact
-              </p>
               <h2
                 id="contact-heading"
-                className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
+                className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
               >
-                Let&apos;s Connect
+                Contact
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                Have an opportunity, collaboration or question? I&apos;d be happy to hear from you.
+                Open to full-time opportunities in AI/ML, software engineering, data analytics,
+                cloud computing and ServiceNow.
               </p>
             </div>
 
@@ -386,19 +384,13 @@ export function ContactSection() {
                 />
               )}
 
-              <div className="relative flex items-center justify-between gap-2">
-                <div>
-                  <h3 className="font-display text-lg font-bold text-[var(--text)]">
-                    Direct Communication Terminal
-                  </h3>
-                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                    Send your message directly below—no external email client required.
-                  </p>
-                </div>
-                <span className="hidden items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--bg)]/70 px-2.5 py-1 font-mono-code text-[10px] text-[var(--accent)] sm:inline-flex">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  SIGNAL_READY
-                </span>
+              <div className="relative">
+                <h3 className="font-display text-lg font-bold text-[var(--text)]">
+                  Send a Message
+                </h3>
+                <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                  Send an inquiry directly below.
+                </p>
               </div>
 
               {/* Hidden Spam Honeypot */}

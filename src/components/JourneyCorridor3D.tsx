@@ -2,7 +2,8 @@
 
 import React, { useEffect, useRef } from 'react';
 import type * as ThreeNS from 'three';
-import type { ThemeMode } from './ThemeProvider';
+import { disposeRendererSafely, getQualityPreset } from '@/lib/webgl';
+import { usePortfolioPrefs, type ThemeMode } from './ThemeProvider';
 
 export interface CorridorMilestoneSpec {
   id: string;
@@ -65,6 +66,7 @@ export default function JourneyCorridor3D({
   theme: ThemeMode;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const { resolvedQuality } = usePortfolioPrefs();
   const selectedRef = useRef(selectedId);
 
   useEffect(() => {
@@ -78,7 +80,9 @@ export default function JourneyCorridor3D({
     let rafId = 0;
     let inView = false;
     let booted = false;
+    let teardownTimer: ReturnType<typeof setTimeout> | undefined;
     let cleanup: (() => void) | undefined;
+    const preset = getQualityPreset(resolvedQuality);
 
     const bootWebGL = () => {
       if (booted || disposed) return;
@@ -86,8 +90,7 @@ export default function JourneyCorridor3D({
       Promise.all([
         import('three'),
         import('three/examples/jsm/loaders/GLTFLoader.js'),
-        import('three/examples/jsm/environments/RoomEnvironment.js'),
-      ]).then(([THREE, { GLTFLoader }, { RoomEnvironment }]) => {
+      ]).then(([THREE, { GLTFLoader }]) => {
         if (disposed || !hostRef.current) return;
         const w = container.clientWidth || 720;
         const h = container.clientHeight || 310;
@@ -95,12 +98,12 @@ export default function JourneyCorridor3D({
 
         let renderer: ThreeNS.WebGLRenderer;
         try {
-          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+          renderer = new THREE.WebGLRenderer({ antialias: preset.antialias, alpha: true, powerPreference: 'high-performance' });
         } catch {
           return;
         }
 
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, preset.dprCap));
         renderer.setSize(w, h);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         container.innerHTML = '';
@@ -108,11 +111,7 @@ export default function JourneyCorridor3D({
 
         const scene = new THREE.Scene();
         scene.fog = new THREE.FogExp2(isDark ? 0x030712 : 0xf1f6fb, 0.052);
-
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        const roomEnv = pmrem.fromScene(new RoomEnvironment(), 0.04);
-        scene.environment = roomEnv.texture;
-        scene.environmentIntensity = 0.68;
+        scene.add(new THREE.HemisphereLight(0x78e8ff, 0x071526, isDark ? 1.15 : 0.95));
 
         const camera = new THREE.PerspectiveCamera(54, w / Math.max(1, h), 0.1, 60);
         camera.position.set(0, 0.35, 3.6);
@@ -241,13 +240,16 @@ export default function JourneyCorridor3D({
 
         let camZ = 3.6;
         let camX = 0;
+        let lastFrameMs = 0;
         const startMs = performance.now();
 
         const animate = () => {
-          if (disposed) return;
+          if (disposed || !booted) return;
           rafId = requestAnimationFrame(animate);
-          if (!inView) return;
-          const t = (performance.now() - startMs) * 0.001;
+          const now = performance.now();
+          if (!inView || now - lastFrameMs < preset.frameIntervalMs) return;
+          lastFrameMs = now;
+          const t = (now - startMs) * 0.001;
 
           const targetM = monoliths.find((m) => m.id === selectedRef.current) ?? monoliths[0];
           const targetZ = (targetM?.zDepth ?? -2) + 4.4;
@@ -274,12 +276,7 @@ export default function JourneyCorridor3D({
           textures.forEach((tx) => tx.dispose());
           ceilingStripGeo.dispose();
           ceilingStripMat.dispose();
-          roomEnv.dispose();
-          pmrem.dispose();
-          renderer.dispose();
-          if (renderer.domElement.parentNode) {
-            renderer.domElement.parentNode.removeChild(renderer.domElement);
-          }
+          disposeRendererSafely(renderer);
         };
       });
     };
@@ -287,18 +284,33 @@ export default function JourneyCorridor3D({
     const io = new IntersectionObserver(
       ([entry]) => {
         inView = entry.isIntersecting;
-        if (entry.isIntersecting) bootWebGL();
+        if (entry.isIntersecting) {
+          if (teardownTimer) {
+            clearTimeout(teardownTimer);
+            teardownTimer = undefined;
+          }
+          bootWebGL();
+        } else if (booted) {
+          teardownTimer = setTimeout(() => {
+            if (!inView && !disposed) {
+              cleanup?.();
+              cleanup = undefined;
+              booted = false;
+            }
+          }, 600);
+        }
       },
-      { rootMargin: '220px' }
+      { rootMargin: '140px' }
     );
     io.observe(container);
 
     return () => {
       disposed = true;
+      if (teardownTimer) clearTimeout(teardownTimer);
       io.disconnect();
       cleanup?.();
     };
-  }, [milestones, theme]);
+  }, [milestones, theme, resolvedQuality]);
 
   return (
     <div

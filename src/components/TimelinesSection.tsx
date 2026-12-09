@@ -47,19 +47,16 @@ export function TimelinesSection({
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl space-y-2">
-            <p className="inline-flex items-center gap-2 font-mono-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-              <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
-              Internships
-            </p>
             <h2
               id="internships-heading"
-              className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
+              className="inline-flex items-center gap-3 font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
             >
-              Practical Engineering &amp; Industry Training
+              <Briefcase className="h-7 w-7 text-[var(--accent)] sm:h-9 sm:w-9" aria-hidden="true" />
+              Internships
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Verified virtual internship programs with documented responsibilities, engineering
-              stack outcomes, and official completion certificates—distinct from full-time employment.
+              Practical learning experience in artificial intelligence, machine learning and web
+              development.
             </p>
           </div>
 
@@ -67,10 +64,6 @@ export function TimelinesSection({
             {PORTFOLIO_PROFILE.experiences.map((exp) => {
               const isSelected = selectedMilestoneId === exp.id;
               const cert = internshipCertMap.get(exp.id);
-              const displayTitle =
-                exp.id === 'excelr'
-                  ? 'AI/ML Intern — ExcelR (APSCHE)'
-                  : 'Web Development Intern — CSEDGE';
               return (
                 <article
                   key={exp.id}
@@ -87,18 +80,18 @@ export function TimelinesSection({
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <span className="font-mono-code text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
-                          Internship Exhibit · {exp.location}
+                          {exp.org} · {exp.location}
                         </span>
                         <h3 className="mt-1 font-display text-xl font-bold text-[var(--text)]">
-                          {displayTitle}
+                          {exp.role}
                         </h3>
                       </div>
                       <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg)]/70 px-3 py-1 font-mono-code text-xs font-semibold text-[var(--text)]">
-                        {exp.id === 'excelr' ? 'June 2024 – August 2024' : 'May 2024 – June 2024'}
+                        {exp.period}
                       </span>
                     </div>
 
-                    <ul className="list-disc space-y-2 pl-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    <ul className="space-y-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                       {exp.points.map((pt) => (
                         <li key={pt}>{pt}</li>
                       ))}
@@ -135,7 +128,7 @@ export function TimelinesSection({
                         className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg)]/80 px-4 py-2 text-xs font-semibold text-[var(--accent)] transition hover:bg-[var(--btn-primary-bg)] hover:text-[var(--btn-primary-fg)]"
                       >
                         <Expand className="h-3.5 w-3.5" aria-hidden="true" />
-                        Inspect Completion Certificate
+                        View Certificate
                       </button>
                     </div>
                   )}
@@ -155,19 +148,16 @@ export function TimelinesSection({
         <span id="experience" className="sr-only" aria-hidden="true" />
         <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl space-y-2">
-            <p className="inline-flex items-center gap-2 font-mono-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-              <GraduationCap className="h-4 w-4" aria-hidden="true" />
-              Education
-            </p>
             <h2
               id="education-heading"
-              className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
+              className="inline-flex items-center gap-3 font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
             >
-              Chronological Academic Progression
+              <GraduationCap className="h-7 w-7 text-[var(--accent)] sm:h-9 sm:w-9" aria-hidden="true" />
+              Education
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Explore connected academic stations across undergraduate AI &amp; ML specialization,
-              higher secondary sciences, and secondary school distinction.
+              Academic qualifications across Computer Science and Engineering (AI &amp; ML),
+              Higher Secondary (MPC), and Secondary School education.
             </p>
           </div>
 
@@ -175,7 +165,7 @@ export function TimelinesSection({
           <div className="holo-glass mt-10 overflow-hidden rounded-2xl">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-2.5">
               <span className="font-mono-code text-[11px] text-[var(--accent)]">
-                3D_PATHWAY // ACADEMIC &amp; TRAINING TIMELINE
+                ACADEMIC &amp; INTERNSHIP TIMELINE
               </span>
               <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Timeline stations">
                 {CORRIDOR_MILESTONES.map((ms) => (

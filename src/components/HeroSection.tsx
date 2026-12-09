@@ -9,24 +9,45 @@ import { usePortfolioPrefs } from './ThemeProvider';
 export function HeroSection() {
   const { theme, reducedMotion } = usePortfolioPrefs();
   const isDark = theme === 'dark';
-  const stageRef = useRef<HTMLDivElement>(null);
+  const leftWingRef = useRef<HTMLDivElement>(null);
+  const rightWingRef = useRef<HTMLDivElement>(null);
+  const centerRef = useRef<HTMLDivElement>(null);
 
-  // Subtle pointer-responsive 3D parallax across the left, right, and center holographic glass panes
+  // Smooth rAF pointer parallax mutating ONLY leaf GPU transforms (zero CSS variable cascade / styleLayout reflow!)
   useEffect(() => {
-    if (reducedMotion || !stageRef.current) return;
+    if (reducedMotion) return;
     let disposed = false;
+    let nx = 0;
+    let ny = 0;
+    let rafId = 0;
+
+    const applyParallax = () => {
+      rafId = 0;
+      if (disposed || window.innerWidth < 1024) return;
+      if (leftWingRef.current) {
+        leftWingRef.current.style.transform = `perspective(1000px) rotateY(22deg) translate3d(${(nx * 8).toFixed(1)}px, ${(ny * 5).toFixed(1)}px, 0)`;
+      }
+      if (rightWingRef.current) {
+        rightWingRef.current.style.transform = `perspective(1000px) rotateY(-22deg) translate3d(${(nx * 8).toFixed(1)}px, ${(ny * 5).toFixed(1)}px, 0)`;
+      }
+      if (centerRef.current) {
+        centerRef.current.style.transform = `perspective(1400px) translate3d(${(nx * 4).toFixed(1)}px, ${(ny * 3).toFixed(1)}px, 0)`;
+      }
+    };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (disposed || !stageRef.current || window.innerWidth < 1024) return;
-      const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-      stageRef.current.style.setProperty('--hx', `${nx.toFixed(3)}`);
-      stageRef.current.style.setProperty('--hy', `${ny.toFixed(3)}`);
+      if (e.pointerType !== 'mouse' || window.innerWidth < 1024 || window.scrollY > window.innerHeight * 0.7) {
+        return;
+      }
+      nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      if (!rafId) rafId = requestAnimationFrame(applyParallax);
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     return () => {
       disposed = true;
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
     };
   }, [reducedMotion]);
@@ -38,21 +59,16 @@ export function HeroSection() {
       className="relative flex min-h-[100dvh] w-full flex-col items-center justify-between overflow-hidden px-3 pt-20 pb-4 sm:px-6 lg:block lg:p-0"
     >
       <div
-        ref={stageRef}
-        style={{ ['--hx' as string]: '0', ['--hy' as string]: '0' }}
         className="relative mx-auto flex min-h-[calc(100dvh-5.5rem)] w-full max-w-[1680px] flex-col items-center justify-between lg:h-[100dvh] lg:min-h-[680px]"
       >
         {/* LEFT FLOATING HOLOGRAPHIC NEURAL BRAIN WING (Desktop coords: 1–17% X, 26–60% Y) */}
         <div
+          ref={leftWingRef}
           aria-hidden="true"
           className="pointer-events-none hidden lg:block lg:absolute lg:left-[1%] lg:top-[26%] lg:h-[34%] lg:w-[16%]"
-          style={{
-            transform:
-              'perspective(1000px) rotateY(22deg) translate3d(calc(var(--hx) * 8px), calc(var(--hy) * 5px), 0)',
-            transition: 'transform 0.25s ease-out',
-          }}
+          style={{ transform: 'perspective(1000px) rotateY(22deg)', willChange: 'transform' }}
         >
-          <div className="relative h-full w-full overflow-hidden rounded-xl border border-[#00e5ff]/50 bg-[#05182d]/45 p-2 shadow-[0_0_28px_rgba(0,229,255,0.22),inset_0_0_24px_rgba(0,229,255,0.12)] backdrop-blur-md">
+          <div className="relative h-full w-full overflow-hidden rounded-xl border border-[#00e5ff]/50 bg-[#05182d]/62 p-2 shadow-[0_0_24px_rgba(0,229,255,0.2)]">
             <span className="pointer-events-none absolute left-1.5 top-1.5 h-3.5 w-3.5 border-l-2 border-t-2 border-[#78e8ff]" />
             <span className="pointer-events-none absolute right-1.5 top-1.5 h-3.5 w-3.5 border-r-2 border-t-2 border-[#00e5ff]" />
             <span className="pointer-events-none absolute bottom-1.5 left-1.5 h-3.5 w-3.5 border-b-2 border-l-2 border-[#00e5ff]" />
@@ -71,15 +87,12 @@ export function HeroSection() {
 
         {/* RIGHT FLOATING HOLOGRAPHIC EXPLODED AI PROCESSOR WING (Desktop coords: 85–99% X, 31–60% Y) */}
         <div
+          ref={rightWingRef}
           aria-hidden="true"
           className="pointer-events-none hidden lg:block lg:absolute lg:right-[1%] lg:top-[30%] lg:h-[31%] lg:w-[15.5%]"
-          style={{
-            transform:
-              'perspective(1000px) rotateY(-22deg) translate3d(calc(var(--hx) * 8px), calc(var(--hy) * 5px), 0)',
-            transition: 'transform 0.25s ease-out',
-          }}
+          style={{ transform: 'perspective(1000px) rotateY(-22deg)', willChange: 'transform' }}
         >
-          <div className="relative h-full w-full overflow-hidden rounded-xl border border-[#8b5cf6]/45 bg-[#06152c]/45 p-2 shadow-[0_0_28px_rgba(139,92,246,0.22),inset_0_0_24px_rgba(0,229,255,0.14)] backdrop-blur-md">
+          <div className="relative h-full w-full overflow-hidden rounded-xl border border-[#8b5cf6]/45 bg-[#06152c]/62 p-2 shadow-[0_0_24px_rgba(139,92,246,0.2)]">
             <span className="pointer-events-none absolute left-1.5 top-1.5 h-3.5 w-3.5 border-l-2 border-t-2 border-[#00e5ff]" />
             <span className="pointer-events-none absolute right-1.5 top-1.5 h-3.5 w-3.5 border-r-2 border-t-2 border-[#78e8ff]" />
             <span className="pointer-events-none absolute bottom-1.5 left-1.5 h-3.5 w-3.5 border-b-2 border-l-2 border-[#8b5cf6]" />
@@ -98,12 +111,9 @@ export function HeroSection() {
 
         {/* CENTRAL WIDE CURVED DOUBLE-LAYER HOLOGRAPHIC GLASS DISPLAY (Desktop coords: 15–85% X, 13–77% Y) */}
         <div
+          ref={centerRef}
           className="relative z-10 flex w-full max-w-[660px] flex-1 flex-col items-center justify-center lg:absolute lg:left-[15%] lg:top-[13%] lg:h-[64%] lg:w-[70%] lg:max-w-none"
-          style={{
-            transform:
-              'perspective(1400px) translate3d(calc(var(--hx) * 4px), calc(var(--hy) * 3px), 0)',
-            transition: 'transform 0.25s ease-out',
-          }}
+          style={{ willChange: 'transform' }}
         >
           {/* Chamfered Curved Double-Layer Glass Chassis (Matches Reference Bevels, Violet Corners & Inner Grid) */}
           <div className="relative flex w-full flex-col items-center justify-center px-6 pt-10 pb-8 sm:px-10 sm:py-9 lg:h-full lg:px-14 lg:py-8">
@@ -367,7 +377,8 @@ export function HeroSection() {
             alt=""
             width={1400}
             height={560}
-            className="relative h-full w-full object-contain object-bottom drop-shadow-[0_12px_28px_rgba(0,229,255,0.28)]"
+            decoding="async"
+            className="relative h-full w-full object-contain object-bottom"
           />
         </div>
 

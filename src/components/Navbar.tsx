@@ -16,22 +16,30 @@ import {
 } from 'lucide-react';
 import { PORTFOLIO_PROFILE } from '@/data/portfolio';
 import { toggleAmbientAudio } from '@/lib/ambientAudio';
-import { usePortfolioPrefs } from './ThemeProvider';
+import { usePortfolioPrefs, type GraphicsQualityMode } from './ThemeProvider';
 
 const PRIMARY_NAV = [
   { label: 'Home', href: '#home' },
   { label: 'Projects', href: '#projects' },
   { label: 'Technical Skills', href: '#skills' },
-  { label: 'Architecture', href: '#architecture' },
+  { label: 'System Architecture', href: '#architecture' },
   { label: 'Internships', href: '#internships' },
   { label: 'Education', href: '#education' },
   { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ] as const;
 
+const QUALITY_OPTIONS: readonly { id: GraphicsQualityMode; label: string }[] = [
+  { id: 'auto', label: 'Auto' },
+  { id: 'ultra', label: 'Ultra' },
+  { id: 'high', label: 'High' },
+  { id: 'balanced', label: 'Balanced' },
+  { id: 'performance', label: 'Perf' },
+];
+
 const SECONDARY_NAV = [
-  { label: 'AI Capabilities Overview', href: '#ai-lab' },
-  { label: 'Engineering Evidence', href: '#evidence' },
+  { label: 'AI & ML Capabilities', href: '#ai-lab' },
+  { label: 'Verification & Testing', href: '#evidence' },
 ] as const;
 
 export function Navbar({
@@ -48,6 +56,9 @@ export function Navbar({
     toggleReducedMotion,
     quickOverview,
     setQuickOverview,
+    qualityMode,
+    resolvedQuality,
+    setQualityMode,
   } = usePortfolioPrefs();
   const [menuOpen, setMenuOpen] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(false);
@@ -59,7 +70,7 @@ export function Navbar({
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-6">
-      <div className="pointer-events-auto mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 rounded-full border border-[#00e5ff]/25 bg-[var(--bg-elev)]/80 px-3.5 shadow-[0_8px_36px_rgba(0,229,255,0.14)] backdrop-blur-xl sm:px-5">
+      <div className="pointer-events-auto mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 rounded-full border border-[#00e5ff]/25 bg-[var(--bg-elev)]/92 px-3.5 shadow-[0_8px_30px_rgba(0,229,255,0.12)] sm:px-5">
         {/* BKP Monogram + Full Name */}
         <a
           href="#home"
@@ -262,6 +273,28 @@ export function Navbar({
                     </>
                   )}
                 </button>
+                <div>
+                  <p className="mb-1.5 font-mono-code text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                    3D Graphics Quality ({qualityMode === 'auto' ? `Auto · ${resolvedQuality}` : qualityMode})
+                  </p>
+                  <div className="grid grid-cols-5 gap-1">
+                    {QUALITY_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setQualityMode(opt.id)}
+                        aria-pressed={qualityMode === opt.id}
+                        className={`rounded-lg border px-1.5 py-1.5 text-[10px] font-semibold transition ${
+                          qualityMode === opt.id
+                            ? 'border-[var(--accent)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]'
+                            : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text)]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>

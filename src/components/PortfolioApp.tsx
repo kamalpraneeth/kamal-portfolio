@@ -6,6 +6,7 @@ import { Sparkles } from 'lucide-react';
 import { CHAPTERS, PORTFOLIO_PROFILE, type ProjectScreenshot } from '@/data/portfolio';
 import { HoloUniverseCanvas } from './HoloUniverseCanvas';
 import { HeroSection } from './HeroSection';
+import { HolographicCursor } from './HolographicCursor';
 import { Navbar } from './Navbar';
 import { usePortfolioPrefs } from './ThemeProvider';
 
@@ -107,7 +108,10 @@ export function PortfolioApp() {
 
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      {/* Persistent Full-Screen Holographic Chamber WebGL Environment */}
+      {/* Lightweight Custom Holographic Mouse Cursor */}
+      <HolographicCursor />
+
+      {/* Persistent Full-Screen Holographic Lab Environment */}
       <HoloUniverseCanvas
         theme={theme}
         reducedMotion={reducedMotion}
