@@ -123,8 +123,8 @@ export function PortfolioApp() {
         onOpenResumeQuickView={() => setResumeOpen(true)}
       />
 
-      {/* Spatial Chapter Progress Indicator (Wide Desktop 2xl+) */}
-      {!quickOverview && (
+      {/* Spatial Chapter Progress Indicator hidden cleanly during Hero viewport so left hologram wing is unobstructed */}
+      {!quickOverview && activeDestination !== '01' && (
         <aside
           aria-label="Section progression indicator"
           className="fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3 2xl:flex"
@@ -182,7 +182,9 @@ export function PortfolioApp() {
             <EvidenceSection
               onInspectProof={(shot, context) => setLightboxState({ shot, context })}
             />
-            <TimelinesSection />
+            <TimelinesSection
+              onInspectCertificate={(shot, context) => setLightboxState({ shot, context })}
+            />
             <CertificationsSection
               onInspectCertificate={(shot, context) => setLightboxState({ shot, context })}
             />
@@ -198,7 +200,7 @@ export function PortfolioApp() {
               {PORTFOLIO_PROFILE.name} — {PORTFOLIO_PROFILE.title}
             </p>
             <p className="mt-0.5">
-              BKP — Holographic Intelligence · Next.js · TypeScript · Three.js &amp; Tailwind CSS
+              Next.js · TypeScript · Three.js &amp; Tailwind CSS
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
@@ -206,7 +208,7 @@ export function PortfolioApp() {
               Home
             </a>
             <a href="#projects" className="hover:text-[var(--text)]">
-              Work
+              Projects
             </a>
             <a
               href={PORTFOLIO_PROFILE.resumeUrl}

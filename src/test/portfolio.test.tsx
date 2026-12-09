@@ -38,12 +38,12 @@ describe('Portfolio verified data integrity', () => {
     expect(ekia?.tags.join(' ')).not.toMatch(/Terraform/i);
   });
 
-  it('covers all 8 expertise categories, 9 skill network domains, 8 AI lab domains, and 7 holographic chapters', () => {
+  it('covers all 8 expertise categories, 10 skill network domains, 8 AI lab domains, and 8 navigation chapters', () => {
     expect(EXPERTISE_CATEGORIES).toHaveLength(8);
-    expect(SKILL_NETWORK_DOMAINS).toHaveLength(9);
+    expect(SKILL_NETWORK_DOMAINS).toHaveLength(10);
     expect(AI_LAB_DOMAINS).toHaveLength(8);
     expect(AI_PROCESSOR_LAYERS).toHaveLength(6);
-    expect(CHAPTERS).toHaveLength(7);
+    expect(CHAPTERS).toHaveLength(8);
     expect(JSON.stringify(CHAPTERS)).not.toMatch(/planet|solar system|cosmic/i);
     expect(ARCHITECTURES.length).toBeGreaterThanOrEqual(3);
     ARCHITECTURES.forEach((arch) => {

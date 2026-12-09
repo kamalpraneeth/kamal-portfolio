@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import {
   Command,
+  Download,
   LayoutList,
   Menu,
   Moon,
@@ -19,18 +20,19 @@ import { usePortfolioPrefs } from './ThemeProvider';
 
 const PRIMARY_NAV = [
   { label: 'Home', href: '#home' },
-  { label: 'Work', href: '#projects' },
-  { label: 'Expertise', href: '#expertise' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Technical Skills', href: '#skills' },
   { label: 'Architecture', href: '#architecture' },
-  { label: 'About', href: '#experience' },
+  { label: 'Internships', href: '#internships' },
+  { label: 'Education', href: '#education' },
+  { label: 'Certifications', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
-];
+] as const;
 
 const SECONDARY_NAV = [
-  { label: 'AI Intelligence Laboratory', href: '#ai-lab' },
+  { label: 'AI Capabilities Overview', href: '#ai-lab' },
   { label: 'Engineering Evidence', href: '#evidence' },
-  { label: 'Holographic Credentials', href: '#certifications' },
-];
+] as const;
 
 export function Navbar({
   onOpenCmdk,
@@ -56,50 +58,63 @@ export function Navbar({
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/88 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8 lg:px-10">
-        {/* BKP Holographic Monogram Brand */}
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-6">
+      <div className="pointer-events-auto mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-2 rounded-full border border-[#00e5ff]/25 bg-[var(--bg-elev)]/80 px-3.5 shadow-[0_8px_36px_rgba(0,229,255,0.14)] backdrop-blur-xl sm:px-5">
+        {/* BKP Monogram + Full Name */}
         <a
           href="#home"
-          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-sm font-bold tracking-tight text-[var(--text)]"
+          className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-xs font-bold tracking-tight text-[var(--text)] xl:text-[13px]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elev)] font-mono-code text-xs font-bold text-[var(--accent)] shadow-[0_0_16px_rgba(0,229,255,0.2)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#00e5ff]/55 bg-[#041020]/90 font-mono-code text-[11px] font-bold text-[#00e5ff] shadow-[0_0_14px_rgba(0,229,255,0.28)]">
             {PORTFOLIO_PROFILE.shortName}
           </span>
-          <span className="hidden whitespace-nowrap sm:inline">{PORTFOLIO_PROFILE.name}</span>
+          <span className="hidden whitespace-nowrap sm:inline lg:text-[11px] xl:text-[13px]">
+            {PORTFOLIO_PROFILE.name}
+          </span>
         </a>
 
-        {/* Minimal 7-Destination Holographic Navigation */}
+        {/* Exact Approved Reference Floating Pill Navigation Links */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 lg:flex">
-          {PRIMARY_NAV.map((item) => (
+          {PRIMARY_NAV.map((item, idx) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-full px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:text-[var(--accent)]"
+              className={`relative whitespace-nowrap rounded-full px-2 py-1.5 text-[11px] font-medium transition xl:px-2.5 xl:text-xs ${
+                idx === 0
+                  ? 'text-[var(--accent)]'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--accent)]'
+              }`}
             >
               {item.label}
+              {idx === 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent)]"
+                />
+              )}
             </a>
           ))}
           <a
             href={PORTFOLIO_PROFILE.resumeUrl}
             download={PORTFOLIO_PROFILE.resumeFile}
-            className="ml-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elev)]/80 px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] transition hover:bg-[var(--btn-primary-bg)] hover:text-[var(--btn-primary-fg)]"
+            className="ml-1.5 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#00e5ff]/55 bg-[#041020]/80 px-3 py-1.5 text-[11px] font-semibold text-[#78e8ff] shadow-[0_0_14px_rgba(0,229,255,0.16)] transition hover:bg-[#00e5ff] hover:text-[#030712] xl:px-3.5 xl:text-xs"
           >
+            <Download className="h-3 w-3" aria-hidden="true" />
             Resume
           </a>
         </nav>
 
-        {/* Search & Experience Menu */}
-        <div className="flex items-center gap-2">
+        {/* Search & Responsive Controls Menu */}
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             onClick={onOpenCmdk}
             aria-label="Open command search"
-            title="Search chambers, projects, or stack (Ctrl+K)"
-            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-elev)]/80 px-3 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+            title="Search sections, projects, or skills (Ctrl+K)"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)]/70 px-2.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)]"
           >
             <Command className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden sm:inline">Search</span>
+            <span className="hidden sm:inline lg:hidden 2xl:inline">Search</span>
           </button>
 
           <button
@@ -107,27 +122,27 @@ export function Navbar({
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-elev)]/80 px-3 text-xs font-medium text-[var(--text)] transition hover:border-[var(--border-strong)]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)]/70 px-2.5 text-xs font-medium text-[var(--text)] transition hover:border-[var(--border-strong)]"
           >
             {menuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
             ) : (
               <Menu className="h-4 w-4" aria-hidden="true" />
             )}
-            <span className="hidden sm:inline">Menu</span>
+            <span className="hidden sm:inline lg:hidden">Menu</span>
           </button>
         </div>
       </div>
 
-      {/* Expandable Holographic Drawer */}
+      {/* Expandable Responsive Holographic Drawer */}
       {menuOpen && (
-        <div className="border-t border-[var(--border)] bg-[var(--bg-elev)]/98 backdrop-blur-md">
-          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-5 py-6 sm:grid-cols-3 sm:px-8 lg:px-10">
+        <div className="pointer-events-auto mx-auto mt-2 max-w-5xl rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elev)]/96 shadow-2xl backdrop-blur-xl">
+          <div className="grid grid-cols-1 gap-6 px-5 py-6 sm:grid-cols-3 sm:px-8">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                Primary Chambers
+                Navigation
               </p>
-              <nav aria-label="Expandable primary destinations" className="mt-3 flex flex-col gap-1.5">
+              <nav aria-label="Expandable primary destinations" className="mt-3 flex flex-col gap-1">
                 {PRIMARY_NAV.map((item) => (
                   <a
                     key={item.href}
@@ -153,9 +168,9 @@ export function Navbar({
 
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                Exhibits &amp; Records
+                Additional Sections
               </p>
-              <nav aria-label="Secondary destinations" className="mt-3 flex flex-col gap-1.5">
+              <nav aria-label="Secondary destinations" className="mt-3 flex flex-col gap-1">
                 {SECONDARY_NAV.map((item) => (
                   <a
                     key={item.href}
@@ -196,12 +211,12 @@ export function Navbar({
                   {theme === 'dark' ? (
                     <>
                       <Sun className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                      Daylight Glass Theme
+                      Light Glass Theme
                     </>
                   ) : (
                     <>
                       <Moon className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                      Obsidian Hologram Theme
+                      Dark Laboratory Theme
                     </>
                   )}
                 </button>
@@ -230,7 +245,9 @@ export function Navbar({
                   type="button"
                   onClick={handleToggleAudio}
                   aria-pressed={audioEnabled}
-                  aria-label={audioEnabled ? 'Mute ambient soundscape' : 'Enable subtle ambient soundscape'}
+                  aria-label={
+                    audioEnabled ? 'Mute ambient soundscape' : 'Enable subtle ambient soundscape'
+                  }
                   className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)]"
                 >
                   {audioEnabled ? (

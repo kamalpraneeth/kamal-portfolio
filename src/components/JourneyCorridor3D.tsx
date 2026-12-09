@@ -142,18 +142,18 @@ export default function JourneyCorridor3D({
           scene.add(r);
         });
 
-        // Ceiling Dotted Starlight Matrix (Reference Image 4 Top-Left)
-        const ceilPos = new Float32Array(220 * 3);
-        for (let i = 0; i < 220; i++) {
-          ceilPos[i * 3] = (Math.random() - 0.5) * 4.8;
-          ceilPos[i * 3 + 1] = 2.25;
-          ceilPos[i * 3 + 2] = 2 - Math.random() * 20;
+        // Laboratory Architectural Ceiling Light Strips along Corridor Axis
+        const ceilingStripGeo = new THREE.BoxGeometry(2.8, 0.04, 0.14);
+        const ceilingStripMat = new THREE.MeshBasicMaterial({
+          color: isDark ? 0x78e8ff : 0x0284c7,
+          transparent: true,
+          opacity: isDark ? 0.42 : 0.25,
+        });
+        for (let z = 1; z >= -14; z -= 2.5) {
+          const strip = new THREE.Mesh(ceilingStripGeo, ceilingStripMat);
+          strip.position.set(0, 2.25, z);
+          scene.add(strip);
         }
-        const ceilGeo = new THREE.BufferGeometry();
-        ceilGeo.setAttribute('position', new THREE.BufferAttribute(ceilPos, 3));
-        scene.add(
-          new THREE.Points(ceilGeo, new THREE.PointsMaterial({ color: 0x78e8ff, size: 0.055, transparent: true, opacity: 0.75 }))
-        );
 
         const monoliths: Array<{
           id: string;
@@ -272,7 +272,8 @@ export default function JourneyCorridor3D({
           cancelAnimationFrame(rafId);
           ro.disconnect();
           textures.forEach((tx) => tx.dispose());
-          ceilGeo.dispose();
+          ceilingStripGeo.dispose();
+          ceilingStripMat.dispose();
           roomEnv.dispose();
           pmrem.dispose();
           renderer.dispose();

@@ -46,13 +46,13 @@ export function CertificationsSection({
             <div className="max-w-2xl space-y-2">
               <p className="inline-flex items-center gap-2 font-mono-code text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
                 <span className="h-2 w-2 rounded-full bg-[var(--accent)] shadow-[0_0_8px_var(--accent)]" />
-                POK · Proof of Knowledge · Holographic Credential Exhibition
+                Certifications
               </p>
               <h2
                 id="certs-heading"
                 className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl"
               >
-                Digital Certification Gallery &amp; Internship Records
+                Verified Certifications &amp; Credentials
               </h2>
               <p className="text-sm text-[var(--text-secondary)]">
                 Authentic certificates with preserved scans, dates, and credential numbers—entries

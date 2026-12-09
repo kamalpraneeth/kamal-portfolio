@@ -52,13 +52,13 @@ export function ProjectsSection({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-3xl space-y-3">
             <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-              Environment 03 · Floating 3D Project Showroom
+              Projects
             </p>
             <h2
               id="projects-heading"
               className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
             >
-              Suspended Engineering Exhibition
+              Featured Engineering Exhibition
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
               Select any holographic exhibit pedestal below to bring its live interface, verified
@@ -86,7 +86,7 @@ export function ProjectsSection({
         {webglReady && !reducedMotion && (
           <div className="holo-glass mt-8 overflow-hidden rounded-2xl">
             <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2 font-mono-code text-[11px] text-[var(--accent)]">
-              <span>EXHIBITION_SHOWROOM // CLICK ANY FLOATING DISPLAY OR TAB TO FOCUS</span>
+              <span>INTERACTIVE 3D EXHIBITION // CLICK ANY DISPLAY OR TAB TO FOCUS</span>
               <span>{selectedProject.shortName.toUpperCase()}</span>
             </div>
             <WebGLErrorBoundary fallback={null}>

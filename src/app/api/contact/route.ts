@@ -149,8 +149,9 @@ export async function POST(req: Request) {
   const timestampIso = new Date().toISOString();
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
   const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT?.trim();
+  const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
 
-  if (!resendApiKey && !formspreeEndpoint) {
+  if (!resendApiKey && !formspreeEndpoint && !web3formsKey) {
     return NextResponse.json(
       {
         ok: false,
@@ -219,6 +220,33 @@ export async function POST(req: Request) {
           { status: 502 }
         );
       }
+    } else if (web3formsKey) {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        signal: controller.signal,
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          from_name: fullName,
+          email,
+          replyto: email,
+          subject: `[Portfolio] ${subject} — ${fullName}`,
+          message: `Company: ${company || 'Not specified'}\nSubmitted (UTC): ${timestampIso}\n\n${message}`,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { success?: boolean };
+      if (!res.ok || !json.success) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: 'Unable to deliver your message right now. Please try again shortly or email directly.',
+          },
+          { status: 502 }
+        );
+      }
     } else if (formspreeEndpoint) {
       const res = await fetch(formspreeEndpoint, {
         method: 'POST',
@@ -240,6 +268,33 @@ export async function POST(req: Request) {
       });
 
       if (!res.ok) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: 'Unable to deliver your message right now. Please try again shortly or email directly.',
+          },
+          { status: 502 }
+        );
+      }
+    } else if (web3formsKey) {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        signal: controller.signal,
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          from_name: fullName,
+          email,
+          replyto: email,
+          subject: `[Portfolio] ${subject} — ${fullName}`,
+          message: `Company: ${company || 'Not specified'}\nSubmitted (UTC): ${timestampIso}\n\n${message}`,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { success?: boolean };
+      if (!res.ok || !json.success) {
         return NextResponse.json(
           {
             ok: false,

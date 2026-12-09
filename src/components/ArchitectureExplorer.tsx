@@ -134,7 +134,7 @@ export function ArchitectureExplorer({
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-3xl space-y-3">
           <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-            Environment 05 · Holographic System Architecture Laboratory
+            Architecture
           </p>
           <h2
             id="architecture-heading"

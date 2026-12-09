@@ -254,7 +254,7 @@ export function ContactSection() {
           <div className="space-y-6 lg:col-span-5">
             <div>
               <p className="font-mono-code text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                Environment 07 · Holographic Communication Station
+                Contact
               </p>
               <h2
                 id="contact-heading"

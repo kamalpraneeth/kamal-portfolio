@@ -128,13 +128,14 @@ export interface TargetRoleItem {
 }
 
 export const CHAPTERS = [
-  { id: 'home', code: '01', label: 'Identity Chamber' },
-  { id: 'ai-lab', code: '02', label: 'AI Laboratory' },
-  { id: 'projects', code: '03', label: 'Project Exhibition' },
-  { id: 'expertise', code: '04', label: 'Skill Network' },
-  { id: 'architecture', code: '05', label: 'System Architecture' },
-  { id: 'experience', code: '06', label: 'Journey Corridor' },
-  { id: 'contact', code: '07', label: 'Communication' },
+  { id: 'home', code: '01', label: 'Home' },
+  { id: 'projects', code: '02', label: 'Projects' },
+  { id: 'skills', code: '03', label: 'Technical Skills' },
+  { id: 'architecture', code: '04', label: 'Architecture' },
+  { id: 'internships', code: '05', label: 'Internships' },
+  { id: 'education', code: '06', label: 'Education' },
+  { id: 'certifications', code: '07', label: 'Certifications' },
+  { id: 'contact', code: '08', label: 'Contact' },
 ] as const;
 
 export const PORTFOLIO_PROFILE = {
@@ -1154,9 +1155,9 @@ export interface SkillNetworkDomain {
 export const SKILL_NETWORK_DOMAINS: readonly SkillNetworkDomain[] = [
   {
     id: 'programming',
-    name: 'Programming',
+    name: 'Programming Languages',
     color: '#00e5ff',
-    summary: 'Core multi-language engineering across Python backends, Java Spring microservices, and strict TypeScript/JavaScript UIs.',
+    summary: 'Core multi-language engineering across Python backends, Java Spring microservices, SQL querying, and strict TypeScript/JavaScript UIs.',
     skills: ['Python', 'Java', 'SQL', 'JavaScript', 'TypeScript'],
     projects: [
       { name: 'PredictIQ', href: '#project-predictiq' },
@@ -1166,9 +1167,9 @@ export const SKILL_NETWORK_DOMAINS: readonly SkillNetworkDomain[] = [
   },
   {
     id: 'aiml-net',
-    name: 'AI & Machine Learning',
+    name: 'Artificial Intelligence & Machine Learning',
     color: '#78e8ff',
-    summary: 'Classical ML pipelines, transformer fine-tuning, NLP classification, and model interpretability.',
+    summary: 'Classical ML pipelines, ensemble classification, neural network fine-tuning, NLP classification, and SHAP interpretability.',
     skills: ['Scikit-learn', 'XGBoost', 'TensorFlow', 'PyTorch', 'NLP', 'SHAP'],
     projects: [
       { name: 'PredictIQ', href: '#project-predictiq' },
@@ -1191,8 +1192,8 @@ export const SKILL_NETWORK_DOMAINS: readonly SkillNetworkDomain[] = [
     id: 'software-net',
     name: 'Software Engineering',
     color: '#4169e1',
-    summary: 'Production REST APIs, distributed Spring Boot microservices, React/Next.js web apps, and relational/vector storage.',
-    skills: ['FastAPI', 'Spring Boot', 'REST APIs', 'Microservices', 'React', 'Next.js', 'PostgreSQL', 'pgvector'],
+    summary: 'Production REST APIs, distributed Spring Boot microservices, React/Next.js web apps, and JWT/RBAC access enforcement.',
+    skills: ['FastAPI', 'Spring Boot', 'REST APIs', 'Microservices', 'React', 'Next.js'],
     projects: [
       { name: 'P2P & Payroll', href: '#project-p2p-payroll' },
       { name: 'PredictIQ', href: '#project-predictiq' },
@@ -1201,17 +1202,29 @@ export const SKILL_NETWORK_DOMAINS: readonly SkillNetworkDomain[] = [
   },
   {
     id: 'analytics-net',
-    name: 'Data Analytics & BI',
+    name: 'Data Analytics & Business Intelligence',
     color: '#34d399',
-    summary: 'Dimensional data preparation, DAX calculations, Power Query transformation, spreadsheet analysis, and automated ETL.',
-    skills: ['Pandas', 'NumPy', 'Power BI', 'DAX', 'Power Query', 'Excel', 'ETL'],
+    summary: 'Exploratory analysis, DAX executive calculations, Power Query transformation, and multi-page KPI dashboards.',
+    skills: ['Pandas', 'NumPy', 'Power BI', 'DAX', 'Power Query', 'Excel'],
     projects: [{ name: 'PredictIQ', href: '#project-predictiq' }],
+  },
+  {
+    id: 'databases-net',
+    name: 'Databases & Data Engineering',
+    color: '#38bdf8',
+    summary: 'Relational PostgreSQL architecture, pgvector HNSW similarity indexing, automated ETL validation, and Kimball star schemas.',
+    skills: ['PostgreSQL', 'pgvector', 'ETL Pipelines', 'Kimball Star Schema', 'SQL Analytics'],
+    projects: [
+      { name: 'PredictIQ', href: '#project-predictiq' },
+      { name: 'EKIA', href: '#project-ekia' },
+      { name: 'P2P & Payroll', href: '#project-p2p-payroll' },
+    ],
   },
   {
     id: 'cloud-net',
     name: 'Cloud & DevOps',
     color: '#00e5ff',
-    summary: 'Infrastructure as Code with Terraform on AWS, containerized builds, Kubernetes kind/Helm validation, and CI/CD pipelines.',
+    summary: 'Infrastructure as Code with Terraform on AWS (ephemeral live validation), containerized builds, Kubernetes/Helm validation, and CI/CD pipelines.',
     skills: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions', 'CI/CD'],
     projects: [
       { name: 'PredictIQ', href: '#project-predictiq' },
@@ -1231,18 +1244,18 @@ export const SKILL_NETWORK_DOMAINS: readonly SkillNetworkDomain[] = [
   },
   {
     id: 'servicenow-net',
-    name: 'ServiceNow',
+    name: 'ServiceNow & ITSM',
     color: '#34d399',
     summary: 'Certified administration and scoped application development for governed ITSM workflows and automated triage.',
     skills: ['ITSM', 'Incident Management', 'Scoped Applications', 'Workflow Automation'],
     projects: [{ name: 'ServiceNow AIOps', href: '#project-servicenow' }],
   },
   {
-    id: 'fundamentals-net',
-    name: 'Engineering Fundamentals',
+    id: 'tools-net',
+    name: 'Testing & Engineering Tools',
     color: '#d5dce8',
-    summary: 'Version control, Unix tooling, automated test suites, API contract verification, security tokens, and core CS patterns.',
-    skills: ['Git', 'Linux', 'Pytest', 'Postman', 'API Testing', 'JWT', 'RBAC', 'OOP', 'DSA'],
+    summary: 'Version control, Unix tooling, automated pytest/Vitest verification suites, API contract testing, security tokens, and CS foundations.',
+    skills: ['Pytest', 'Postman', 'API Testing', 'Git', 'Linux', 'JWT', 'RBAC', 'OOP', 'DSA'],
     projects: [
       { name: 'EKIA', href: '#project-ekia' },
       { name: 'PredictIQ', href: '#project-predictiq' },

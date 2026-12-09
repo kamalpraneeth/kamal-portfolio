@@ -17,10 +17,14 @@ function makeNodeLabelTexture(THREE: typeof ThreeNS, label: string, selected: bo
   ctx.strokeRect(3, 3, 354, 52);
 
   ctx.fillStyle = selected ? '#00e5ff' : '#e2edf8';
-  ctx.font = '700 18px system-ui, sans-serif';
+  ctx.font = '700 16px system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(label.slice(0, 28), 180, 30);
+  const shortText =
+    label.length > 30
+      ? label.replace('Artificial Intelligence & ', 'AI & ').replace('Business Intelligence', 'BI')
+      : label;
+  ctx.fillText(shortText.slice(0, 32), 180, 30);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
@@ -137,17 +141,18 @@ export default function SkillsNetwork3D({
         const pulseGeo = new THREE.SphereGeometry(0.06, 8, 8);
         const coreOrigin = new THREE.Vector3(0, 0, 0);
 
-        // Panoramic X-Y Radial Tree Layout (zero label collision, mirrors Reference 3 Top)
+        // Panoramic X-Y Radial Tree Layout across 10 Verified Domains (zero label collision)
         const radialSlots: Array<[number, number, number]> = [
-          [-3.45, 1.55, 0.15],
-          [0.0, 2.05, 0.25],
-          [3.45, 1.55, 0.15],
-          [-3.75, 0.1, 0.2],
-          [3.75, 0.1, 0.2],
-          [-3.25, -1.35, 0.1],
-          [-1.15, -1.95, 0.25],
-          [1.25, -1.95, 0.25],
-          [3.35, -1.35, 0.1],
+          [-3.55, 1.78, 0.14],
+          [0.0, 2.15, 0.25],
+          [3.55, 1.78, 0.14],
+          [-3.85, 0.58, 0.2],
+          [3.85, 0.58, 0.2],
+          [-3.85, -0.68, 0.2],
+          [3.85, -0.68, 0.2],
+          [-3.25, -1.88, 0.12],
+          [0.0, -2.15, 0.25],
+          [3.25, -1.88, 0.12],
         ];
 
         SKILL_NETWORK_DOMAINS.forEach((dom, idx) => {
