@@ -314,7 +314,8 @@ export function HoloUniverseCanvas({
       });
     };
 
-    const timeoutId = globalThis.setTimeout(launchGL, 30);
+    // Defer Three.js WebGL shader + photon overlay past initial LCP/TBT hydration window while CSS light beams render at t=0ms
+    const timeoutId = globalThis.setTimeout(launchGL, 1800);
 
     return () => {
       disposed = true;
