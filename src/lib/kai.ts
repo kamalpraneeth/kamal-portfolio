@@ -109,7 +109,27 @@ export function answerPortfolioQuestion(rawQuery: string): KaiAnswer {
     };
   }
 
-  if (/\b(ekia|rag|langgraph|pgvector|gemini|hnsw|rrf|citation|acl|15\/15|83|88%)\b/.test(low)) {
+  const asksEkia = /\b(ekia|rag|langgraph|pgvector|gemini|hnsw|rrf|citation|acl|15\/15|83|88%)\b/.test(low);
+  const asksAwsMl = /\b(aws|terraform|localstack|kubernetes|k8s|helm|cloud|ecs|ec2|rds|s3|lambda|devops|mlops|mlflow|evidently|prometheus|grafana)\b/.test(low);
+
+  if (asksEkia && asksAwsMl) {
+    const pq = PROJECTS[0];
+    const ekia = PROJECTS[1];
+    return {
+      reply:
+        `Flagship Comparison — ${pq.shortName} & ${ekia.shortName}:\n` +
+        `• PredictIQ AWS & MLOps: Terraform 1.11.2 provisioned & verified 39 AWS resources across 10 services ephemerally then destroyed cleanly (0 orphans). Live demo runs on Render Free + Neon PG16 with LocalStack 3.8 + kind/Calico K8s + Prometheus/Grafana CI (8/8 jobs).\n` +
+        `• EKIA Hybrid RAG & Agentic AI: 6-node LangGraph StateGraph + HITL, Google Gemini 768d embeddings, Neon PG16 pgvector HNSW + GIN RRF, and 4-tier document ACLs (100% pass on 15/15 v3_unseen seeded benchmark; 83/83 Pytest, 88% coverage; Vercel + Render + Neon, zero AWS/Terraform).`,
+      mode: 'grounded-local',
+      links: [
+        { label: 'PredictIQ Live Demo', href: pq.liveDemoUrl, external: true },
+        { label: 'EKIA Live Demo', href: ekia.liveDemoUrl, external: true },
+        { label: 'Compare Architectures', href: '#architecture' },
+      ],
+    };
+  }
+
+  if (asksEkia) {
     const ekia = PROJECTS[1];
     return {
       reply:
