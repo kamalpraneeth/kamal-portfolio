@@ -5,64 +5,6 @@ import { PROJECTS, type PortfolioProject } from '@/data/portfolio';
 import type { ThemeMode } from './ThemeProvider';
 import { useWebGLSupport } from '@/lib/webgl';
 
-const PLANET_VERT = `
-  varying vec3 vNormal;
-  varying vec3 vPos;
-  varying vec3 vWorld;
-  void main() {
-    vPos = position;
-    vNormal = normalize(normalMatrix * normal);
-    vec4 wp = modelMatrix * vec4(position, 1.0);
-    vWorld = wp.xyz;
-    gl_Position = projectionMatrix * viewMatrix * wp;
-  }
-`;
-
-const PLANET_FRAG = `
-  uniform float uTime;
-  uniform float uSeed;
-  uniform vec3 uColorA;
-  uniform vec3 uColorB;
-  uniform vec3 uAtmos;
-  uniform float uSelected;
-  varying vec3 vNormal;
-  varying vec3 vPos;
-  varying vec3 vWorld;
-
-  float h3(vec3 p) {
-    p = fract(p * 0.3183099 + 0.1);
-    p *= 17.0;
-    return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
-  }
-
-  float n3(vec3 x) {
-    vec3 i = floor(x);
-    vec3 f = fract(x);
-    f = f * f * (3.0 - 2.0 * f);
-    return mix(
-      mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
-      mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y),
-      f.z
-    );
-  }
-
-  void main() {
-    vec3 n = normalize(vNormal);
-    vec3 sp = normalize(vPos);
-    float f = n3(sp * 3.4 + vec3(uSeed + uTime * 0.04, uSeed, 0.0)) * 0.65
-            + n3(sp * 7.2 - vec3(0.0, uTime * 0.05, uSeed)) * 0.35;
-    vec3 col = mix(uColorA, uColorB, smoothstep(0.28, 0.82, f));
-
-    vec3 sun = normalize(vec3(0.8, 0.55, 0.45));
-    float diff = smoothstep(-0.22, 0.95, dot(n, sun));
-    vec3 viewDir = normalize(cameraPosition - vWorld);
-    float rim = pow(1.0 - max(dot(n, viewDir), 0.0), 2.7);
-
-    vec3 outCol = col * (0.16 + 0.95 * diff) + uAtmos * (rim * (0.55 + 0.45 * uSelected));
-    gl_FragColor = vec4(outCol, 1.0);
-  }
-`;
-
 export function ProjectSolarSystem({
   selectedProjectId,
   onSelectProject,
@@ -105,7 +47,7 @@ export function ProjectSolarSystem({
       if (disposed || !hostRef.current) return;
 
       const w = host.clientWidth || 960;
-      const h = host.clientHeight || 360;
+      const h = host.clientHeight || 340;
       const isMob = w < 640;
 
       let renderer: InstanceType<typeof THREE.WebGLRenderer>;
@@ -125,64 +67,67 @@ export function ProjectSolarSystem({
       host.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 80);
-      camera.position.set(0, 3.2, 13.5);
+      const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 80);
+      camera.position.set(0, 2.4, 13.0);
 
       const disposables: Array<{ dispose: () => void }> = [];
 
-      // Warm central host starlight marker
-      const starGeo = new THREE.SphereGeometry(0.42, 24, 24);
-      const starMat = new THREE.MeshBasicMaterial({ color: 0xe9a85d });
-      const starMesh = new THREE.Mesh(starGeo, starMat);
-      scene.add(starMesh);
-      disposables.push(starGeo, starMat);
+      const ambient = new THREE.AmbientLight(0x93abc7, theme === 'dark' ? 0.35 : 0.95);
+      const sun = new THREE.DirectionalLight(0xf8fafc, 2.35);
+      sun.position.set(10, 7, 9);
+      const rim = new THREE.DirectionalLight(0x244c78, 0.65);
+      rim.position.set(-8, -4, -6);
+      scene.add(ambient, sun, rim);
 
-      const planetMeshes: Array<{
+      const loader = new THREE.TextureLoader();
+      const earthTex = loader.load('/assets/space/earth-day.webp');
+      earthTex.colorSpace = THREE.SRGBColorSpace;
+      const moonTex = loader.load('/assets/space/moon-surface.webp');
+      moonTex.colorSpace = THREE.SRGBColorSpace;
+      const normalTex = loader.load('/assets/space/earth-normal.webp');
+      disposables.push(earthTex, moonTex, normalTex);
+
+      const planetEntries: Array<{
         project: PortfolioProject;
         group: InstanceType<typeof THREE.Group>;
         mesh: InstanceType<typeof THREE.Mesh>;
-        uniforms: { uTime: { value: number }; uSelected: { value: number } };
+        mat: InstanceType<typeof THREE.MeshStandardMaterial>;
         xPos: number;
       }> = [];
 
-      const spacing = isMob ? 2.1 : 2.65;
+      const spacing = isMob ? 2.15 : 2.65;
       const startX = -((PROJECTS.length - 1) * spacing) / 2;
 
       PROJECTS.forEach((project, idx) => {
         const x = startX + idx * spacing;
-        const radius = project.tier === 'flagship' ? 0.68 : 0.52;
+        const radius = project.tier === 'flagship' ? 0.7 : 0.54;
 
-        // Faint astronomical orbit ellipse / arc hint
-        const arcGeo = new THREE.RingGeometry(Math.abs(x) + 0.88, Math.abs(x) + 0.9, 64);
+        // Subtle astronomical orbital path
+        const arcGeo = new THREE.RingGeometry(Math.abs(x) + 0.9, Math.abs(x) + 0.915, 72);
         const arcMat = new THREE.MeshBasicMaterial({
-          color: theme === 'dark' ? 0x7952c7 : 0x5b37a6,
+          color: theme === 'dark' ? 0xa7c7e7 : 0x244c78,
           transparent: true,
-          opacity: 0.18,
+          opacity: 0.15,
           side: THREE.DoubleSide,
         });
         const arc = new THREE.Mesh(arcGeo, arcMat);
-        arc.rotation.x = Math.PI / 2.25;
+        arc.rotation.x = Math.PI / 2.28;
         scene.add(arc);
         disposables.push(arcGeo, arcMat);
 
         const group = new THREE.Group();
-        group.position.set(x, idx % 2 === 0 ? 0.25 : -0.25, (idx % 3 - 1) * 0.45);
+        group.position.set(x, idx % 2 === 0 ? 0.18 : -0.18, (idx % 3 - 1) * 0.45);
         scene.add(group);
 
-        const uniforms = {
-          uTime: { value: 0 },
-          uSeed: { value: idx * 3.7 + 1.1 },
-          uColorA: { value: new THREE.Color(project.planet.colorA) },
-          uColorB: { value: new THREE.Color(project.planet.colorB) },
-          uAtmos: { value: new THREE.Color(project.planet.atmosphere) },
-          uSelected: { value: project.id === selectedRef.current ? 1.0 : 0.0 },
-        };
-
-        const pGeo = new THREE.SphereGeometry(radius, isMob ? 24 : 38, isMob ? 24 : 38);
-        const pMat = new THREE.ShaderMaterial({
-          vertexShader: PLANET_VERT,
-          fragmentShader: PLANET_FRAG,
-          uniforms,
+        const pGeo = new THREE.SphereGeometry(radius, isMob ? 24 : 40, isMob ? 24 : 40);
+        const pMat = new THREE.MeshStandardMaterial({
+          map: project.planet.textureKind === 'earth' ? earthTex : moonTex,
+          normalMap: project.planet.textureKind === 'earth' ? normalTex : undefined,
+          bumpMap: project.planet.textureKind === 'moon' ? moonTex : undefined,
+          bumpScale: 0.035,
+          color: new THREE.Color(project.planet.tint),
+          roughness: project.planet.textureKind === 'earth' ? 0.58 : 0.85,
+          metalness: 0.08,
         });
         const pMesh = new THREE.Mesh(pGeo, pMat);
         pMesh.userData = { projectId: project.id };
@@ -190,20 +135,20 @@ export function ProjectSolarSystem({
         disposables.push(pGeo, pMat);
 
         if (project.planet.hasRing) {
-          const rGeo = new THREE.RingGeometry(radius * 1.32, radius * 1.88, 48);
+          const rGeo = new THREE.RingGeometry(radius * 1.32, radius * 1.86, 52);
           const rMat = new THREE.MeshBasicMaterial({
             color: new THREE.Color(project.planet.ringColor),
             side: THREE.DoubleSide,
             transparent: true,
-            opacity: 0.48,
+            opacity: 0.42,
           });
           const rMesh = new THREE.Mesh(rGeo, rMat);
-          rMesh.rotation.set(Math.PI * 0.39, 0.2, -0.2);
+          rMesh.rotation.set(Math.PI * 0.4, 0.22, -0.18);
           group.add(rMesh);
           disposables.push(rGeo, rMat);
         }
 
-        planetMeshes.push({ project, group, mesh: pMesh, uniforms, xPos: x });
+        planetEntries.push({ project, group, mesh: pMesh, mat: pMat, xPos: x });
       });
 
       const raycaster = new THREE.Raycaster();
@@ -213,7 +158,7 @@ export function ProjectSolarSystem({
         pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(pointer, camera);
-        const hits = raycaster.intersectObjects(planetMeshes.map((p) => p.mesh));
+        const hits = raycaster.intersectObjects(planetEntries.map((p) => p.mesh));
         if (hits[0]?.object?.userData?.projectId) {
           onSelectRef.current(hits[0].object.userData.projectId as string);
         }
@@ -222,7 +167,7 @@ export function ProjectSolarSystem({
       const onResize = () => {
         if (!hostRef.current) return;
         const nw = hostRef.current.clientWidth || 960;
-        const nh = hostRef.current.clientHeight || 360;
+        const nh = hostRef.current.clientHeight || 340;
         camera.aspect = nw / nh;
         camera.updateProjectionMatrix();
         renderer.setSize(nw, nh);
@@ -243,24 +188,18 @@ export function ProjectSolarSystem({
         if (paused) return;
 
         const t = clock.getElapsedTime();
-        const activePlanet = planetMeshes.find((p) => p.project.id === selectedRef.current);
-        const camTargetX = activePlanet ? activePlanet.xPos * 0.38 : 0;
-        const camTargetZ = activePlanet ? 11.4 : 13.5;
+        const activePlanet = planetEntries.find((p) => p.project.id === selectedRef.current);
+        const camTargetX = activePlanet ? activePlanet.xPos * 0.36 : 0;
+        const camTargetZ = activePlanet ? 11.2 : 13.0;
 
         camera.position.x = THREE.MathUtils.lerp(camera.position.x, camTargetX, 0.05);
         camera.position.z = THREE.MathUtils.lerp(camera.position.z, camTargetZ, 0.05);
         camera.lookAt(camera.position.x * 0.65, 0, 0);
 
-        planetMeshes.forEach((p, idx) => {
+        planetEntries.forEach((p, idx) => {
           const isSel = p.project.id === selectedRef.current;
-          p.uniforms.uTime.value = t;
-          p.uniforms.uSelected.value = THREE.MathUtils.lerp(
-            p.uniforms.uSelected.value,
-            isSel ? 1.0 : 0.0,
-            0.08
-          );
-          p.mesh.rotation.y = t * (0.14 + idx * 0.02);
-          p.group.position.y = Math.sin(t * 0.7 + idx * 1.1) * 0.16;
+          p.mesh.rotation.y = t * (0.12 + idx * 0.02);
+          p.group.position.y = Math.sin(t * 0.65 + idx * 1.1) * 0.12;
           const targetScale = isSel ? 1.24 : 0.94;
           p.group.scale.setScalar(THREE.MathUtils.lerp(p.group.scale.x, targetScale, 0.08));
         });
@@ -317,9 +256,9 @@ export function ProjectSolarSystem({
             >
               <span
                 aria-hidden="true"
-                className="h-14 w-14 rounded-full shadow-lg"
+                className="h-14 w-14 rounded-full border border-[var(--border-strong)] shadow-lg"
                 style={{
-                  background: `radial-gradient(circle at 32% 32%, ${p.planet.atmosphere}, ${p.planet.colorB} 45%, ${p.planet.colorA} 90%)`,
+                  background: `radial-gradient(circle at 30% 28%, #f8fafc 0%, ${p.planet.tint} 42%, #081426 92%)`,
                 }}
               />
               <span className="text-xs font-semibold text-[var(--text)]">{p.shortName}</span>

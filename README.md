@@ -1,17 +1,21 @@
-# Batchu Kamal Praneeth — Beyond the Horizon (3D Space Portfolio)
+# Batchu Kamal Praneeth — AI/ML & Software Engineer Portfolio
 
-Full-screen interactive cosmic 3D portfolio presenting verified AI/ML platforms, Hybrid RAG & Agentic AI architectures, cloud & DevOps automation, Microsoft Power BI analytics, ServiceNow AIOps, and Spring Boot microservices — engineered on a strict **₹0 additional budget**.
+Full-screen realistic 3D space portfolio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Three.js using real public-domain NASA imagery on a strict **₹0 additional budget**.
 
 Live Production URL: [https://kamal-portfolio-one-beta.vercel.app/](https://kamal-portfolio-one-beta.vercel.app/)
 
-## Architecture & Creative Stack
+## Architecture & Visual Assets
 
-- **Framework:** Next.js 16 (App Router), React 19, TypeScript (`strict`), Tailwind CSS v4
-- **Persistent Deep-Space 3D Engine (`CosmicCanvas`):** Full-bleed `100dvh` procedural Three.js WebGL environment featuring an astronomical horizon planet with custom GLSL multi-octave FBM surface shading, Rayleigh/Fresnel atmospheric scattering halo, tilted planetary ring dust bands with planet-umbra shadowing, volumetric-style nebula backdrop shaders, and multi-depth starfields across `#05030D`, `#17112F`, `#7952C7`, `#E9A85D`, and `#F5F1FF` — driven smoothly by native scroll across Destinations 01–07.
-- **Interactive 5-Planet Project Solar System (`ProjectSolarSystem`):** Procedural planetary shader worlds for PredictIQ (cobalt/silver), EKIA (cosmic violet), ServiceNow AIOps (graphite/emerald), AI Customer Support (warm amber), and P2P & Payroll (metallic industrial bronze-steel) with raycaster selection and smooth camera fly-to transitions.
-- **Destination 04 Interactive Topologies (`ArchitectureScene3D`):** Orbit-controllable Three.js service (`Octahedron`), database (`Cylinder`), AI model (`Icosahedron`), and cloud/infra (`Hexagonal Prism`) visualizer with directional packet flow + 2D schematic switcher.
-- **Dual Themes & Accessibility:** Deep Space Dark & Starlight Light themes (`html[data-theme]`), WCAG 2.2 AA semantics, `Ctrl+K` Command Palette, expandable navigation drawer with Quick Overview Mode, and Reduce Motion static astronomical SVG fallback (`StaticCosmicBackdrop`).
-- **Ask KAI (`/api/kai`):** Grounded server endpoint supporting optional Groq free-tier API (`GROQ_API_KEY`) with prompt-injection screening, IP rate limits, caching, timeout handling, and deterministic local fallback.
+- **Color Palette:** Deep Space `#02050C`, Midnight Navy `#081426`, Cosmic Blue `#244C78`, Ice Silver `#A7C7E7`, Starlight White `#F8FAFC`.
+- **3D Orbital Horizon (`CosmicCanvas`):** Three.js WebGL full-viewport scene combining NASA Visible Earth terrain (`earth-day.webp`), satellite normal relief (`earth-normal.webp`), ocean specular mask (`earth-specular.webp`), transparent atmospheric cloud deck (`earth-clouds.webp`), Rayleigh ice-silver atmospheric scattering shader, Lunar Reconnaissance Orbiter Moon sphere (`moon-surface.webp`), Hubble Ultra Deep Field background plane (`deep-galaxies.webp`), and layered starfields.
+- **Interactive 5-Planet Solar System (`ProjectSolarSystem`):** PBR textured planetary worlds for PredictIQ, EKIA, ServiceNow AIOps, AI Customer Support, and P2P & Payroll Microservices alongside accessible conventional navigation and real application screenshots.
+- **System Architecture (`ArchitectureScene3D`):** Orbit-controllable Three.js topology visualizer (`Octahedron` Services, `Cylinder` Databases, `Icosahedron` AI Models, `Hexagonal Prism` Infra) + 2D schematic switcher.
+- **Ask KAI (`/api/kai`):** Grounded portfolio assistant with optional Groq free-tier support (`GROQ_API_KEY`) and deterministic local fallback.
+
+## Asset Licenses & Attribution (`₹0` Verified)
+
+- **Earth Blue Marble, Normal, Specular, Cloud & Moon Maps:** NASA Visible Earth / Lunar Reconnaissance Orbiter imagery packaged under the [Three.js MIT License](https://github.com/mrdoob/three.js/blob/dev/LICENSE) (`examples/textures/planets/`).
+- **Hubble Deep-Field Galaxies (`PIA12110`):** NASA, ESA, and the HUDF09 Team — Public Domain (`https://images.nasa.gov/details/PIA12110`).
 
 ## Verification Commands
 

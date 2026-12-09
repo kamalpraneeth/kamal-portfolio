@@ -7,8 +7,8 @@ import { PORTFOLIO_PROFILE, PROJECTS } from '@/data/portfolio';
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#05030d' },
-    { media: '(prefers-color-scheme: light)', color: '#f7f4fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#02050c' },
+    { media: '(prefers-color-scheme: light)', color: '#f4f7fb' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(PORTFOLIO_PROFILE.siteUrl),
   title: 'Batchu Kamal Praneeth — AI/ML & Software Engineer',
   description:
-    'Interactive cosmic engineering portfolio of Batchu Kamal Praneeth — AI/ML & Software Engineer building PredictIQ, EKIA Hybrid RAG, ServiceNow AIOps, AI Customer Support, and P2P Microservices.',
+    'Batchu Kamal Praneeth — AI/ML & Software Engineer building intelligent systems and scalable software solutions across PredictIQ, EKIA Hybrid RAG, ServiceNow AIOps, AI Customer Support, and P2P Microservices.',
   alternates: {
     canonical: '/',
   },
@@ -29,8 +29,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: PORTFOLIO_PROFILE.siteUrl,
     title: 'Batchu Kamal Praneeth — AI/ML & Software Engineer',
-    description:
-      'Building intelligent systems. Engineering scalable solutions. Exploring what’s next.',
+    description: 'Building intelligent systems and scalable software solutions.',
     images: [
       {
         url: '/assets/projects/predictiq/01-executive-overview.webp',
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Batchu Kamal Praneeth — AI/ML & Software Engineer',
     description:
-      'Interactive 3D space portfolio showcasing PredictIQ, EKIA Hybrid RAG, ServiceNow AIOps, AI Support, and P2P Microservices.',
+      'Building intelligent systems and scalable software solutions across PredictIQ, EKIA Hybrid RAG, ServiceNow AIOps, AI Support, and P2P Microservices.',
     images: ['/assets/projects/predictiq/01-executive-overview.webp'],
   },
 };

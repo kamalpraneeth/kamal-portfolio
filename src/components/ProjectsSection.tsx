@@ -53,14 +53,14 @@ export function ProjectsSection({
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-3xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-            Destination 03 · Project Solar System
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+            Selected Work
           </p>
           <h2
             id="projects-heading"
             className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
           >
-            Five Procedural Worlds of Engineering Work
+            Five Planetary Systems of Engineering Work
           </h2>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             Select any planetary system below to inspect its capabilities, real application
@@ -100,7 +100,7 @@ export function ProjectsSection({
                 >
                   <span
                     className="h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: p.planet.colorB }}
+                    style={{ backgroundColor: p.planet.tint }}
                     aria-hidden="true"
                   />
                   {p.shortName}
@@ -135,7 +135,7 @@ export function ProjectsSection({
                     <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
                       <span
                         className="h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: project.planet.colorB }}
+                        style={{ backgroundColor: project.planet.tint }}
                         aria-hidden="true"
                       />
                       <span className="text-[var(--accent)]">{project.planet.planetLabel}</span>

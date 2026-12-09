@@ -17,8 +17,8 @@ export function EvidenceSection({
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-3xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-            Destination 05 · Engineering Evidence
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+            Engineering Evidence
           </p>
           <h2
             id="evidence-heading"

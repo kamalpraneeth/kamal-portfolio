@@ -3,46 +3,46 @@
 
 :root,
 html[data-theme='dark'] {
-  --bg: #05030d;
-  --bg-elev: #0a0618;
-  --cosmic-indigo: #17112f;
-  --surface: #0f0a21;
-  --surface-solid: #120d29;
-  --surface-hover: #1b143b;
-  --border: rgba(245, 241, 255, 0.11);
-  --border-strong: rgba(233, 168, 93, 0.32);
-  --text: #f5f1ff;
-  --text-secondary: #d6ceec;
-  --text-muted: #a498c7;
-  --accent: #e9a85d;
-  --accent-violet: #7952c7;
+  --bg: #02050c;
+  --bg-elev: #060e1c;
+  --navy: #081426;
+  --surface: #081426;
+  --surface-solid: #0a182e;
+  --surface-hover: #102442;
+  --border: rgba(167, 199, 231, 0.14);
+  --border-strong: rgba(167, 199, 231, 0.34);
+  --text: #f8fafc;
+  --text-secondary: #cbd9ea;
+  --text-muted: #93abc7;
+  --accent: #a7c7e7;
+  --accent-blue: #244c78;
   --accent-emerald: #34d399;
-  --btn-primary-bg: #f5f1ff;
-  --btn-primary-fg: #05030d;
-  --code-bg: #080514;
-  --shadow-soft: 0 28px 84px rgba(3, 2, 10, 0.72);
+  --btn-primary-bg: #f8fafc;
+  --btn-primary-fg: #02050c;
+  --code-bg: #050c18;
+  --shadow-soft: 0 28px 80px rgba(2, 5, 12, 0.78);
   color-scheme: dark;
 }
 
 html[data-theme='light'] {
-  --bg: #f7f4fc;
+  --bg: #f4f7fb;
   --bg-elev: #ffffff;
-  --cosmic-indigo: #ede8f8;
+  --navy: #e6eef7;
   --surface: #ffffff;
   --surface-solid: #ffffff;
-  --surface-hover: #ece6f7;
-  --border: rgba(23, 17, 47, 0.12);
-  --border-strong: rgba(121, 82, 199, 0.34);
-  --text: #120d29;
-  --text-secondary: #2a214a;
-  --text-muted: #554a78;
-  --accent: #9a5b13;
-  --accent-violet: #5b37a6;
+  --surface-hover: #e8eff8;
+  --border: rgba(8, 20, 38, 0.12);
+  --border-strong: rgba(36, 76, 120, 0.34);
+  --text: #081426;
+  --text-secondary: #1e324d;
+  --text-muted: #4b6280;
+  --accent: #244c78;
+  --accent-blue: #1b3b60;
   --accent-emerald: #047857;
-  --btn-primary-bg: #17112f;
-  --btn-primary-fg: #f5f1ff;
-  --code-bg: #120d29;
-  --shadow-soft: 0 24px 60px rgba(23, 17, 47, 0.08);
+  --btn-primary-bg: #081426;
+  --btn-primary-fg: #f8fafc;
+  --code-bg: #081426;
+  --shadow-soft: 0 24px 60px rgba(8, 20, 38, 0.08);
   color-scheme: light;
 }
 
@@ -70,10 +70,6 @@ body {
 
 .font-display {
   font-family: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
-}
-
-.font-mono-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .tabular-nums {

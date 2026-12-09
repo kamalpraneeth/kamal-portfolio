@@ -21,7 +21,7 @@ describe('Portfolio verified data integrity', () => {
       expect(proj.githubUrl).toMatch(/^https:\/\/github\.com\/kamalpraneeth\//);
       expect(proj.liveDemoUrl).toMatch(/^https:\/\//);
       expect(proj.screenshots.length).toBeGreaterThanOrEqual(1);
-      expect(proj.planet.colorA).toMatch(/^#/);
+      expect(proj.planet.tint).toMatch(/^#/);
     });
   });
 

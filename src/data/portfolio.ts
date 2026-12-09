@@ -56,8 +56,8 @@ export interface CaseStudyDetail {
 }
 
 export interface PlanetVisualSpec {
-  colorA: string;
-  colorB: string;
+  textureKind: 'earth' | 'moon';
+  tint: string;
   atmosphere: string;
   hasRing: boolean;
   ringColor: string;
@@ -146,9 +146,10 @@ export const PORTFOLIO_PROFILE = {
   name: 'Batchu Kamal Praneeth',
   shortName: 'BKP',
   title: 'AI/ML & Software Engineer',
-  heroStatement: 'Building intelligent systems. Engineering scalable solutions. Exploring what’s next.',
-  educationLine: '2026 B.Tech Computer Science and Engineering (AI & ML) Graduate',
-  availability: 'Open to Full-Time Opportunities',
+  heroStatement: 'Building intelligent systems and scalable software solutions.',
+  educationLine:
+    '2026 B.Tech Computer Science and Engineering (Artificial Intelligence & Machine Learning) Graduate',
+  availability: 'OPEN TO FULL-TIME OPPORTUNITIES',
   relocation: 'Open to Relocate',
   headline:
     'AI/ML · Generative AI & Agentic AI · Software Engineering · Data Analytics · Cloud & MLOps · Enterprise Automation',
@@ -311,7 +312,7 @@ export const EXPERTISE_CATEGORIES: readonly ExpertiseCategory[] = [
       'PredictIQ churn prediction (0.8391 XGBoost test ROC-AUC on IBM Telco 7,043 rows), 5-model sales forecasting, WDBC anomaly benchmark (0.9318 ROC-AUC), and TF-IDF + VADER + YOLOv8 triage in AI Support.',
     projects: ['PredictIQ', 'AI Customer Support Platform', 'ServiceNow AIOps'],
     skills: ['Python', 'XGBoost', 'Scikit-learn', 'SHAP', 'Isolation Forest', 'K-Means', 'VADER', 'DistilBERT + LoRA'],
-    color: '#60a5fa',
+    color: '#a7c7e7',
   },
   {
     id: 'genai-agentic',
@@ -325,7 +326,7 @@ export const EXPERTISE_CATEGORIES: readonly ExpertiseCategory[] = [
       'EKIA 6-node LangGraph StateGraph with Gemini 768d embeddings, pgvector HNSW + GIN RRF fusion (15/15 unseen pass, 100% citation validity), 429 failover, and PredictIQ read-only NL-to-SQL assistant (0.9778 eval score).',
     projects: ['EKIA', 'PredictIQ', 'AI Customer Support Platform', 'ServiceNow AIOps'],
     skills: ['LangGraph', 'LangChain', 'Hybrid RAG + RRF', 'Gemini Embeddings', 'Groq LLM', 'HITL Governance', 'NL-to-SQL'],
-    color: '#7952c7',
+    color: '#60a5fa',
   },
   {
     id: 'software-eng',
@@ -353,7 +354,7 @@ export const EXPERTISE_CATEGORIES: readonly ExpertiseCategory[] = [
       'Compiled a Power BI Desktop semantic model in PredictIQ (11 VertiPaq tables, 8 star relationships, 62 DAX measures across 5 report pages + drill-through) alongside cohort and statistical analysis.',
     projects: ['PredictIQ'],
     skills: ['Power BI', 'DAX', 'TMDL / .pbip', 'SQL Analytics', 'Pandas / NumPy', 'Statistical Testing', 'Plotly / Recharts'],
-    color: '#fbbf24',
+    color: '#93c5fd',
   },
   {
     id: 'cloud-devops',
@@ -367,7 +368,7 @@ export const EXPERTISE_CATEGORIES: readonly ExpertiseCategory[] = [
       'Provisioned & ephemerally verified 39 Terraform 1.11.2 AWS resources across 10 services in PredictIQ (11/11 checks, cleanly destroyed with 0 orphans) + LocalStack 3.8 CI + $0/mo Render/Vercel/Neon production hosting.',
     projects: ['PredictIQ', 'EKIA', 'P2P & Payroll Platform'],
     skills: ['Terraform 1.11.2', 'AWS (VPC/EC2/RDS/S3/ECR/Lambda)', 'LocalStack 3.8', 'Docker', 'Kubernetes & Helm', 'GitHub Actions'],
-    color: '#fb923c',
+    color: '#cbd5e1',
   },
   {
     id: 'mlops-data-eng',
@@ -532,13 +533,13 @@ export const PROJECTS: readonly PortfolioProject[] = [
     },
     architectureKey: 'predictiq-platform',
     planet: {
-      colorA: '#1d4ed8',
-      colorB: '#cbd5e1',
-      atmosphere: '#93c5fd',
+      textureKind: 'earth',
+      tint: '#dceafe',
+      atmosphere: '#a7c7e7',
       hasRing: true,
       ringColor: '#cbd5e1',
       orbitRadius: 2.3,
-      planetLabel: 'I · PredictIQ (Blue / Silver)',
+      planetLabel: 'PredictIQ',
     },
   },
   {
@@ -647,13 +648,13 @@ export const PROJECTS: readonly PortfolioProject[] = [
     },
     architectureKey: 'ekia-rag',
     planet: {
-      colorA: '#2e1065',
-      colorB: '#7952c7',
-      atmosphere: '#c4b5fd',
+      textureKind: 'moon',
+      tint: '#8ab4e8',
+      atmosphere: '#60a5fa',
       hasRing: true,
-      ringColor: '#7952c7',
+      ringColor: '#a7c7e7',
       orbitRadius: 3.6,
-      planetLabel: 'II · EKIA (Cosmic Violet)',
+      planetLabel: 'EKIA',
     },
   },
   {
@@ -722,13 +723,13 @@ export const PROJECTS: readonly PortfolioProject[] = [
     },
     architectureKey: 'servicenow-aiops',
     planet: {
-      colorA: '#1f2937',
-      colorB: '#059669',
+      textureKind: 'earth',
+      tint: '#6ee7b7',
       atmosphere: '#34d399',
       hasRing: false,
       ringColor: '#34d399',
       orbitRadius: 4.9,
-      planetLabel: 'III · ServiceNow AIOps (Graphite / Emerald)',
+      planetLabel: 'ServiceNow AIOps',
     },
   },
   {
@@ -803,13 +804,13 @@ export const PROJECTS: readonly PortfolioProject[] = [
     },
     architectureKey: 'predictiq-ml',
     planet: {
-      colorA: '#78350f',
-      colorB: '#e9a85d',
-      atmosphere: '#fcd34d',
+      textureKind: 'moon',
+      tint: '#d8dee9',
+      atmosphere: '#cbd5e1',
       hasRing: false,
-      ringColor: '#e9a85d',
+      ringColor: '#a7c7e7',
       orbitRadius: 6.2,
-      planetLabel: 'IV · AI Support (Warm Amber)',
+      planetLabel: 'AI Support Platform',
     },
   },
   {
@@ -880,13 +881,13 @@ export const PROJECTS: readonly PortfolioProject[] = [
     },
     architectureKey: 'fullstack-microservices',
     planet: {
-      colorA: '#334155',
-      colorB: '#b45309',
-      atmosphere: '#cbd5e1',
+      textureKind: 'moon',
+      tint: '#94a3b8',
+      atmosphere: '#a7c7e7',
       hasRing: true,
-      ringColor: '#e9a85d',
+      ringColor: '#a7c7e7',
       orbitRadius: 7.5,
-      planetLabel: 'V · P2P & Payroll (Metallic Industrial)',
+      planetLabel: 'P2P & Payroll',
     },
   },
 ];
@@ -899,12 +900,12 @@ export const ARCHITECTURES: readonly ArchitectureGraph[] = [
     subtitle: 'Distinguishes ephemeral Terraform AWS verification (39 resources, torn down cleanly) from LocalStack CI and Render+Neon live hosting.',
     flow: 'React 18 SPA → FastAPI (90 Ops) → Pandera & Kimball ETL / XGBoost + SHAP / pgvector RAG → Power BI (62 DAX) & MLflow → Terraform AWS (39 Res)',
     nodes: [
-      { id: 'ui', label: 'React 18 + TS SPA', sub: 'Multi-Tenant UI', layer: 'Service · UI', kind: 'service', desc: 'Interactive dashboards, SHAP charts, dataset workspace uploads, and grounded NL-to-SQL AI copilot.', tech: ['React 18', 'TypeScript', 'Plotly / Recharts'], pos3d: [-4.5, 0.7, 0.8], pos2d: [40, 110], color: '#e9a85d' },
-      { id: 'api', label: 'FastAPI (90 Ops)', sub: 'PyJWT + Argon2id', layer: 'Service · API', kind: 'service', desc: 'Async REST backend enforcing tenant isolation, read-only SQL checks, and model/RAG endpoints.', tech: ['FastAPI', 'PyJWT', 'Pandera'], pos3d: [-2.2, 0.7, 0.2], pos2d: [220, 110], color: '#e9a85d' },
+      { id: 'ui', label: 'React 18 + TS SPA', sub: 'Multi-Tenant UI', layer: 'Service · UI', kind: 'service', desc: 'Interactive dashboards, SHAP charts, dataset workspace uploads, and grounded NL-to-SQL AI copilot.', tech: ['React 18', 'TypeScript', 'Plotly / Recharts'], pos3d: [-4.5, 0.7, 0.8], pos2d: [40, 110], color: '#a7c7e7' },
+      { id: 'api', label: 'FastAPI (90 Ops)', sub: 'PyJWT + Argon2id', layer: 'Service · API', kind: 'service', desc: 'Async REST backend enforcing tenant isolation, read-only SQL checks, and model/RAG endpoints.', tech: ['FastAPI', 'PyJWT', 'Pandera'], pos3d: [-2.2, 0.7, 0.2], pos2d: [220, 110], color: '#a7c7e7' },
       { id: 'etl', label: 'Kimball Star ETL', sub: '11 PG16 Tables', layer: 'Database · Warehouse', kind: 'database', desc: 'SHA-256 deduplicated multi-format uploads feeding dim_date/customer/product/region + fact_sales + pgvector.', tech: ['PostgreSQL 16', 'pgvector', 'Alembic'], pos3d: [0, 1.5, -0.8], pos2d: [420, 42], color: '#34d399' },
-      { id: 'ml', label: 'ML + SHAP + RAG', sub: '4 Pipelines + Groq', layer: 'AI Model · Inference', kind: 'ai', desc: 'Churn (0.8391 Telco), 5-model Forecast, RFM, Isolation Forest (0.9318 WDBC), SHAP & NL-to-SQL.', tech: ['XGBoost', 'SHAP', 'MLflow + Evidently'], pos3d: [0, -0.5, 1.1], pos2d: [420, 178], color: '#7952c7' },
-      { id: 'pbi', label: 'Power BI (.pbix)', sub: '62 DAX · 5 Pages', layer: 'Analytics BI', kind: 'service', desc: 'Compiled 11-table VertiPaq star model surfacing executive KPIs and predictive insights.', tech: ['Power BI', 'TMDL / .pbip', '62 DAX'], pos3d: [2.4, 1.4, 0.6], pos2d: [640, 42], color: '#fbbf24' },
-      { id: 'aws', label: 'AWS IaC + K8s CI', sub: 'Terraform 39 Res', layer: 'Infrastructure · Cloud', kind: 'infra', desc: 'Verified ephemerally on AWS (VPC, EC2, RDS, S3, Lambda, ECR) & torn down; LocalStack + kind K8s CI + Render live.', tech: ['Terraform 1.11.2', 'LocalStack', 'kind + Helm'], pos3d: [2.6, -0.6, -0.7], pos2d: [640, 178], color: '#fb923c' },
+      { id: 'ml', label: 'ML + SHAP + RAG', sub: '4 Pipelines + Groq', layer: 'AI Model · Inference', kind: 'ai', desc: 'Churn (0.8391 Telco), 5-model Forecast, RFM, Isolation Forest (0.9318 WDBC), SHAP & NL-to-SQL.', tech: ['XGBoost', 'SHAP', 'MLflow + Evidently'], pos3d: [0, -0.5, 1.1], pos2d: [420, 178], color: '#60a5fa' },
+      { id: 'pbi', label: 'Power BI (.pbix)', sub: '62 DAX · 5 Pages', layer: 'Analytics BI', kind: 'service', desc: 'Compiled 11-table VertiPaq star model surfacing executive KPIs and predictive insights.', tech: ['Power BI', 'TMDL / .pbip', '62 DAX'], pos3d: [2.4, 1.4, 0.6], pos2d: [640, 42], color: '#a7c7e7' },
+      { id: 'aws', label: 'AWS IaC + K8s CI', sub: 'Terraform 39 Res', layer: 'Infrastructure · Cloud', kind: 'infra', desc: 'Verified ephemerally on AWS (VPC, EC2, RDS, S3, Lambda, ECR) & torn down; LocalStack + kind K8s CI + Render live.', tech: ['Terraform 1.11.2', 'LocalStack', 'kind + Helm'], pos3d: [2.6, -0.6, -0.7], pos2d: [640, 178], color: '#94a3b8' },
     ],
     edges: [
       ['ui', 'api'],
@@ -924,12 +925,12 @@ export const ARCHITECTURES: readonly ArchitectureGraph[] = [
     subtitle: '100% $0/mo Vercel Hobby + Render Free + Neon PG16 stack (zero AWS / zero Terraform).',
     flow: 'Next.js 16.5 SSE → PyJWT & 4-Tier ACL → LangGraph Router + HITL → Gemini 768d Embeddings → pgvector HNSW + GIN RRF → Groq LLM → Citation Guardrail',
     nodes: [
-      { id: 'query', label: 'Next.js 16.5 SSE', sub: 'Vercel Hobby Client', layer: 'Service · UI', kind: 'service', desc: 'Streaming Q&A workspace, demo clearance badge, and clickable [Source N] citation drawers.', tech: ['Next.js 16.5', 'TypeScript', 'SSE'], pos3d: [-4.6, 0.2, 0.8], pos2d: [40, 110], color: '#e9a85d' },
-      { id: 'auth', label: 'PyJWT + 4-Tier ACL', sub: 'SQL Pre-Filtering', layer: 'Infrastructure · Security', kind: 'infra', desc: 'Enforces clearance (public..restricted) and Neon-backed UTC daily request/token quota limits.', tech: ['PyJWT', '4-Tier ACL', 'Quota Guard'], pos3d: [-2.6, 0.9, 0.1], pos2d: [200, 110], color: '#fb923c' },
-      { id: 'router', label: 'LangGraph Router', sub: '6-Node + HITL', layer: 'AI Model · Orchestration', kind: 'ai', desc: 'Detects prompt injection, routes retrieval vs tools, and supports Human-in-the-Loop approvals.', tech: ['LangGraph', 'HITL', 'Injection Guard'], pos3d: [-0.8, 0.1, -0.7], pos2d: [365, 110], color: '#7952c7' },
-      { id: 'emb', label: 'Gemini 768d Emb', sub: 'gemini-embedding-001', layer: 'AI Model · Embeddings', kind: 'ai', desc: 'Task-typed dense query/document embeddings lifting paraphrase similarity by +384%.', tech: ['Gemini 768d', 'LRU Cache'], pos3d: [1.0, 1.4, 0.6], pos2d: [535, 42], color: '#7952c7' },
+      { id: 'query', label: 'Next.js 16.5 SSE', sub: 'Vercel Hobby Client', layer: 'Service · UI', kind: 'service', desc: 'Streaming Q&A workspace, demo clearance badge, and clickable [Source N] citation drawers.', tech: ['Next.js 16.5', 'TypeScript', 'SSE'], pos3d: [-4.6, 0.2, 0.8], pos2d: [40, 110], color: '#a7c7e7' },
+      { id: 'auth', label: 'PyJWT + 4-Tier ACL', sub: 'SQL Pre-Filtering', layer: 'Infrastructure · Security', kind: 'infra', desc: 'Enforces clearance (public..restricted) and Neon-backed UTC daily request/token quota limits.', tech: ['PyJWT', '4-Tier ACL', 'Quota Guard'], pos3d: [-2.6, 0.9, 0.1], pos2d: [200, 110], color: '#94a3b8' },
+      { id: 'router', label: 'LangGraph Router', sub: '6-Node + HITL', layer: 'AI Model · Orchestration', kind: 'ai', desc: 'Detects prompt injection, routes retrieval vs tools, and supports Human-in-the-Loop approvals.', tech: ['LangGraph', 'HITL', 'Injection Guard'], pos3d: [-0.8, 0.1, -0.7], pos2d: [365, 110], color: '#60a5fa' },
+      { id: 'emb', label: 'Gemini 768d Emb', sub: 'gemini-embedding-001', layer: 'AI Model · Embeddings', kind: 'ai', desc: 'Task-typed dense query/document embeddings lifting paraphrase similarity by +384%.', tech: ['Gemini 768d', 'LRU Cache'], pos3d: [1.0, 1.4, 0.6], pos2d: [535, 42], color: '#60a5fa' },
       { id: 'rrf', label: 'pgvector + GIN RRF', sub: 'Neon PG16 Hybrid', layer: 'Database · Vector Store', kind: 'database', desc: 'Fuses SQL ACL-scoped HNSW vector cosine search and GIN lexical search with Reciprocal Rank Fusion.', tech: ['pgvector HNSW', 'GIN FTS', 'RRF'], pos3d: [1.2, -0.7, 0.8], pos2d: [535, 178], color: '#34d399' },
-      { id: 'llm', label: 'Groq LLM + Guard', sub: 'gpt-oss-120b + Cite', layer: 'AI Model · Synthesis', kind: 'ai', desc: 'Synthesizes citations with qwen/qwen3.8-27b 429 fallback and strict [Source N] validation.', tech: ['gpt-oss-120b', 'v3_unseen 15/15'], pos3d: [3.6, 0.2, -0.2], pos2d: [760, 110], color: '#7952c7' },
+      { id: 'llm', label: 'Groq LLM + Guard', sub: 'gpt-oss-120b + Cite', layer: 'AI Model · Synthesis', kind: 'ai', desc: 'Synthesizes citations with qwen/qwen3.8-27b 429 fallback and strict [Source N] validation.', tech: ['gpt-oss-120b', 'v3_unseen 15/15'], pos3d: [3.6, 0.2, -0.2], pos2d: [760, 110], color: '#60a5fa' },
     ],
     edges: [
       ['query', 'auth'],
@@ -947,10 +948,10 @@ export const ARCHITECTURES: readonly ArchitectureGraph[] = [
     subtitle: 'Keeps ServiceNow x_snc_ai_ops as authoritative system of record with confidence-gated automation & audit logging.',
     flow: 'Triage Portal → FastAPI AI Gateway (TF-IDF + Groq) → Duplicate & KB Check → 3-Tier Router (>=90 / 70-89 / <70) → ServiceNow x_snc_ai_ops & u_ai_audit_trail',
     nodes: [
-      { id: 'portal', label: 'AIOps Triage Portal', sub: 'Vercel Frontend', layer: 'Service · UI', kind: 'service', desc: 'Submits incident text, previews live classification confidence, and exposes manager HITL overrides.', tech: ['Vercel Static', 'Decision Console'], pos3d: [-4.2, 0.2, 0.7], pos2d: [40, 110], color: '#e9a85d' },
-      { id: 'gw', label: 'FastAPI AI Gateway', sub: 'NLP + Groq 70B', layer: 'AI Model · Inference', kind: 'ai', desc: 'Runs sentiment, TF-IDF + Groq llama-3.3-70b analysis, duplicate incident matching, and KB search.', tech: ['FastAPI', 'Groq llama-3.3-70b', 'TF-IDF'], pos3d: [-1.8, 0.8, 0.1], pos2d: [240, 110], color: '#7952c7' },
-      { id: 'router', label: '3-Tier Router', sub: 'Confidence Bands', layer: 'Infrastructure · Governance', kind: 'infra', desc: '>=90% Auto-Approve, 70–89% Manager Pending Review, <70% Manual Classification.', tech: ['Confidence Router', 'HITL Gate'], pos3d: [0.6, 0.0, -0.5], pos2d: [460, 110], color: '#fb923c' },
-      { id: 'sno', label: 'x_snc_ai_ops', sub: 'Scripted REST', layer: 'Service · ITSM', kind: 'service', desc: 'IntakeAPI.js, AIOpsIncidentEngine.js, and AIOpsAutoEscalation.js inside ServiceNow PDI.', tech: ['ServiceNow CAD', 'Scripted REST'], pos3d: [3.2, 0.9, 0.6], pos2d: [700, 42], color: '#e9a85d' },
+      { id: 'portal', label: 'AIOps Triage Portal', sub: 'Vercel Frontend', layer: 'Service · UI', kind: 'service', desc: 'Submits incident text, previews live classification confidence, and exposes manager HITL overrides.', tech: ['Vercel Static', 'Decision Console'], pos3d: [-4.2, 0.2, 0.7], pos2d: [40, 110], color: '#a7c7e7' },
+      { id: 'gw', label: 'FastAPI AI Gateway', sub: 'NLP + Groq 70B', layer: 'AI Model · Inference', kind: 'ai', desc: 'Runs sentiment, TF-IDF + Groq llama-3.3-70b analysis, duplicate incident matching, and KB search.', tech: ['FastAPI', 'Groq llama-3.3-70b', 'TF-IDF'], pos3d: [-1.8, 0.8, 0.1], pos2d: [240, 110], color: '#60a5fa' },
+      { id: 'router', label: '3-Tier Router', sub: 'Confidence Bands', layer: 'Infrastructure · Governance', kind: 'infra', desc: '>=90% Auto-Approve, 70–89% Manager Pending Review, <70% Manual Classification.', tech: ['Confidence Router', 'HITL Gate'], pos3d: [0.6, 0.0, -0.5], pos2d: [460, 110], color: '#94a3b8' },
+      { id: 'sno', label: 'x_snc_ai_ops', sub: 'Scripted REST', layer: 'Service · ITSM', kind: 'service', desc: 'IntakeAPI.js, AIOpsIncidentEngine.js, and AIOpsAutoEscalation.js inside ServiceNow PDI.', tech: ['ServiceNow CAD', 'Scripted REST'], pos3d: [3.2, 0.9, 0.6], pos2d: [700, 42], color: '#a7c7e7' },
       { id: 'audit', label: 'u_ai_audit_trail', sub: 'Compliance Ledger', layer: 'Database · Audit Log', kind: 'database', desc: 'Persists prompt versions, model confidence scores, and human override justifications.', tech: ['Custom Table', 'Audit Log'], pos3d: [3.2, -0.7, -0.6], pos2d: [700, 178], color: '#34d399' },
     ],
     edges: [
@@ -969,10 +970,10 @@ export const ARCHITECTURES: readonly ArchitectureGraph[] = [
     flow: 'Feature Store → Churn (0.8391) · Forecasting · RFM · Isolation Forest (0.9318) → SHAP Explainer → MLflow Registry & Power BI (62 DAX)',
     nodes: [
       { id: 'fs', label: 'Feature Engineering', sub: 'Holdout Splits', layer: 'Database · Features', kind: 'database', desc: 'Builds leakage-free behavioral, lag, and RFM features from cleaned star-schema tables.', tech: ['Pandas / NumPy', 'TimeSeriesSplit'], pos3d: [-4.2, 0.2, 0.5], pos2d: [40, 110], color: '#34d399' },
-      { id: 'models', label: '4 ML Engines', sub: 'XGB · Ridge · KMeans · IF', layer: 'AI Model · Modeling', kind: 'ai', desc: 'Trains calibrated classification, forecasting, segmentation, and anomaly detection pipelines.', tech: ['XGBoost', 'Scikit-learn'], pos3d: [-1.6, 0.8, 0.1], pos2d: [250, 110], color: '#7952c7' },
-      { id: 'shap', label: 'SHAP Explainer', sub: 'Global & Local', layer: 'AI Model · Explainable AI', kind: 'ai', desc: 'Computes feature attribution drivers globally and per customer risk score.', tech: ['SHAP Tree/Linear', 'Feature Attribution'], pos3d: [1.0, -0.2, 0.6], pos2d: [470, 110], color: '#7952c7' },
-      { id: 'mlf', label: 'MLflow + Evidently', sub: 'Lineage & PSI Drift', layer: 'Infrastructure · MLOps', kind: 'infra', desc: 'Logs artifacts to Neon PG16 + S3, enforces champion gates, and tracks covariate drift.', tech: ['MLflow', 'Evidently AI'], pos3d: [3.4, 0.9, -0.4], pos2d: [700, 42], color: '#fb923c' },
-      { id: 'bi', label: 'Power BI Desktop', sub: '11 Tables · 62 DAX', layer: 'Service · BI Analytics', kind: 'service', desc: 'Delivered via compiled .pbix and versioned .pbip TMDL model across 5 executive views.', tech: ['Power BI', '62 DAX Measures'], pos3d: [3.4, -0.7, 0.5], pos2d: [700, 178], color: '#e9a85d' },
+      { id: 'models', label: '4 ML Engines', sub: 'XGB · Ridge · KMeans · IF', layer: 'AI Model · Modeling', kind: 'ai', desc: 'Trains calibrated classification, forecasting, segmentation, and anomaly detection pipelines.', tech: ['XGBoost', 'Scikit-learn'], pos3d: [-1.6, 0.8, 0.1], pos2d: [250, 110], color: '#60a5fa' },
+      { id: 'shap', label: 'SHAP Explainer', sub: 'Global & Local', layer: 'AI Model · Explainable AI', kind: 'ai', desc: 'Computes feature attribution drivers globally and per customer risk score.', tech: ['SHAP Tree/Linear', 'Feature Attribution'], pos3d: [1.0, -0.2, 0.6], pos2d: [470, 110], color: '#60a5fa' },
+      { id: 'mlf', label: 'MLflow + Evidently', sub: 'Lineage & PSI Drift', layer: 'Infrastructure · MLOps', kind: 'infra', desc: 'Logs artifacts to Neon PG16 + S3, enforces champion gates, and tracks covariate drift.', tech: ['MLflow', 'Evidently AI'], pos3d: [3.4, 0.9, -0.4], pos2d: [700, 42], color: '#94a3b8' },
+      { id: 'bi', label: 'Power BI Desktop', sub: '11 Tables · 62 DAX', layer: 'Service · BI Analytics', kind: 'service', desc: 'Delivered via compiled .pbix and versioned .pbip TMDL model across 5 executive views.', tech: ['Power BI', '62 DAX Measures'], pos3d: [3.4, -0.7, 0.5], pos2d: [700, 178], color: '#a7c7e7' },
     ],
     edges: [
       ['fs', 'models'],
@@ -988,9 +989,9 @@ export const ARCHITECTURES: readonly ArchitectureGraph[] = [
     subtitle: 'Decoupled REST financial domains with 422/503 failure isolation and DB unique-key idempotency.',
     flow: 'React 19 Ledger Console (394 kB split) → Procurement (:8081) · Invoice (:8082) · Payroll (:8083) → 422/503 Guards + Unique (employee_id, pay_month)',
     nodes: [
-      { id: 'rc', label: 'Ledger Console', sub: 'React 19 + TS', layer: 'Service · UI', kind: 'service', desc: 'Lazy route-split financial UI cutting entry chunk size from 791 kB to 394 kB.', tech: ['React 19', 'Tailwind v4', 'TanStack Query'], pos3d: [-4.2, 0.2, 0.6], pos2d: [40, 110], color: '#e9a85d' },
-      { id: 'proc', label: 'Procurement :8081', sub: 'PO Auto/Approval Rules', layer: 'Service · Spring Boot', kind: 'service', desc: 'Auto-approves POs <= $10k and holds higher amounts for manual sign-off.', tech: ['Java 17', 'Spring Boot 3.x'], pos3d: [-1.2, 1.3, 0.2], pos2d: [280, 40], color: '#e9a85d' },
-      { id: 'inv', label: 'Invoice :8082', sub: '422 / 503 PO Guard', layer: 'Service · Spring Boot', kind: 'service', desc: 'Validates upstream approved POs via RestTemplate + Mirror DTOs without entity coupling.', tech: ['Mirror DTO', '422 / 503 Fault Handling'], pos3d: [-1.0, -0.7, -0.4], pos2d: [280, 178], color: '#e9a85d' },
+      { id: 'rc', label: 'Ledger Console', sub: 'React 19 + TS', layer: 'Service · UI', kind: 'service', desc: 'Lazy route-split financial UI cutting entry chunk size from 791 kB to 394 kB.', tech: ['React 19', 'Tailwind v4', 'TanStack Query'], pos3d: [-4.2, 0.2, 0.6], pos2d: [40, 110], color: '#a7c7e7' },
+      { id: 'proc', label: 'Procurement :8081', sub: 'PO Auto/Approval Rules', layer: 'Service · Spring Boot', kind: 'service', desc: 'Auto-approves POs <= $10k and holds higher amounts for manual sign-off.', tech: ['Java 17', 'Spring Boot 3.x'], pos3d: [-1.2, 1.3, 0.2], pos2d: [280, 40], color: '#a7c7e7' },
+      { id: 'inv', label: 'Invoice :8082', sub: '422 / 503 PO Guard', layer: 'Service · Spring Boot', kind: 'service', desc: 'Validates upstream approved POs via RestTemplate + Mirror DTOs without entity coupling.', tech: ['Mirror DTO', '422 / 503 Fault Handling'], pos3d: [-1.0, -0.7, -0.4], pos2d: [280, 178], color: '#a7c7e7' },
       { id: 'pay', label: 'Payroll :8083', sub: 'Unique Key Idempotent', layer: 'Database · JPA Constraint', kind: 'database', desc: 'Enforces unique (employee_id, pay_month) DB index preventing duplicate runs.', tech: ['JPA Constraint', '48 JUnit Tests'], pos3d: [2.2, 0.2, 0.4], pos2d: [560, 110], color: '#34d399' },
     ],
     edges: [

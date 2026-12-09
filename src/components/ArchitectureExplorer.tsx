@@ -40,7 +40,7 @@ function Simplified2DDiagram({
               y1={from.pos2d[1]}
               x2={to.pos2d[0]}
               y2={to.pos2d[1]}
-              stroke={highlighted ? '#e9a85d' : 'var(--border-strong)'}
+              stroke={highlighted ? '#a7c7e7' : 'var(--border-strong)'}
               strokeWidth={highlighted ? 2.4 : 1.3}
               strokeDasharray={highlighted ? undefined : '4 3'}
             />
@@ -141,8 +141,8 @@ export function ArchitectureExplorer({
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-3xl space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-              Destination 04 · Inside the Systems
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+              System Architecture
             </p>
             <h2
               id="architecture-heading"
@@ -239,7 +239,7 @@ export function ArchitectureExplorer({
             {/* Node Type Legend */}
             <div className="flex flex-wrap items-center gap-4 text-[11px] text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rotate-45 bg-[#e9a85d]" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 rotate-45 bg-[#a7c7e7]" aria-hidden="true" />
                 Service / UI (Octahedron)
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -247,11 +247,11 @@ export function ArchitectureExplorer({
                 Database / Store (Cylinder)
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 bg-[#7952c7]" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 bg-[#60a5fa]" aria-hidden="true" />
                 AI / LLM Model (Icosahedron)
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 bg-[#fb923c]" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 bg-[#94a3b8]" aria-hidden="true" />
                 Infra / Governance (Hex Prism)
               </span>
             </div>

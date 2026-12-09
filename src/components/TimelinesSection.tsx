@@ -13,14 +13,14 @@ export function TimelinesSection() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-3xl space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-            Destination 06 · Professional Journey
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+            Experience &amp; Education
           </p>
           <h2
             id="experience-heading"
             className="font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
           >
-            Orbital Timeline of Internships &amp; Education
+            Internships &amp; Academic Foundation
           </h2>
         </div>
 
@@ -80,12 +80,12 @@ export function TimelinesSection() {
               Academic Credentials
             </h3>
 
-            <div className="relative space-y-7 border-l-2 border-[var(--accent-violet)]/50 pl-6">
+            <div className="relative space-y-7 border-l-2 border-[var(--border-strong)] pl-6">
               {PORTFOLIO_PROFILE.education.map((edu) => (
                 <article key={edu.id} className="relative space-y-2">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-[var(--accent-violet)] bg-[var(--bg)]"
+                    className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-[var(--accent)] bg-[var(--bg)]"
                   />
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>

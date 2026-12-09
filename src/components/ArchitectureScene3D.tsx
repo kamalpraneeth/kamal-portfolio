@@ -12,8 +12,8 @@ function createLabelSpriteTexture(THREE: typeof import('three'), text: string, s
   if (!ctx) return null;
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = selected ? '#0b0618' : 'rgba(10, 6, 24, 0.9)';
-  ctx.strokeStyle = selected ? '#e9a85d' : 'rgba(245, 241, 255, 0.28)';
+  ctx.fillStyle = selected ? '#060e1c' : 'rgba(8, 20, 38, 0.92)';
+  ctx.strokeStyle = selected ? '#a7c7e7' : 'rgba(167, 199, 231, 0.28)';
   ctx.lineWidth = selected ? 3 : 2;
 
   const r = 14;
@@ -127,7 +127,7 @@ export default function ArchitectureScene3D({
       const ambient = new THREE.AmbientLight(0xffffff, 0.9);
       const dirLight = new THREE.DirectionalLight(0xffffff, 1.4);
       dirLight.position.set(5, 8, 6);
-      const pt = new THREE.PointLight(0xe9a85d, 1.3, 24);
+      const pt = new THREE.PointLight(0xa7c7e7, 1.35, 24);
       pt.position.set(-5, -3, 4);
       scene.add(ambient, dirLight, pt);
 

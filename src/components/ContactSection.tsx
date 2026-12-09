@@ -49,14 +49,14 @@ export function ContactSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-6">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                Destination 07 · Final Horizon
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                Contact
               </p>
               <h2
                 id="contact-heading"
                 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text)] sm:text-5xl"
               >
-                Exploring What&rsquo;s Next Together
+                Get in Touch
               </h2>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                 Open to full-time roles across AI/ML Engineering, Generative AI, Full-Stack Software

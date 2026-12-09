@@ -174,7 +174,7 @@ export function PortfolioApp() {
               <span
                 className={`h-2 w-2 rounded-full transition ${
                   activeDestination === ch.code
-                    ? 'scale-125 bg-[var(--accent)] shadow-[0_0_8px_rgba(233,168,93,0.7)]'
+                    ? 'scale-125 bg-[var(--accent)] shadow-[0_0_8px_rgba(167,199,231,0.65)]'
                     : 'bg-[var(--border-strong)] group-hover:bg-[var(--text)]'
                 }`}
               />
@@ -203,7 +203,7 @@ export function PortfolioApp() {
           </Suspense>
         ) : (
           <>
-            <HeroSection onOpenResumeQuickView={() => setResumeOpen(true)} />
+            <HeroSection />
             <ExpertiseSection />
             <ProjectsSection
               onInspectArchitecture={handleInspectArchitecture}
@@ -232,7 +232,7 @@ export function PortfolioApp() {
               {PORTFOLIO_PROFILE.name} — {PORTFOLIO_PROFILE.title}
             </p>
             <p className="mt-0.5">
-              Beyond the Horizon · Built with Next.js, TypeScript, Three.js GLSL shaders &amp; Tailwind CSS
+              Next.js · TypeScript · Three.js Astronomical WebGL &amp; Tailwind CSS
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
