@@ -16,7 +16,16 @@ export interface CertificationItem {
   badge: string;
   short: string;
   detail: string;
-  image?: string;
+  image: string;
+  pdfUrl?: string;
+  verifyUrl?: string;
+  examCode?: string;
+  category?: string;
+  issueDate?: string;
+  expirationDate?: string;
+  credentialId?: string;
+  certificationNumber?: string;
+  status?: string;
 }
 
 export interface ExpertiseCategory {
@@ -43,6 +52,8 @@ export interface ProjectScreenshot {
   title: string;
   caption: string;
   tag: string;
+  pdfUrl?: string;
+  verifyUrl?: string;
 }
 
 export interface CaseStudyDetail {
@@ -157,7 +168,7 @@ export const PORTFOLIO_PROFILE = {
   github: 'https://github.com/kamalpraneeth',
   linkedin: 'https://linkedin.com/in/kamal-praneeth-batchu-352b68258',
   siteUrl: 'https://kamal-portfolio-one-beta.vercel.app',
-  resumeUrl: '/assets/Batchu_Kamal_Praneeth_Resume.pdf',
+  resumeUrl: '/assets/Batchu_Kamal_Praneeth_Resume.pdf?v=20261226',
   resumeFile: 'Batchu_Kamal_Praneeth_Resume.pdf',
   highlights: [
     'Artificial Intelligence & Machine Learning',
@@ -223,12 +234,50 @@ export const PORTFOLIO_PROFILE = {
   ] satisfies readonly ExperienceItem[],
   certifications: [
     {
+      id: 'ms-sql-ai',
+      kind: 'professional',
+      title: 'Microsoft Certified: SQL AI Developer Associate',
+      issuer: 'Microsoft',
+      badge: 'ASSOCIATE CERTIFICATION',
+      short: 'Microsoft SQL AI Developer (DP-800)',
+      examCode: 'DP-800',
+      category: 'Associate Certification',
+      issueDate: 'December 20, 2026',
+      expirationDate: 'December 20, 2027',
+      credentialId: 'C6FF646C76AB104D',
+      certificationNumber: '6403B2-9ED2CC',
+      status: 'Active',
+      detail: 'Exam DP-800 · Issued Dec 20, 2026 · Expires Dec 20, 2027 · ID: C6FF646C76AB104D',
+      image: '/assets/certificates/microsoft-sql-ai-developer-associate.webp',
+    },
+    {
+      id: 'oracle-agentic-ai',
+      kind: 'professional',
+      title: 'Agentic AI Certified Foundations Associate',
+      issuer: 'Oracle University',
+      badge: 'FOUNDATIONS ASSOCIATE',
+      short: 'Oracle Agentic AI (1Z0-1157-26)',
+      examCode: '1Z0-1157-26',
+      category: 'Foundations Associate Certification',
+      issueDate: 'December 11, 2026',
+      expirationDate: 'December 11, 2028',
+      certificationNumber: '334115503AAI26OFA',
+      status: 'Active',
+      detail: 'Exam 1Z0-1157-26 · Issued Dec 11, 2026 · Expires Dec 11, 2028 · Cert No. 334115503AAI26OFA',
+      image: '/assets/certificates/oracle-agentic-ai-foundations-associate.webp',
+      pdfUrl: '/assets/certificates/oracle-agentic-ai-foundations-associate.pdf',
+      verifyUrl:
+        'https://catalog-education.oracle.com/ords/certview/sharebadge?id=78f6374ad511644ac9f92535c8812c2f7e1c4153668182a29e6c98eb84b7ffee',
+    },
+    {
       id: 'sn-cad',
       kind: 'professional',
       title: 'ServiceNow Certified Application Developer (CAD)',
       issuer: 'ServiceNow',
       badge: 'CERTIFIED APPLICATION DEVELOPER',
       short: 'ServiceNow CAD',
+      issueDate: 'July 24, 2025',
+      certificationNumber: '27335755',
       detail: 'Issued July 24, 2025 · Cert No. 27335755',
       image: '/assets/certificates/servicenow-cad.jpg',
     },
@@ -239,6 +288,8 @@ export const PORTFOLIO_PROFILE = {
       issuer: 'ServiceNow',
       badge: 'CERTIFIED SYSTEM ADMINISTRATOR',
       short: 'ServiceNow CSA',
+      issueDate: 'June 28, 2025',
+      certificationNumber: '27253374',
       detail: 'Issued June 28, 2025 · Cert No. 27253374',
       image: '/assets/certificates/servicenow-csa.jpg',
     },
@@ -247,28 +298,12 @@ export const PORTFOLIO_PROFILE = {
       kind: 'professional',
       title: 'Introduction to Machine Learning',
       issuer: 'NPTEL · IIT Kharagpur',
-      badge: 'NPTEL VERIFIED CERTIFICATE',
+      badge: 'NPTEL CERTIFICATE',
       short: 'NPTEL ML (IIT KGP)',
+      issueDate: 'Jul–Sep 2025',
+      certificationNumber: 'NPTEL25CS149S634900102',
       detail: 'Jul–Sep 2025 (8-week course) · Roll No. NPTEL25CS149S634900102',
       image: '/assets/certificates/nptel-intro-to-ml.jpg',
-    },
-    {
-      id: 'great-learning-ml',
-      kind: 'professional',
-      title: 'Machine Learning & Artificial Intelligence',
-      issuer: 'Great Learning',
-      badge: 'COURSE COMPLETION',
-      short: 'Great Learning ML & AI',
-      detail: 'Verified on official resume · Offline completion record',
-    },
-    {
-      id: 'coursera-python',
-      kind: 'professional',
-      title: 'Python Programming',
-      issuer: 'Coursera',
-      badge: 'COURSE COMPLETION',
-      short: 'Coursera Python',
-      detail: 'Verified on official resume · Offline completion record',
     },
     {
       id: 'excelr-cert',

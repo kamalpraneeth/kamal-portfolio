@@ -18,7 +18,7 @@ export const KAI_SUGGESTIONS: readonly string[] = [
   'Explain EKIA’s Hybrid RAG & ACL architecture',
   'Tell me about AWS & Terraform in PredictIQ',
   'Show Power BI & Data Analytics proof',
-  'What ServiceNow & internship experience does he have?',
+  'What certifications & internship experience does he have?',
   'How can I download his resume or contact him?',
 ];
 
@@ -179,19 +179,23 @@ export function answerPortfolioQuestion(rawQuery: string): KaiAnswer {
     };
   }
 
-  if (/\b(servicenow|cad|csa|itsm|aiops|x_snc_ai_ops|cert|certification|intern|internship|excelr|csedge|education|college|cgpa|btech|academic)\b/.test(low)) {
+  if (/\b(microsoft|dp-800|sql ai|oracle|1z0-1157|agentic ai|servicenow|cad|csa|nptel|itsm|aiops|x_snc_ai_ops|cert|certification|credential|intern|internship|excelr|csedge|education|college|cgpa|btech|academic)\b/.test(low)) {
     const sn = PROJECTS[2];
+    const certsSummary = PORTFOLIO_PROFILE.certifications
+      .filter((c) => c.kind === 'professional')
+      .map((c) => (c.examCode ? `${c.title} (${c.examCode})` : c.title))
+      .join(', ');
     return {
       reply:
-        `Certifications, Internships & Academics:\n` +
-        `• Certifications: ServiceNow CAD (#27335755, Jul 2025), ServiceNow CSA (#27253374, Jun 2025), NPTEL Intro to Machine Learning — IIT Kharagpur (Jul–Sep 2025), Great Learning ML & AI, and Coursera Python Programming.\n` +
+        `Certifications, Internships & Academics (${PORTFOLIO_PROFILE.certifications.length} credentials total — 5 professional/academic, 2 internships):\n` +
+        `• Professional & Academic Credentials: ${certsSummary}.\n` +
         `• ServiceNow Project: ${sn.name} unites Scoped App (x_snc_ai_ops) with a FastAPI AI gateway (3-tier confidence routing, u_ai_audit_trail, 9/9 Pytest).\n` +
         `• Internships: EXCELR (APSCHE) AI/ML Virtual Intern (Jun–Aug 2024) & CSEDGE Web Development Intern (May–Jun 2024).\n` +
         `• Education: 2026 B.Tech CSE (AI & ML), Ramachandra College of Engineering (CGPA 8.1/10); Intermediate MPC 88.3%; SSC 597/600 (99.5%).`,
       mode: 'grounded-local',
       links: [
         { label: 'View Certifications', href: '#certifications' },
-        { label: 'Experience & Education', href: '#experience' },
+        { label: 'Internships & Education', href: '#internships' },
         { label: 'ServiceNow Live Demo', href: sn.liveDemoUrl, external: true },
       ],
     };

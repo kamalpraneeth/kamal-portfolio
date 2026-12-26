@@ -60,8 +60,25 @@ describe('Portfolio verified data integrity', () => {
   });
 
   it('uses exact finalized resume PDF filename and path', () => {
-    expect(PORTFOLIO_PROFILE.resumeUrl).toBe('/assets/Batchu_Kamal_Praneeth_Resume.pdf');
+    expect(PORTFOLIO_PROFILE.resumeUrl).toMatch(/^\/assets\/Batchu_Kamal_Praneeth_Resume\.pdf(\?.*)?$/);
     expect(PORTFOLIO_PROFILE.resumeFile).toBe('Batchu_Kamal_Praneeth_Resume.pdf');
+  });
+
+  it('contains exact 5 professional/academic credentials and 2 internship certificates', () => {
+    const professional = PORTFOLIO_PROFILE.certifications.filter((c) => c.kind === 'professional');
+    const internships = PORTFOLIO_PROFILE.certifications.filter((c) => c.kind === 'internship');
+    expect(PORTFOLIO_PROFILE.certifications).toHaveLength(7);
+    expect(professional).toHaveLength(5);
+    expect(internships).toHaveLength(2);
+    expect(professional.map((c) => c.id)).toEqual([
+      'ms-sql-ai',
+      'oracle-agentic-ai',
+      'sn-cad',
+      'sn-csa',
+      'nptel-ml',
+    ]);
+    const serialized = JSON.stringify(PORTFOLIO_PROFILE.certifications);
+    expect(serialized).not.toMatch(/Great Learning|Coursera/i);
   });
 });
 

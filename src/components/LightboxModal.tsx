@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { ExternalLink, FileText, X } from 'lucide-react';
 import type { ProjectScreenshot } from '@/data/portfolio';
 
 export function LightboxModal({
@@ -64,7 +64,33 @@ export function LightboxModal({
           alt={shot.title}
           className="max-h-[72vh] w-full rounded-xl border border-white/10 bg-black object-contain"
         />
-        <p className="mt-3 text-xs text-slate-300">{shot.caption}</p>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-slate-300">{shot.caption}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            {shot.pdfUrl && (
+              <a
+                href={shot.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/40 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-300 transition hover:bg-sky-500/20"
+              >
+                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                Original PDF
+              </a>
+            )}
+            {shot.verifyUrl && (
+              <a
+                href={shot.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+              >
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                Verify Credential
+              </a>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

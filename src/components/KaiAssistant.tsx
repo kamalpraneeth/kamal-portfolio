@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import { Bot, Download, ExternalLink, Send, Sparkles, X } from 'lucide-react';
+import { PORTFOLIO_PROFILE } from '@/data/portfolio';
 import { answerPortfolioQuestion, KAI_SUGGESTIONS, type KaiLinkAction } from '@/lib/kai';
 
 interface ChatMessage {
@@ -149,7 +150,7 @@ export function KaiAssistant({ defaultOpen = false }: { defaultOpen?: boolean } 
                         <a
                           key={lk.label}
                           href={lk.href}
-                          download
+                          download={PORTFOLIO_PROFILE.resumeFile}
                           className="inline-flex items-center gap-1 rounded-md bg-[var(--btn-primary-bg)] px-2 py-1 text-[11px] font-medium text-[var(--btn-primary-fg)]"
                         >
                           <Download className="h-3 w-3" />

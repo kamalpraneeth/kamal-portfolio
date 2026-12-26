@@ -139,7 +139,7 @@ export function QuickOverview({
 
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
           <h3 className="font-display text-base font-bold text-[var(--text)]">
-            Internships &amp; Verified Certifications
+            Internships &amp; Certifications
           </h3>
           <ul className="mt-3 space-y-2 text-xs text-[var(--text-secondary)]">
             {PORTFOLIO_PROFILE.experiences.map((exp) => (
@@ -150,11 +150,13 @@ export function QuickOverview({
                 ({exp.period})
               </li>
             ))}
-            {PORTFOLIO_PROFILE.certifications.slice(0, 4).map((c) => (
-              <li key={c.id}>
-                <strong className="text-[var(--text)]">{c.title}:</strong> {c.detail}
-              </li>
-            ))}
+            {PORTFOLIO_PROFILE.certifications
+              .filter((c) => c.kind === 'professional')
+              .map((c) => (
+                <li key={c.id}>
+                  <strong className="text-[var(--text)]">{c.title}:</strong> {c.detail}
+                </li>
+              ))}
           </ul>
         </div>
       </div>

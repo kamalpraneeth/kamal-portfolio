@@ -126,12 +126,12 @@ export function ResumeQuickViewModal({
 
           <div>
             <h4 className="font-mono-code text-[11px] uppercase text-[var(--accent)]">
-              Verified Certifications
+              Certifications
             </h4>
             <p className="mt-1">
               {PORTFOLIO_PROFILE.certifications
                 .filter((c) => c.kind === 'professional')
-                .map((c) => c.title)
+                .map((c) => (c.examCode ? `${c.title} (${c.examCode})` : c.title))
                 .join(' · ')}
             </p>
           </div>

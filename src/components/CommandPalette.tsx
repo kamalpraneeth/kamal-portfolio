@@ -117,6 +117,19 @@ export function CommandPalette({
       });
     });
 
+    PORTFOLIO_PROFILE.certifications.forEach((c) => {
+      list.push({
+        id: `cert-${c.id}`,
+        group: 'Certifications',
+        label: c.title,
+        meta: `${c.issuer} · ${c.detail}`,
+        action: () => {
+          onClose();
+          document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' });
+        },
+      });
+    });
+
     return list;
   }, [onClose, onOpenResumeQuickView, onSelectArch]);
 
